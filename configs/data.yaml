@@ -1,0 +1,53 @@
+
+project:
+  name: RecommendIQ
+  random_seed: 42
+
+dataset:
+  name: MovieLens 32M
+  version: "32m"
+  source_url: https://files.grouplens.org/datasets/movielens/ml-32m.zip
+
+paths:
+  raw_dir: data/raw/ml-32m
+  processed_dir: data/processed/movielens
+  report_dir: reports/data_quality
+
+files:
+  ratings: ratings.csv
+  movies: movies.csv
+  tags: tags.csv
+  links: links.csv
+
+processing:
+  threads: 2
+  memory_limit: "3GB"
+  compression: zstd
+
+validation:
+  expected_counts:
+    ratings: 32000204
+    movies: 87585
+    tags: 2000072
+
+  rating_min: 0.5
+  rating_max: 5.0
+  rating_increment: 0.5
+
+  allowed_ratings:
+    - 0.5
+    - 1.0
+    - 1.5
+    - 2.0
+    - 2.5
+    - 3.0
+    - 3.5
+    - 4.0
+    - 4.5
+    - 5.0
+
+targets:
+  regression: rating
+  classification: liked
+  ranking: relevance
+  positive_rating_threshold: 4.0
