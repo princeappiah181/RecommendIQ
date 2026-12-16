@@ -1,7 +1,7 @@
 [project]
-name = "creditrisk360"
+name = "recommendiq"
 version = "0.1.0"
-description = "An end-to-end explainable credit risk prediction and monitoring system."
+description = "An end-to-end personalized recommendation and learning-to-rank system."
 readme = "README.md"
 requires-python = ">=3.12,<3.13"
 dependencies = []
