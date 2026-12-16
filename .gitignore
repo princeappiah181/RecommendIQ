@@ -221,3 +221,23 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# CreditRisk360 project artifacts
+/data/raw/*
+!/data/raw/.gitkeep
+
+/data/processed/*
+!/data/processed/.gitkeep
+
+/models/*
+!/models/.gitkeep
+
+/mlruns/
+/mlartifacts/
+*.db
+*.sqlite3
+
+# Environment and secrets
+.env
+.env.*
+!.env.example
