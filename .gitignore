@@ -245,3 +245,7 @@ __marimo__/
 # Generated entity-level analytical datasets
 reports/eda/tables/user_activity.csv
 reports/eda/tables/movie_popularity.csv
+
+# Generated EDA outputs
+reports/eda/tables/*.csv
+reports/eda/figures/*.png
