@@ -29,6 +29,9 @@ validation:
     ratings: 32000204
     movies: 87585
     tags: 2000072
+    links: 87585
+
+  expected_unique_users: 200948
 
   rating_min: 0.5
   rating_max: 5.0

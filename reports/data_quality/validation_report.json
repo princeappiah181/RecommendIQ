@@ -1,0 +1,354 @@
+{
+  "project": "RecommendIQ",
+  "dataset": "MovieLens 32M",
+  "created_at": "2026-12-17T04:07:20.258069+00:00",
+  "summary": {
+    "total_checks": 42,
+    "passed_checks": 41,
+    "failed_checks": 1,
+    "critical_errors": 0,
+    "warnings": 1,
+    "status": "passed"
+  },
+  "checks": [
+    {
+      "check": "ratings.checksum",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.checksum",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.checksum",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.checksum",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.schema",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true,
+      "actual_schema": {
+        "userId": "INTEGER",
+        "movieId": "INTEGER",
+        "rating": "FLOAT",
+        "timestamp": "BIGINT"
+      },
+      "expected_schema": {
+        "userId": "INTEGER",
+        "movieId": "INTEGER",
+        "rating": "FLOAT",
+        "timestamp": "BIGINT"
+      }
+    },
+    {
+      "check": "movies.schema",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true,
+      "actual_schema": {
+        "movieId": "INTEGER",
+        "title": "VARCHAR",
+        "genres": "VARCHAR"
+      },
+      "expected_schema": {
+        "movieId": "INTEGER",
+        "title": "VARCHAR",
+        "genres": "VARCHAR"
+      }
+    },
+    {
+      "check": "tags.schema",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true,
+      "actual_schema": {
+        "userId": "INTEGER",
+        "movieId": "INTEGER",
+        "tag": "VARCHAR",
+        "timestamp": "BIGINT"
+      },
+      "expected_schema": {
+        "userId": "INTEGER",
+        "movieId": "INTEGER",
+        "tag": "VARCHAR",
+        "timestamp": "BIGINT"
+      }
+    },
+    {
+      "check": "links.schema",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true,
+      "actual_schema": {
+        "movieId": "INTEGER",
+        "imdbId": "INTEGER",
+        "tmdbId": "INTEGER"
+      },
+      "expected_schema": {
+        "movieId": "INTEGER",
+        "imdbId": "INTEGER",
+        "tmdbId": "INTEGER"
+      }
+    },
+    {
+      "check": "ratings.row_count",
+      "observed": 32000204,
+      "expected": 32000204,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.userId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.movieId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.rating.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.timestamp.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.row_count",
+      "observed": 87585,
+      "expected": 87585,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.movieId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.title.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.genres.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.row_count",
+      "observed": 2000072,
+      "expected": 2000072,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.userId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.movieId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.tag.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "warning",
+      "passed": true
+    },
+    {
+      "check": "tags.timestamp.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.row_count",
+      "observed": 87585,
+      "expected": 87585,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.movieId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.imdbId.nulls",
+      "observed": 0,
+      "expected": 0,
+      "severity": "warning",
+      "passed": true
+    },
+    {
+      "check": "links.tmdbId.nulls",
+      "observed": 124,
+      "expected": 0,
+      "severity": "warning",
+      "passed": false
+    },
+    {
+      "check": "ratings.invalid_values",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.invalid_identifiers",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.invalid_timestamps",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.duplicate_interactions",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.unique_users",
+      "observed": 200948,
+      "expected": 200948,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.duplicate_ids",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.duplicate_ids",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.invalid_identifiers",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.invalid_identifiers",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "ratings.orphan_movies",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.orphan_movies",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "links.orphan_movies",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "movies.missing_links",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.invalid_identifiers",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.invalid_timestamps",
+      "observed": 0,
+      "expected": 0,
+      "severity": "error",
+      "passed": true
+    },
+    {
+      "check": "tags.duplicate_records",
+      "observed": 0,
+      "expected": 0,
+      "severity": "warning",
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 8.12
+}
