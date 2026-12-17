@@ -1,0 +1,19 @@
+{
+  "timestamps": {
+    "first_timestamp": 789652004,
+    "train_end": 1538551305,
+    "validation_end": 1604605535,
+    "last_timestamp": 1697164147
+  },
+  "utc_dates": {
+    "first_timestamp": "1995-01-09T11:46:44+00:00",
+    "train_end": "2018-10-03T07:21:45+00:00",
+    "validation_end": "2020-11-05T19:45:35+00:00",
+    "last_timestamp": "2023-10-13T02:29:07+00:00"
+  },
+  "boundary_policy": {
+    "train": "timestamp <= train_end",
+    "validation": "train_end < timestamp <= validation_end",
+    "test": "timestamp > validation_end"
+  }
+}

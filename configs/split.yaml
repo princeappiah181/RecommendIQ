@@ -1,0 +1,36 @@
+
+split:
+  strategy: global_chronological
+
+  ratios:
+    train: 0.80
+    validation: 0.10
+    test: 0.10
+
+  timestamp_column: timestamp
+  user_column: userId
+  item_column: movieId
+  rating_column: rating
+
+  positive_rating_threshold: 4.0
+
+  output:
+    directory: data/processed/splits
+    report_directory: reports/splits
+    compression: zstd
+
+  validation:
+    enforce_temporal_order: true
+    enforce_unique_interactions: true
+    enforce_complete_coverage: true
+    preserve_timestamp_groups: true
+
+  cold_start:
+    retain_unseen_users: true
+    retain_unseen_items: true
+
+  evaluation:
+    ranking_k:
+      - 5
+      - 10
+      - 20

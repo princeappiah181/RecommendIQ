@@ -1,0 +1,62 @@
+{
+  "project": "RecommendIQ",
+  "dataset": "MovieLens 32M",
+  "created_at": "2026-12-17T22:32:26.363119+00:00",
+  "status": "success",
+  "strategy": "global_chronological",
+  "requested_ratios": {
+    "train": 0.8,
+    "validation": 0.1,
+    "test": 0.1
+  },
+  "positive_rating_threshold": 4.0,
+  "relevance_definition": {
+    "3": "rating >= 4.5",
+    "2": "rating >= 4.0 and below 4.5",
+    "1": "rating >= 3.0 and below 4.0",
+    "0": "otherwise"
+  },
+  "cold_start_reference": "training_only",
+  "source_sha256": "070f725c5913d52f10bec58190810c335cfe43e0b8dc4207a491a2759a2ab18e",
+  "boundaries": {
+    "timestamps": {
+      "first_timestamp": 789652004,
+      "train_end": 1538551305,
+      "validation_end": 1604605535,
+      "last_timestamp": 1697164147
+    },
+    "utc_dates": {
+      "first_timestamp": "1995-01-09T11:46:44+00:00",
+      "train_end": "2018-10-03T07:21:45+00:00",
+      "validation_end": "2020-11-05T19:45:35+00:00",
+      "last_timestamp": "2023-10-13T02:29:07+00:00"
+    },
+    "boundary_policy": {
+      "train": "timestamp <= train_end",
+      "validation": "train_end < timestamp <= validation_end",
+      "test": "timestamp > validation_end"
+    }
+  },
+  "partitions": {
+    "train": {
+      "filename": "train.parquet",
+      "row_count": 25600164,
+      "size_bytes": 134018963,
+      "sha256": "a42076d43f4ba0d9dafdb180fd3f7608fa092205c5ed0538c3a79b52633f5fc6"
+    },
+    "validation": {
+      "filename": "validation.parquet",
+      "row_count": 3200021,
+      "size_bytes": 17262191,
+      "sha256": "5e5313557199f76af42a5a312293352b6b148dd15d1e54644052b17e5d307e94"
+    },
+    "test": {
+      "filename": "test.parquet",
+      "row_count": 3200019,
+      "size_bytes": 18040278,
+      "sha256": "c17b1262d1469dbc3333497cbc04295b3a64809ace91919ddfafe50861204d6a"
+    }
+  },
+  "integrity_validation": "passed",
+  "elapsed_seconds": 26.55
+}

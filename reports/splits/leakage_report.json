@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "total_checks": 7,
+  "passed_checks": 7,
+  "failed_checks": 0,
+  "source_records": 32000204,
+  "output_records": 32000204,
+  "duplicate_interactions": 0,
+  "missing_records": 0,
+  "invalid_targets": 0,
+  "checks": {
+    "record_conservation": true,
+    "nonempty_partitions": true,
+    "train_before_validation": true,
+    "validation_before_test": true,
+    "unique_interactions": true,
+    "complete_source_coverage": true,
+    "valid_targets": true
+  }
+}
