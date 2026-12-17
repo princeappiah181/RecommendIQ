@@ -83,3 +83,39 @@ training-period interaction availability.
 The pipeline uses DuckDB for resource-efficient
 analytical processing and Pandas for aggregated results.
 
+
+## Exploratory Data Visualizations
+
+### Rating Distribution
+
+![Rating Distribution](figures/01_rating_distribution.png)
+
+### Preference Class Distribution
+
+![Target Distribution](figures/02_target_distribution.png)
+
+### User Activity
+
+![User Activity](figures/03_user_activity.png)
+
+### Movie Popularity
+
+![Movie Popularity](figures/04_movie_popularity.png)
+
+### Most-Rated Movies
+
+![Top Movies](figures/05_top_movies.png)
+
+### Temporal Rating Patterns
+
+![Monthly Activity](figures/06_monthly_activity.png)
+
+### Genre Popularity
+
+![Genre Popularity](figures/07_genre_popularity.png)
+
+### Popularity Concentration
+
+![Popularity Concentration](figures/08_popularity_concentration.png)
+
+
