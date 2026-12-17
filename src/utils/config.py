@@ -5,7 +5,6 @@ from typing import Any
 
 import yaml
 
-
 PROJECT_ROOT = Path(__file__).resolve().parents[2]
 DEFAULT_CONFIG = PROJECT_ROOT / "configs" / "data.yaml"
 
@@ -27,7 +26,7 @@ def load_config(
         config = yaml.safe_load(file)
 
     if not isinstance(config, dict):
-        raise ValueError("Configuration must contain a YAML mapping.")
+        raise TypeError("Configuration must contain a YAML mapping.")
 
     required_sections = {
         "project",

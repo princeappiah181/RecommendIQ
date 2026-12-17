@@ -34,7 +34,7 @@ def test_invalid_config(tmp_path):
     config_file = tmp_path / "invalid.yaml"
     config_file.write_text("invalid_configuration")
 
-    with pytest.raises(ValueError):
+    with pytest.raises(TypeError):
         load_config(config_file)
 
 
