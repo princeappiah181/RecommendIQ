@@ -241,3 +241,7 @@ __marimo__/
 .env
 .env.*
 !.env.example
+
+# Generated entity-level analytical datasets
+reports/eda/tables/user_activity.csv
+reports/eda/tables/movie_popularity.csv

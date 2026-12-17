@@ -1,0 +1,21 @@
+{
+  "n_ratings": 32000204,
+  "n_users": 200948,
+  "n_movies": 87585,
+  "n_rated_movies": 84432,
+  "n_unrated_movies": 3153,
+  "min_rating": 0.5,
+  "max_rating": 5.0,
+  "mean_rating": 3.5403956487277393,
+  "std_rating": 1.058986197398761,
+  "first_rating_date": "1995-01-09T11:46:44+00:00",
+  "last_rating_date": "2023-10-13T02:29:07+00:00",
+  "mean_ratings_per_user": 159.24619304496684,
+  "mean_ratings_per_catalog_movie": 365.36169435405606,
+  "possible_interactions": 17600030580,
+  "observed_interactions": 32000204,
+  "density": 0.0018181902499853498,
+  "sparsity": 0.9981818097500147,
+  "density_percent": 0.18181902499853497,
+  "sparsity_percent": 99.81818097500147
+}

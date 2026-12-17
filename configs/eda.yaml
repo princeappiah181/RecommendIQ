@@ -1,0 +1,24 @@
+
+eda:
+  output_dir: reports/eda
+  tables_dir: reports/eda/tables
+  figures_dir: reports/eda/figures
+
+  positive_rating_threshold: 4.0
+
+  cold_start:
+    user_max_interactions: 20
+    movie_max_interactions: 10
+
+  popularity:
+    top_n: 20
+    concentration_percentages:
+      - 1
+      - 5
+      - 10
+      - 20
+
+  visualization:
+    dpi: 300
+    style: whitegrid
+    format: png
