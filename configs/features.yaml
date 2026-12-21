@@ -20,8 +20,44 @@ features:
       initial_rating_std: 0.0
       missing_recency_days: -1.0
 
+  
+
   content:
-    enabled: false
+    enabled: true
+
+    genres:
+      - Action
+      - Adventure
+      - Animation
+      - Children
+      - Comedy
+      - Crime
+      - Documentary
+      - Drama
+      - Fantasy
+      - Film-Noir
+      - Horror
+      - IMAX
+      - Musical
+      - Mystery
+      - Romance
+      - Sci-Fi
+      - Thriller
+      - War
+      - Western
+
+    release_year:
+      minimum: 1870
+      maximum: 2023
+      missing_value: -1
+
+    missing_genre_label: "(no genres listed)"
+
+    movie_age:
+      missing_value: -1
+
+
+
 
   genre_affinity:
     enabled: false
