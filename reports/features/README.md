@@ -143,3 +143,165 @@ movie catalog and 120,000 sampled interactions in
 
 Full-scale feature materialization and performance
 benchmarking remain pending.
+
+
+## Phase 5C: Personalized User-Genre Affinity
+
+RecommendIQ constructs personalized interaction-level
+features by combining historical user preferences
+with candidate movie genres.
+
+### Methodology
+
+Movie genre indicators are transformed into a normalized
+movie-genre bridge containing one row per genre membership.
+
+Historical user-genre statistics include:
+
+- Rating counts
+- Rating sums
+- Positive rating counts
+
+Training features use strictly historical expanding windows
+that exclude current and simultaneous interactions.
+
+Validation and test features use frozen training-only
+user-genre snapshots.
+
+Genre preferences are smoothed toward historical
+user-level averages using an initial smoothing strength
+of 10.0.
+
+### Affinity Feature Inventory
+
+| Feature | Description |
+|---|---|
+| affinity_genre_count | Candidate genre count |
+| affinity_seen_genre_count | Historically observed genres |
+| affinity_unseen_genre_count | Unobserved candidate genres |
+| affinity_genre_coverage | Historical genre coverage |
+| affinity_support_sum | Total genre membership support |
+| affinity_support_mean | Mean genre support |
+| affinity_support_max | Maximum genre support |
+| affinity_rating_mean | Mean smoothed genre rating |
+| affinity_rating_min | Minimum smoothed genre rating |
+| affinity_rating_max | Maximum smoothed genre rating |
+| affinity_rating_std | Genre preference variability |
+| affinity_rating_weighted | Support-weighted preference |
+| affinity_positive_ratio | Smoothed positive rating ratio |
+| affinity_rating_deviation | Preference relative to user mean |
+| affinity_is_cold | Missing candidate genre history |
+
+### Movie-Genre Bridge
+
+| Metric | Value |
+|---|---:|
+| Genre memberships | 147,090 |
+| Movies with genres | 80,505 |
+| Unique genres | 19 |
+
+### Real-Data Smoke Test
+
+A deterministic approximately 1% user sample was used,
+preserving complete interaction histories for selected
+users across chronological partitions.
+
+| Partition | Interactions | Users |
+|---|---:|---:|
+| Train | 267,167 | 1,753 |
+| Validation | 26,549 | 214 |
+| Test | 27,972 | 203 |
+| Total | 321,688 | |
+
+All sampled interactions were preserved.
+
+No null or nonfinite affinity feature values were detected.
+
+Total smoke test execution time: 8.04 seconds.
+
+### Frozen User-Genre Snapshot
+
+| Metric | Value |
+|---|---:|
+| User-genre pairs | 28,838 |
+| Users | 1,753 |
+| Mean genre support | 25.0622 |
+| Maximum genre support | 1,518 |
+
+### Warm-Start Genre Coverage
+
+| Partition | Mean coverage | Cold affinity percentage |
+|---|---:|---:|
+| Train | 96.97% | 0.8297% |
+| Validation | 97.01% | 2.2056% |
+| Test | 97.92% | 1.4355% |
+
+Warm-start users demonstrate substantial historical
+genre coverage in the sampled interactions.
+
+Cold-start users receive user-level or global historical
+fallback preferences.
+
+### Temporal Integrity
+
+Automated tests verify:
+
+- Current rating mutation invariance
+- Future rating mutation invariance
+- Same-timestamp exclusion
+- Frozen training-only evaluation snapshots
+- Exclusion of validation history from test features
+- Temporal boundary enforcement
+- Target preservation
+- Interaction record conservation
+
+### Updated Feature Inventory
+
+| Feature group | Count |
+|---|---:|
+| Historical features | 21 |
+| Content features | 28 |
+| Personalized genre affinity | 15 |
+| Total engineered features | 64 |
+| Original interaction columns | 6 |
+| Expected total columns | 70 |
+
+### Testing
+
+| Test suite | Passing tests |
+|---|---:|
+| Configuration | 7 |
+| Data ingestion | 9 |
+| Data validation | 14 |
+| Exploratory analysis | 11 |
+| Chronological splitting | 20 |
+| Historical features | 31 |
+| Content features | 25 |
+| Genre affinity | 36 |
+| Total | 153 |
+
+All Ruff checks passed.
+
+All 153 project tests passed in 7.45 seconds.
+
+### Limitations
+
+The user-based smoke test preserves sampled user
+histories but does not reproduce full-dataset movie
+and global historical statistics.
+
+The smoothing parameters are initial engineering
+choices and require experimental validation.
+
+Multi-genre interactions contribute to multiple
+genre histories. Genre support therefore represents
+memberships rather than distinct historical movies.
+
+Movie metadata is obtained from a retrospective
+catalog snapshot.
+
+Full-scale computational performance and memory
+requirements remain to be evaluated.
+
+The final predictor set will be determined through
+feature selection and ablation experiments.

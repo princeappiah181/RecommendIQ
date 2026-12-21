@@ -59,8 +59,27 @@ features:
 
 
 
+  
+  
   genre_affinity:
-    enabled: false
+    enabled: true
+
+    training_strategy: expanding_window
+    evaluation_strategy: frozen_training
+
+    exclude_current_timestamp: true
+
+    positive_rating_threshold: 4.0
+
+    smoothing:
+      rating_alpha: 10.0
+      positive_ratio_alpha: 10.0
+
+    fallback:
+      missing_genre_coverage: 0.0
+      missing_genre_support: 0
+      missing_genre_std: 0.0
+
 
   paths:
     split_directory: data/processed/splits
