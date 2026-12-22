@@ -257,11 +257,23 @@ def build_affinity_features(
     connection: duckdb.DuckDBPyConnection,
     partition: str,
     config: dict[str, Any],
+    *,
+    genre_history_relation: str | None = None,
+    content_relation: str | None = None,
+    output_relation: str | None = None,
 ) -> None:
     """Aggregate genre-level statistics into interaction features."""
 
     if partition not in PARTITIONS:
         raise ValueError("Invalid affinity partition.")
+
+    genre_history_relation = genre_history_relation or f"{partition}_genre_history"
+    content_relation = content_relation or f"{partition}_content_features"
+    output_relation = output_relation or f"{partition}_affinity_features"
+
+    for relation in (genre_history_relation, content_relation, output_relation):
+        if not relation.isascii() or not relation.isidentifier():
+            raise ValueError(f"Invalid relation name: {relation}")
 
     rating_alpha = float(config["smoothing"]["rating_alpha"])
 
@@ -269,7 +281,7 @@ def build_affinity_features(
 
     connection.execute(f"""
         CREATE OR REPLACE TEMP VIEW
-            {partition}_affinity_features AS
+            {output_relation} AS
 
         WITH smoothed_preferences AS (
             SELECT
@@ -299,9 +311,9 @@ def build_affinity_features(
                     + {ratio_alpha}
                 ) AS smoothed_positive_ratio
 
-            FROM {partition}_genre_history g
+            FROM {genre_history_relation} g
 
-            INNER JOIN {partition}_content_features c
+            INNER JOIN {content_relation} c
                 ON g.userId = c.userId
                 AND g.movieId = c.movieId
                 AND g.timestamp = c.timestamp
@@ -436,7 +448,7 @@ def build_affinity_features(
                 AS UTINYINT
             ) AS affinity_is_cold
 
-        FROM {partition}_content_features c
+        FROM {content_relation} c
 
         LEFT JOIN aggregated_preferences a
             ON c.userId = a.userId

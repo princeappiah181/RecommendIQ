@@ -107,7 +107,10 @@ features:
     batching:
       user_buckets: 64
       movie_buckets: 32
+      affinity_user_buckets: 64
 
+
+  
     resources:
       threads: 2
       memory_limit: "3GB"
