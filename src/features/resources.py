@@ -2,6 +2,7 @@
 
 import resource
 import shutil
+import sys
 from pathlib import Path
 from typing import Any
 
@@ -41,9 +42,12 @@ def ensure_disk_capacity(
 
 
 def peak_memory_mib() -> float:
-    """Return process peak resident memory on Linux."""
+    """Return process peak resident memory in MiB on Linux and macOS."""
 
     usage = resource.getrusage(resource.RUSAGE_SELF)
+
+    if sys.platform == "darwin":
+        return usage.ru_maxrss / (1024**2)
 
     return usage.ru_maxrss / 1024
 
