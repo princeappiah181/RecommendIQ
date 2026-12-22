@@ -1,7 +1,7 @@
 {
   "project": "RecommendIQ",
   "dataset": "MovieLens 32M",
-  "created_at": "2026-12-17T22:32:26.363119+00:00",
+  "created_at": "2026-12-22T22:50:18.973831+00:00",
   "status": "success",
   "strategy": "global_chronological",
   "requested_ratios": {
@@ -17,7 +17,7 @@
     "0": "otherwise"
   },
   "cold_start_reference": "training_only",
-  "source_sha256": "070f725c5913d52f10bec58190810c335cfe43e0b8dc4207a491a2759a2ab18e",
+  "source_sha256": "5a4f4d9c7c58509583c4a92da244dde5e5d9ff11d132df08b813e7a4a249925e",
   "boundaries": {
     "timestamps": {
       "first_timestamp": 789652004,
@@ -41,22 +41,22 @@
     "train": {
       "filename": "train.parquet",
       "row_count": 25600164,
-      "size_bytes": 134018963,
-      "sha256": "a42076d43f4ba0d9dafdb180fd3f7608fa092205c5ed0538c3a79b52633f5fc6"
+      "size_bytes": 133931461,
+      "sha256": "bba76db89aa399fd79c56933de486d7056fb2f8e62b01f2cb10de621aefd0a52"
     },
     "validation": {
       "filename": "validation.parquet",
       "row_count": 3200021,
-      "size_bytes": 17262191,
-      "sha256": "5e5313557199f76af42a5a312293352b6b148dd15d1e54644052b17e5d307e94"
+      "size_bytes": 17295152,
+      "sha256": "41d1ea43b3d70fa173c62718674be872ae086800c1bf2e7df3e5bac1324b673c"
     },
     "test": {
       "filename": "test.parquet",
       "row_count": 3200019,
-      "size_bytes": 18040278,
-      "sha256": "c17b1262d1469dbc3333497cbc04295b3a64809ace91919ddfafe50861204d6a"
+      "size_bytes": 18023453,
+      "sha256": "5b6d4bb80b91d849ece644e97230a6410e183fa92b1622fc74f95f84ac3dde0b"
     }
   },
   "integrity_validation": "passed",
-  "elapsed_seconds": 26.55
+  "elapsed_seconds": 7.824
 }

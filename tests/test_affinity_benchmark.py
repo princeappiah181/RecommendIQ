@@ -4,13 +4,13 @@ import json
 
 import duckdb
 import pytest
-from scripts.summarize_affinity_benchmarks import summarize
 
 from scripts.benchmark_affinity import (
     compare_affinity_features,
     export_parquet,
     register_parquet,
 )
+from scripts.summarize_affinity_benchmarks import summarize
 from src.features.affinity import (
     AFFINITY_FEATURES,
     build_affinity_features,
