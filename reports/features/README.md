@@ -305,3 +305,47 @@ requirements remain to be evaluated.
 
 The final predictor set will be determined through
 feature selection and ablation experiments.
+
+
+## Scalable Historical Feature Engineering
+
+The historical feature pipeline implements entity-preserving hash-based batching, intermediate Parquet materialization, timestamp-level global aggregation, and point-in-time feature computation.
+
+### Numerical Reproducibility
+
+An initial scalability experiment identified 13 intermittent discrepancies in the historical user-rating standard deviation feature. To improve numerical reproducibility, floating-point standard deviation aggregation was replaced with an integer-moment formulation that exploits the discrete half-step MovieLens rating scale.
+
+The revised implementation preserves strict timestamp exclusion and population standard deviation semantics.
+
+### Scalability Results
+
+| Sample | Interactions | Reference (s) | Optimized (s) | Speedup |
+|---|---:|---:|---:|---:|
+| 1% | 267,167 | 3.9058 | 2.1637 | 1.8051× |
+| 1% | 267,167 | 3.9440 | 2.0873 | 1.8895× |
+| 5% | 1,313,867 | 33.0025 | 11.2416 | 2.9357× |
+| 5% | 1,313,867 | 32.6807 | 11.2365 | 2.9084× |
+| 10% | 2,639,448 | 98.2335 | 25.9689 | 3.7827× |
+
+### Validation Summary
+
+- All 192 project unit tests passed.
+- All five scalability configurations passed.
+- All three additional reproducibility experiments passed.
+- Zero observed numerical differences across all 21 historical features in the final comparisons.
+- Maximum observed computational speedup: 3.7827×.
+- Maximum observed runtime reduction: 73.5641%.
+- Largest validated workload: 2,639,448 training interactions.
+- Mean repeated-experiment speedup: approximately 2.90×.
+
+### Limitations
+
+The benchmarks were conducted on deterministic user-based subsets of the training dataset. Global and movie-level historical statistics were therefore computed within each sampled dataset.
+
+The reported results establish reference–optimized equivalence for the evaluated workloads but do not establish full-dataset scalability.
+
+Peak memory measurements represent cumulative process-level observations rather than isolated measurements of each implementation.
+
+The original intermittent numerical discrepancy's root cause remains unconfirmed. Nevertheless, no discrepancies were observed after integrating the integer-moment formulation.
+
+The original failed benchmark and subsequent successful experiments are retained for reproducibility.

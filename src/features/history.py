@@ -7,6 +7,7 @@ from typing import Any
 import duckdb
 import yaml
 
+from src.features.statistics import rating_std_expression
 from src.utils.config import resolve_path
 
 ENTITY_SUFFIXES = (
@@ -130,37 +131,25 @@ def entity_aggregations(
     """Generate historical entity aggregation expressions."""
 
     if prefix not in {"user", "movie"}:
-        raise ValueError("Unsupported entity prefix.")
+        raise ValueError("Invalid entity prefix.")
 
-    over = f" OVER ({window})" if window else ""
+    over = f" OVER ({window})" if window is not None else ""
 
-    return f"""
-        COUNT(rating){over}
-            AS {prefix}_rating_count,
+    expressions = [
+        f"COUNT(rating){over} AS {prefix}_rating_count",
+        f"AVG(rating){over} AS {prefix}_mean_rating",
+        f"{rating_std_expression(window)} AS {prefix}_rating_std",
+        f"MIN(rating){over} AS {prefix}_min_rating",
+        f"MAX(rating){over} AS {prefix}_max_rating",
+        (
+            f"AVG(CAST(rating >= {float(threshold)} AS DOUBLE))"
+            f"{over} AS {prefix}_positive_ratio"
+        ),
+        f"MIN(timestamp){over} AS {prefix}_first_timestamp",
+        f"MAX(timestamp){over} AS {prefix}_last_timestamp",
+    ]
 
-        AVG(rating){over}
-            AS {prefix}_mean_rating,
-
-        STDDEV_POP(rating){over}
-            AS {prefix}_rating_std,
-
-        MIN(rating){over}
-            AS {prefix}_min_rating,
-
-        MAX(rating){over}
-            AS {prefix}_max_rating,
-
-        AVG(
-            CAST(rating >= {float(threshold)} AS DOUBLE)
-        ){over}
-            AS {prefix}_positive_ratio,
-
-        MIN(timestamp){over}
-            AS {prefix}_first_timestamp,
-
-        MAX(timestamp){over}
-            AS {prefix}_last_timestamp
-    """
+    return ",\n".join(expressions)
 
 
 def global_aggregations(

@@ -98,3 +98,30 @@ features:
     enforce_unique_interactions: true
     enforce_finite_features: true
     enforce_target_preservation: true
+
+
+
+  optimization:
+    enabled: true
+
+    batching:
+      user_buckets: 64
+      movie_buckets: 32
+
+    resources:
+      threads: 2
+      memory_limit: "3GB"
+      max_temp_directory_size: "5GiB"
+      minimum_free_disk_gib: 3.0
+
+    storage:
+      compression: zstd
+      intermediate_directory: data/processed/features/intermediate
+      temp_directory: data/processed/features/tmp
+
+    benchmarking:
+      sample_percentages: [1, 5, 10]
+
+    equivalence:
+      relative_tolerance: 1.0e-8
+      absolute_tolerance: 1.0e-8

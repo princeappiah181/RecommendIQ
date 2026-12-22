@@ -249,3 +249,7 @@ reports/eda/tables/movie_popularity.csv
 
 # Generated analytical datasets
 reports/eda/tables/*.csv
+
+# Generated feature benchmark artifacts
+reports/features/benchmarks/*
+!reports/features/benchmarks/.gitkeep
