@@ -1,0 +1,6 @@
+sample_percentage,sample_rows,sample_users,user_buckets,execution_order,preparation_seconds,reference_seconds,optimized_seconds,speedup,runtime_reduction_pct,optimized_rows_per_second,peak_memory_mib,reference_size_mib,optimized_size_mib,output_files,feature_mismatches,maximum_absolute_difference,original_value_mismatches,equivalence_passed,comparison_seconds,total_seconds,status,error
+1,267167,1753,4,reference-first,2.0875,0.4886,0.8948,0.5461,-83.1299,298560.82,805.5625,28.8264,28.8319,4,0,1.7763568394002505e-15,0,True,0.8328,4.4069,success,
+5,1313867,8575,4,reference-first,13.7696,2.2873,3.9385,0.5808,-72.1911,333592.28,1326.6562,143.5372,146.9393,4,0,1.7763568394002505e-15,0,True,3.4959,23.5349,success,
+10,2639448,17118,4,reference-first,39.9532,4.8559,8.1417,0.5964,-67.6682,324187.17,2017.2188,292.6724,321.0143,4,0,1.7763568394002505e-15,0,True,6.8849,59.9032,success,
+10,2639448,17118,16,reference-first,39.5733,4.5886,13.6332,0.3366,-197.1101,193604.89,1868.1094,292.6192,308.1146,16,0,1.7763568394002505e-15,0,True,19.0839,76.9467,success,
+10,2639448,17118,32,reference-first,39.5301,4.6823,19.9223,0.235,-325.4852,132486.79,1997.7656,292.6053,310.3881,32,0,1.7763568394002505e-15,0,True,36.0674,100.2812,success,
