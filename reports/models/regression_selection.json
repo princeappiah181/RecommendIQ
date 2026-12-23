@@ -1,0 +1,92 @@
+{
+  "status": "selected_on_validation",
+  "task": "rating_regression",
+  "run_name": "residual_tuning_more_rounds_010pct",
+  "model_name": "residual_history_affinity",
+  "sample_percentage": 10,
+  "selection_metric": "rmse",
+  "hyperparameters": {
+    "n_estimators": 600,
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_child_samples": 50,
+    "reg_lambda": 1.0,
+    "colsample_bytree": 0.9,
+    "max_bin": 255
+  },
+  "feature_columns": [
+    "user_rating_count",
+    "user_mean_rating",
+    "user_rating_std",
+    "user_min_rating",
+    "user_max_rating",
+    "user_positive_ratio",
+    "user_days_since_last_rating",
+    "user_history_days",
+    "user_is_cold",
+    "movie_rating_count",
+    "movie_mean_rating",
+    "movie_rating_std",
+    "movie_min_rating",
+    "movie_max_rating",
+    "movie_positive_ratio",
+    "movie_days_since_last_rating",
+    "movie_history_days",
+    "movie_is_cold",
+    "global_rating_count",
+    "global_mean_rating",
+    "global_positive_ratio",
+    "affinity_genre_count",
+    "affinity_seen_genre_count",
+    "affinity_unseen_genre_count",
+    "affinity_genre_coverage",
+    "affinity_support_sum",
+    "affinity_support_mean",
+    "affinity_support_max",
+    "affinity_rating_mean",
+    "affinity_rating_min",
+    "affinity_rating_max",
+    "affinity_rating_std",
+    "affinity_rating_weighted",
+    "affinity_positive_ratio",
+    "affinity_rating_deviation",
+    "affinity_is_cold"
+  ],
+  "feature_count": 36,
+  "validation_metrics": {
+    "rmse": 0.9738458836020113,
+    "mae": 0.7437579702338999,
+    "mean_error_predicted_minus_actual": -0.002255920923943201,
+    "r2": 0.1683481583019737
+  },
+  "baseline_metrics": {
+    "rmse": 0.9791715074015768,
+    "mae": 0.747435103428465,
+    "mean_error_predicted_minus_actual": 0.006924306008250306,
+    "r2": 0.1592272585332669
+  },
+  "paired_user_bootstrap": {
+    "users": 2308,
+    "repetitions": 2000,
+    "seed": 42,
+    "rmse": {
+      "delta": -0.005325623799565471,
+      "ci95_lower": -0.00821688284246728,
+      "ci95_upper": -0.003212358095430279,
+      "interval_excludes_zero": true
+    },
+    "mae": {
+      "delta": -0.0036771331945650854,
+      "ci95_lower": -0.005784030055926575,
+      "ci95_upper": -0.001992298107755994,
+      "interval_excludes_zero": true
+    }
+  },
+  "baseline_smoothing": 10.0,
+  "cold_user_policy": "use_baseline",
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "artifact": "models/experiments/residual_tuning_more_rounds_010pct/residual_history_affinity.joblib",
+  "artifact_sha256": "2f38b76bd0cb060f04f517235acf2ea722e1c0636e1e6939aed78a1973714cd2",
+  "test_evaluated": false
+}

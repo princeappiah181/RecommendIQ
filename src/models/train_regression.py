@@ -21,12 +21,18 @@ from threadpoolctl import threadpool_limits
 
 from src.evaluation.baseline_metrics import regression_metrics
 from src.features.resources import peak_memory_mib
+from src.models.boosted_regressors import (
+    BOOSTED_MODEL_NAMES,
+    estimator_library,
+    make_boosted_regressor,
+    save_native_booster,
+)
 from src.models.dataset import FEATURE_COLUMNS, load_model_config, validate_sampling
 from src.models.prepare import write_report
 from src.models.training_data import load_supervised_samples, verify_baseline_report
 from src.utils.config import resolve_path
 
-MODEL_NAMES = ("ridge", "histogram_gradient_boosting")
+MODEL_NAMES = ("ridge", "histogram_gradient_boosting") + BOOSTED_MODEL_NAMES
 
 
 def load_regression_config(
@@ -42,12 +48,15 @@ def load_regression_config(
     config = document["regression"]
     if config.get("version") != "1.0.0":
         raise ValueError("Unsupported regression configuration version.")
-    if set(config["models"]) != set(MODEL_NAMES):
-        raise ValueError("Regression configuration must define the supported models.")
+    configured = set(config["models"])
+    if not configured or not configured <= set(MODEL_NAMES):
+        raise ValueError("Regression configuration contains unsupported models.")
     return config
 
 
-def make_regressor(name: str, parameters: dict[str, Any], seed: int) -> Any:
+def make_regressor(
+    name: str, parameters: dict[str, Any], seed: int, threads: int = 2
+) -> Any:
     """Build fresh estimators; no preprocessing is fitted on validation."""
     if name == "ridge":
         return Pipeline(
@@ -76,6 +85,8 @@ def make_regressor(name: str, parameters: dict[str, Any], seed: int) -> Any:
             early_stopping=False,
             random_state=seed,
         )
+    if name in BOOSTED_MODEL_NAMES:
+        return make_boosted_regressor(name, parameters, seed, threads)
     raise ValueError(f"Unknown regression model: {name}")
 
 
@@ -117,7 +128,7 @@ def train_regression(
     regression_config: dict[str, Any],
     percentage: int,
     run_name: str,
-    names: tuple[str, ...] = MODEL_NAMES,
+    names: tuple[str, ...] | None = None,
 ) -> tuple[dict[str, Any], Path]:
     """Train fixed configurations and publish only fully evaluated artifacts."""
     started = perf_counter()
@@ -125,8 +136,17 @@ def train_regression(
     validate_sampling(percentage, seed)
     if not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,63}", run_name):
         raise ValueError("Invalid regression run name.")
-    if not names or len(set(names)) != len(names) or not set(names) <= set(MODEL_NAMES):
-        raise ValueError("Select distinct supported regression models.")
+    if names is None:
+        names = tuple(regression_config["models"])
+    if (
+        not names
+        or len(set(names)) != len(names)
+        or not set(names) <= set(MODEL_NAMES)
+        or not set(names) <= set(regression_config["models"])
+    ):
+        raise ValueError(
+            "Select distinct models defined in the regression configuration."
+        )
     artifact_root = resolve_path(regression_config["artifacts"]["directory"])
     artifact_root.mkdir(parents=True, exist_ok=True)
     destination = artifact_root / run_name
@@ -159,7 +179,8 @@ def train_regression(
         for name in names:
             print(f"Training {name} on {metadata['train_rows']:,} rows...", flush=True)
             parameters = regression_config["models"][name]
-            estimator = make_regressor(name, parameters, seed)
+            estimator = make_regressor(name, parameters, seed, threads)
+            library = estimator_library(name)
             metrics = fit_and_evaluate(
                 estimator, arrays["train"], arrays["validation"], threads
             )
@@ -173,13 +194,26 @@ def train_regression(
                     "prediction_bounds": (0.5, 5.0),
                     "scikit_learn_version": sklearn.__version__,
                     "matrix_dtype": "float32",
+                    "estimator_library": library,
                 },
                 artifact,
                 compress=3,
             )
+            native_artifact = save_native_booster(name, estimator, pending)
+            native_metadata = (
+                {
+                    "filename": native_artifact.name,
+                    "sha256": hashlib.sha256(native_artifact.read_bytes()).hexdigest(),
+                    "size_bytes": native_artifact.stat().st_size,
+                }
+                if native_artifact is not None
+                else None
+            )
             results[name] = {
                 **metrics,
                 "parameters": parameters,
+                "estimator_library": library,
+                "native_artifact": native_metadata,
                 "rmse_improvement_pct": 100.0
                 * (baseline_rmse - metrics["rmse"])
                 / baseline_rmse,
@@ -226,9 +260,7 @@ def main() -> None:
     parser.add_argument("--regression-config", default="configs/regression.yaml")
     parser.add_argument("--sample-percentage", type=int)
     parser.add_argument("--run-name")
-    parser.add_argument(
-        "--models", nargs="+", choices=MODEL_NAMES, default=list(MODEL_NAMES)
-    )
+    parser.add_argument("--models", nargs="+", choices=MODEL_NAMES)
     args = parser.parse_args()
     config = load_model_config(args.config)
     regression = load_regression_config(args.regression_config)
@@ -239,7 +271,11 @@ def main() -> None:
     )
     run_name = args.run_name or f"regression_{percentage:03d}pct"
     report, artifact_directory = train_regression(
-        config, regression, percentage, run_name, tuple(args.models)
+        config,
+        regression,
+        percentage,
+        run_name,
+        tuple(args.models) if args.models else None,
     )
     output = resolve_path(config["reports"]["directory"]) / f"{run_name}.json"
     write_report(report, output)

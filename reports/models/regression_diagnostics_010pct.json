@@ -1,0 +1,571 @@
+{
+  "status": "passed",
+  "evaluation_partition": "validation",
+  "test_evaluated": false,
+  "sample_percentage": 10,
+  "seed": 42,
+  "validation_rows": 347082,
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "benchmark_name": "user_movie_bias",
+  "benchmark_metrics": {
+    "rmse": 0.9791715074015768,
+    "mae": 0.747435103428465,
+    "mean_error_predicted_minus_actual": 0.006924306008250306,
+    "r2": 0.1592272585332669
+  },
+  "bootstrap_interpretation": "Exploratory paired 95% user-cluster intervals, conditional on trained models and observed validation sample; negative delta favors model.",
+  "models": {
+    "ridge": {
+      "run": "regression_010pct",
+      "metrics": {
+        "rmse": 0.9944091493687739,
+        "mae": 0.772162335235139,
+        "mean_error_predicted_minus_actual": -0.052186833953579356,
+        "r2": 0.13285582534244245
+      },
+      "paired_user_bootstrap": {
+        "users": 2308,
+        "repetitions": 2000,
+        "seed": 42,
+        "rmse": {
+          "delta": 0.015237641967197124,
+          "ci95_lower": 0.009027445845629692,
+          "ci95_upper": 0.02230339017179383,
+          "interval_excludes_zero": true
+        },
+        "mae": {
+          "delta": 0.02472723180667402,
+          "ci95_lower": 0.02011968767701932,
+          "ci95_upper": 0.02988076895938529,
+          "interval_excludes_zero": true
+        }
+      },
+      "cold_start_cohorts": {
+        "warm_user_warm_movie": {
+          "rows": 57609,
+          "users": 661,
+          "baseline": {
+            "rmse": 0.851881805538256,
+            "mae": 0.6336839338373971,
+            "mean_error_predicted_minus_actual": 0.11851080128327224,
+            "r2": 0.28633303463932
+          },
+          "model": {
+            "rmse": 0.864300958945037,
+            "mae": 0.6457895406506062,
+            "mean_error_predicted_minus_actual": 0.20059141479697062,
+            "r2": 0.26537297873176413
+          },
+          "rmse_delta": 0.012419153406781014,
+          "mae_delta": 0.012105606813209158
+        },
+        "cold_user_warm_movie": {
+          "rows": 268183,
+          "users": 1641,
+          "baseline": {
+            "rmse": 0.9962809510375268,
+            "mae": 0.7653557600378915,
+            "mean_error_predicted_minus_actual": -0.018508487917981695,
+            "r2": 0.13636169723727964
+          },
+          "model": {
+            "rmse": 1.0115910677750817,
+            "mae": 0.7907681502598662,
+            "mean_error_predicted_minus_actual": -0.09615386850343166,
+            "r2": 0.10961422338487858
+          },
+          "rmse_delta": 0.01531011673755489,
+          "mae_delta": 0.025412390221974723
+        },
+        "warm_user_cold_movie": {
+          "rows": 9199,
+          "users": 493,
+          "baseline": {
+            "rmse": 0.8819438208433188,
+            "mae": 0.6708312678299648,
+            "mean_error_predicted_minus_actual": 0.07689272311676087,
+            "r2": 0.2196104655598744
+          },
+          "model": {
+            "rmse": 0.874152297895478,
+            "mae": 0.6840530062177956,
+            "mean_error_predicted_minus_actual": -0.06741572062675558,
+            "r2": 0.23333824301689465
+          },
+          "rmse_delta": -0.007791522947840801,
+          "mae_delta": 0.013221738387830806
+        },
+        "cold_user_cold_movie": {
+          "rows": 12091,
+          "users": 1233,
+          "baseline": {
+            "rmse": 1.207180588340802,
+            "mae": 0.9502102552898971,
+            "mean_error_predicted_minus_actual": -0.013866604732073086,
+            "r2": -0.00013196327735109925
+          },
+          "model": {
+            "rmse": 1.2440113161069428,
+            "mae": 1.0286311757011435,
+            "mean_error_predicted_minus_actual": -0.2697867328106504,
+            "r2": -0.062090397593980606
+          },
+          "rmse_delta": 0.036830727766140825,
+          "mae_delta": 0.07842092041124638
+        }
+      },
+      "gain_importance": null
+    },
+    "histogram_gradient_boosting": {
+      "run": "regression_010pct",
+      "metrics": {
+        "rmse": 0.9791080589200333,
+        "mae": 0.7451938986736573,
+        "mean_error_predicted_minus_actual": 0.03543526622584454,
+        "r2": 0.1593362160039724
+      },
+      "paired_user_bootstrap": {
+        "users": 2308,
+        "repetitions": 2000,
+        "seed": 42,
+        "rmse": {
+          "delta": -6.344848154349325e-05,
+          "ci95_lower": -0.004541862536757776,
+          "ci95_upper": 0.004083424725504491,
+          "interval_excludes_zero": false
+        },
+        "mae": {
+          "delta": -0.002241204754807713,
+          "ci95_lower": -0.005608095562670933,
+          "ci95_upper": 0.000940255259767413,
+          "interval_excludes_zero": false
+        }
+      },
+      "cold_start_cohorts": {
+        "warm_user_warm_movie": {
+          "rows": 57609,
+          "users": 661,
+          "baseline": {
+            "rmse": 0.851881805538256,
+            "mae": 0.6336839338373971,
+            "mean_error_predicted_minus_actual": 0.11851080128327224,
+            "r2": 0.28633303463932
+          },
+          "model": {
+            "rmse": 0.830239375758172,
+            "mae": 0.6210244984101309,
+            "mean_error_predicted_minus_actual": 0.11515889945736092,
+            "r2": 0.3221344507679227
+          },
+          "rmse_delta": -0.021642429780084016,
+          "mae_delta": -0.012659435427266219
+        },
+        "cold_user_warm_movie": {
+          "rows": 268183,
+          "users": 1641,
+          "baseline": {
+            "rmse": 0.9962809510375268,
+            "mae": 0.7653557600378915,
+            "mean_error_predicted_minus_actual": -0.018508487917981695,
+            "r2": 0.13636169723727964
+          },
+          "model": {
+            "rmse": 0.9996547410954569,
+            "mae": 0.7626337482647995,
+            "mean_error_predicted_minus_actual": 0.03359410807975282,
+            "r2": 0.13050257119782116
+          },
+          "rmse_delta": 0.0033737900579301483,
+          "mae_delta": -0.002722011773092059
+        },
+        "warm_user_cold_movie": {
+          "rows": 9199,
+          "users": 493,
+          "baseline": {
+            "rmse": 0.8819438208433188,
+            "mae": 0.6708312678299648,
+            "mean_error_predicted_minus_actual": 0.07689272311676087,
+            "r2": 0.2196104655598744
+          },
+          "model": {
+            "rmse": 0.8650415964844698,
+            "mae": 0.6751012340552625,
+            "mean_error_predicted_minus_actual": -0.07761809911112962,
+            "r2": 0.24923576406545567
+          },
+          "rmse_delta": -0.016902224358849027,
+          "mae_delta": 0.004269966225297628
+        },
+        "cold_user_cold_movie": {
+          "rows": 12091,
+          "users": 1233,
+          "baseline": {
+            "rmse": 1.207180588340802,
+            "mae": 0.9502102552898971,
+            "mean_error_predicted_minus_actual": -0.013866604732073086,
+            "r2": -0.00013196327735109925
+          },
+          "model": {
+            "rmse": 1.2248594252408098,
+            "mae": 1.0033186376286498,
+            "mean_error_predicted_minus_actual": -0.21756726160529333,
+            "r2": -0.029639790078863193
+          },
+          "rmse_delta": 0.01767883690000782,
+          "mae_delta": 0.0531083823387527
+        }
+      },
+      "gain_importance": null
+    },
+    "lightgbm": {
+      "run": "lightgbm_010pct",
+      "metrics": {
+        "rmse": 0.9785677558598233,
+        "mae": 0.7448510630393196,
+        "mean_error_predicted_minus_actual": 0.034419278287751695,
+        "r2": 0.16026377019228333
+      },
+      "paired_user_bootstrap": {
+        "users": 2308,
+        "repetitions": 2000,
+        "seed": 42,
+        "rmse": {
+          "delta": -0.0006037515417535166,
+          "ci95_lower": -0.0049384741096383826,
+          "ci95_upper": 0.0032393727675471234,
+          "interval_excludes_zero": false
+        },
+        "mae": {
+          "delta": -0.0025840403891453922,
+          "ci95_lower": -0.005707664368908366,
+          "ci95_upper": 0.00031455235675978524,
+          "interval_excludes_zero": false
+        }
+      },
+      "cold_start_cohorts": {
+        "warm_user_warm_movie": {
+          "rows": 57609,
+          "users": 661,
+          "baseline": {
+            "rmse": 0.851881805538256,
+            "mae": 0.6336839338373971,
+            "mean_error_predicted_minus_actual": 0.11851080128327224,
+            "r2": 0.28633303463932
+          },
+          "model": {
+            "rmse": 0.8215166614189499,
+            "mae": 0.6150478938358622,
+            "mean_error_predicted_minus_actual": 0.0991336430969467,
+            "r2": 0.33630329617207877
+          },
+          "rmse_delta": -0.03036514411930613,
+          "mae_delta": -0.018636040001534848
+        },
+        "cold_user_warm_movie": {
+          "rows": 268183,
+          "users": 1641,
+          "baseline": {
+            "rmse": 0.9962809510375268,
+            "mae": 0.7653557600378915,
+            "mean_error_predicted_minus_actual": -0.018508487917981695,
+            "r2": 0.13636169723727964
+          },
+          "model": {
+            "rmse": 1.0004934370477139,
+            "mae": 0.7632580651491346,
+            "mean_error_predicted_minus_actual": 0.03807274915731005,
+            "r2": 0.12904296748336608
+          },
+          "rmse_delta": 0.004212486010187089,
+          "mae_delta": -0.0020976948887568847
+        },
+        "warm_user_cold_movie": {
+          "rows": 9199,
+          "users": 493,
+          "baseline": {
+            "rmse": 0.8819438208433188,
+            "mae": 0.6708312678299648,
+            "mean_error_predicted_minus_actual": 0.07689272311676087,
+            "r2": 0.2196104655598744
+          },
+          "model": {
+            "rmse": 0.8675755053717632,
+            "mae": 0.6826225128831409,
+            "mean_error_predicted_minus_actual": -0.1354693310169327,
+            "r2": 0.24483099458894597
+          },
+          "rmse_delta": -0.014368315471555593,
+          "mae_delta": 0.01179124505317608
+        },
+        "cold_user_cold_movie": {
+          "rows": 12091,
+          "users": 1233,
+          "baseline": {
+            "rmse": 1.207180588340802,
+            "mae": 0.9502102552898971,
+            "mean_error_predicted_minus_actual": -0.013866604732073086,
+            "r2": -0.00013196327735109925
+          },
+          "model": {
+            "rmse": 1.2239349971159048,
+            "mae": 1.0023836211992845,
+            "mean_error_predicted_minus_actual": -0.22570174590461378,
+            "r2": -0.028086193350628008
+          },
+          "rmse_delta": 0.016754408775102814,
+          "mae_delta": 0.05217336590938737
+        }
+      },
+      "gain_importance": {
+        "method": "normalized total training split gain; not causal importance",
+        "feature_groups": {
+          "historical": 0.4460504565149731,
+          "content": 0.017276714028453915,
+          "affinity": 0.536672829456573
+        },
+        "features": {
+          "affinity_rating_mean": 0.3460020119895203,
+          "movie_mean_rating": 0.33996584614863,
+          "affinity_rating_weighted": 0.0717742992292226,
+          "affinity_rating_min": 0.057425040747674475,
+          "movie_positive_ratio": 0.030542845781604554,
+          "affinity_rating_max": 0.021475665456604832,
+          "affinity_rating_deviation": 0.01911107658277513,
+          "user_rating_count": 0.015147819332247518,
+          "user_rating_std": 0.011241556789455287,
+          "global_rating_count": 0.009864072454597911,
+          "affinity_positive_ratio": 0.009421758830958396,
+          "user_days_since_last_rating": 0.006480550452683963,
+          "user_history_days": 0.00644226073992635,
+          "movie_rating_count": 0.00629299076739156,
+          "release_year": 0.004884055679618398,
+          "global_mean_rating": 0.0046792467110782065,
+          "affinity_support_mean": 0.0046442101292365635,
+          "movie_rating_std": 0.0034044767160874125,
+          "global_positive_ratio": 0.002892984531991887,
+          "movie_age_years": 0.002727725022676256,
+          "user_positive_ratio": 0.0025514345321665725,
+          "affinity_support_max": 0.0023536071327196935,
+          "genre_drama": 0.0018993382230353874,
+          "user_mean_rating": 0.0018989603666796392,
+          "affinity_support_sum": 0.0018243743134399668,
+          "movie_history_days": 0.0015150069897801471,
+          "affinity_rating_std": 0.001361119102425161,
+          "genre_count": 0.0012127438748392708,
+          "title_char_count": 0.0011246913013675118,
+          "movie_days_since_last_rating": 0.000987976408591971,
+          "user_max_rating": 0.0009791277928196814,
+          "genre_action": 0.0007406847820101936,
+          "genre_horror": 0.0007176686644329929,
+          "affinity_genre_coverage": 0.0006361757896590036,
+          "user_min_rating": 0.0005930149152514377,
+          "movie_min_rating": 0.0005479175358485854,
+          "affinity_seen_genre_count": 0.0005397583862383334,
+          "genre_comedy": 0.0005150431758344842,
+          "genre_imax": 0.0004989464226086187,
+          "genre_romance": 0.00042230308482815954,
+          "title_word_count": 0.0004102234790032016,
+          "genre_adventure": 0.00039162034841784977,
+          "genre_crime": 0.00036370279947202264,
+          "genre_sci_fi": 0.00027161205829954034,
+          "genre_children": 0.0001936938729935987,
+          "genre_animation": 0.00012459707469104558,
+          "release_decade": 0.00011871162143417043,
+          "genre_musical": 0.0001119131473119312,
+          "genre_war": 0.0001097396044174199,
+          "genre_documentary": 0.00010028362035664533,
+          "genre_thriller": 9.368436876371116e-05,
+          "affinity_unseen_genre_count": 8.508802283555517e-05,
+          "genre_mystery": 8.081926313050214e-05,
+          "genre_fantasy": 7.649328531617164e-05,
+          "genre_western": 4.670136152216271e-05,
+          "genre_film_noir": 3.971789207266838e-05,
+          "movie_max_rating": 2.2367548140411185e-05,
+          "affinity_genre_count": 1.8643743262994823e-05,
+          "user_is_cold": 0.0,
+          "movie_is_cold": 0.0,
+          "genre_is_missing": 0.0,
+          "release_year_is_missing": 0.0,
+          "movie_release_in_future": 0.0,
+          "affinity_is_cold": 0.0
+        }
+      }
+    },
+    "xgboost": {
+      "run": "xgboost_010pct",
+      "metrics": {
+        "rmse": 0.9797187711492493,
+        "mae": 0.7434759558137758,
+        "mean_error_predicted_minus_actual": 0.04512710665528017,
+        "r2": 0.15828717189704833
+      },
+      "paired_user_bootstrap": {
+        "users": 2308,
+        "repetitions": 2000,
+        "seed": 42,
+        "rmse": {
+          "delta": 0.000547263747672555,
+          "ci95_lower": -0.003718397915495983,
+          "ci95_upper": 0.00425191706405007,
+          "interval_excludes_zero": false
+        },
+        "mae": {
+          "delta": -0.003959147614689185,
+          "ci95_lower": -0.007153140390929027,
+          "ci95_upper": -0.0008987357533929964,
+          "interval_excludes_zero": true
+        }
+      },
+      "cold_start_cohorts": {
+        "warm_user_warm_movie": {
+          "rows": 57609,
+          "users": 661,
+          "baseline": {
+            "rmse": 0.851881805538256,
+            "mae": 0.6336839338373971,
+            "mean_error_predicted_minus_actual": 0.11851080128327224,
+            "r2": 0.28633303463932
+          },
+          "model": {
+            "rmse": 0.821154357238825,
+            "mae": 0.6120543417189138,
+            "mean_error_predicted_minus_actual": 0.10662028422077789,
+            "r2": 0.3368885723514392
+          },
+          "rmse_delta": -0.03072744829943097,
+          "mae_delta": -0.021629592118483254
+        },
+        "cold_user_warm_movie": {
+          "rows": 268183,
+          "users": 1641,
+          "baseline": {
+            "rmse": 0.9962809510375268,
+            "mae": 0.7653557600378915,
+            "mean_error_predicted_minus_actual": -0.018508487917981695,
+            "r2": 0.13636169723727964
+          },
+          "model": {
+            "rmse": 1.00107523283662,
+            "mae": 0.7610681722737062,
+            "mean_error_predicted_minus_actual": 0.0548860865838954,
+            "r2": 0.12802973452071398
+          },
+          "rmse_delta": 0.004794281799093136,
+          "mae_delta": -0.004287587764185363
+        },
+        "warm_user_cold_movie": {
+          "rows": 9199,
+          "users": 493,
+          "baseline": {
+            "rmse": 0.8819438208433188,
+            "mae": 0.6708312678299648,
+            "mean_error_predicted_minus_actual": 0.07689272311676087,
+            "r2": 0.2196104655598744
+          },
+          "model": {
+            "rmse": 0.8690689314109608,
+            "mae": 0.6839794712761768,
+            "mean_error_predicted_minus_actual": -0.16377366985467637,
+            "r2": 0.24222889315628604
+          },
+          "rmse_delta": -0.012874889432358039,
+          "mae_delta": 0.013148203446211926
+        },
+        "cold_user_cold_movie": {
+          "rows": 12091,
+          "users": 1233,
+          "baseline": {
+            "rmse": 1.207180588340802,
+            "mae": 0.9502102552898971,
+            "mean_error_predicted_minus_actual": -0.013866604732073086,
+            "r2": -0.00013196327735109925
+          },
+          "model": {
+            "rmse": 1.2400619260532635,
+            "mae": 1.024713449881988,
+            "mean_error_predicted_minus_actual": -0.30538771738338366,
+            "r2": -0.05535741881947609
+          },
+          "rmse_delta": 0.03288133771246149,
+          "mae_delta": 0.07450319459209098
+        }
+      },
+      "gain_importance": {
+        "method": "normalized total training split gain; not causal importance",
+        "feature_groups": {
+          "historical": 0.43954993151934446,
+          "content": 0.016115631169345303,
+          "affinity": 0.5443344373113103
+        },
+        "features": {
+          "affinity_rating_mean": 0.3777474626723857,
+          "movie_mean_rating": 0.29404851889403477,
+          "movie_positive_ratio": 0.07782235891914996,
+          "affinity_rating_min": 0.05950216995645014,
+          "affinity_rating_weighted": 0.05083541454008157,
+          "affinity_rating_max": 0.019246800159394336,
+          "affinity_rating_deviation": 0.0189156564360232,
+          "user_rating_count": 0.01421545307826776,
+          "user_rating_std": 0.010726297569749667,
+          "global_rating_count": 0.008910313051326852,
+          "affinity_positive_ratio": 0.0074616436944465805,
+          "user_days_since_last_rating": 0.006311371219910015,
+          "movie_rating_count": 0.005714913597371784,
+          "user_history_days": 0.0048189354400100725,
+          "affinity_support_mean": 0.004758212115689366,
+          "global_mean_rating": 0.004587714539791718,
+          "release_year": 0.004525176206797882,
+          "global_positive_ratio": 0.002689075805800889,
+          "movie_age_years": 0.002424275059808343,
+          "movie_rating_std": 0.002379651196176455,
+          "affinity_support_max": 0.0018913896259048165,
+          "genre_drama": 0.0018702760448240205,
+          "user_positive_ratio": 0.0017544514332273613,
+          "user_mean_rating": 0.0016920768006655148,
+          "movie_history_days": 0.0015014274830577976,
+          "affinity_support_sum": 0.0014317365934463308,
+          "affinity_rating_std": 0.001245311998577058,
+          "genre_count": 0.0012220118048692045,
+          "movie_days_since_last_rating": 0.001000651571024146,
+          "title_char_count": 0.0009600424406202488,
+          "genre_horror": 0.0007447977787691814,
+          "genre_action": 0.000670063316594569,
+          "movie_min_rating": 0.000620125645554129,
+          "affinity_genre_coverage": 0.0006108443376575201,
+          "genre_comedy": 0.0004963036023251012,
+          "genre_imax": 0.00047695218487506876,
+          "affinity_seen_genre_count": 0.0004716129482731988,
+          "title_word_count": 0.000459933895912036,
+          "user_min_rating": 0.00044965692583093117,
+          "genre_romance": 0.0003374204131446691,
+          "genre_crime": 0.0002999229319411938,
+          "genre_sci_fi": 0.00029515749117997245,
+          "user_max_rating": 0.00027927216714543926,
+          "genre_adventure": 0.00026435431961726057,
+          "genre_children": 0.00019496041020393795,
+          "genre_musical": 0.00017313904577023596,
+          "affinity_unseen_genre_count": 0.00015006430023771912,
+          "genre_animation": 0.0001267150609665799,
+          "genre_war": 9.84085196572847e-05,
+          "genre_thriller": 9.839160204210069e-05,
+          "genre_documentary": 8.000486115550609e-05,
+          "genre_fantasy": 7.827014441528509e-05,
+          "affinity_genre_count": 6.61179327426968e-05,
+          "genre_mystery": 6.48360369258856e-05,
+          "release_decade": 6.394590341034297e-05,
+          "genre_western": 4.650671349398066e-05,
+          "genre_film_noir": 4.376538002541333e-05,
+          "movie_max_rating": 2.1623037213202578e-05,
+          "movie_is_cold": 6.043144036012792e-06,
+          "user_is_cold": 0.0,
+          "genre_is_missing": 0.0,
+          "release_year_is_missing": 0.0,
+          "movie_release_in_future": 0.0,
+          "affinity_is_cold": 0.0
+        }
+      }
+    }
+  },
+  "elapsed_seconds": 5.2544
+}
