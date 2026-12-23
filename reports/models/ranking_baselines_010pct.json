@@ -1,0 +1,143 @@
+{
+  "status": "passed",
+  "evaluation_partition": "validation",
+  "test_evaluated": false,
+  "evaluation_scope": "observed held-out movie reranking, not full-catalog retrieval",
+  "candidate_selection": "latest observed validation interaction per user/movie",
+  "unobserved_movies_included": false,
+  "eligibility": "at least max(K) unique candidates and one liked movie",
+  "metric_averaging": "macro average across the same eligible users",
+  "graded_gain": "2^relevance - 1",
+  "binary_relevance": "liked = 1 (rating >= 4.0)",
+  "score_tie_breaker": "ascending movieId",
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "duckdb_version": "2.0.1",
+  "sample_percentage": 10,
+  "seed": 42,
+  "smoothing_strength": 10.0,
+  "hybrid_movie_weight": 0.5,
+  "cutoffs": [
+    5,
+    10,
+    20
+  ],
+  "validation_interactions": 347082,
+  "duplicate_candidate_rows_removed": 0,
+  "cohort": {
+    "candidate_rows": 347082,
+    "candidate_users": 2308,
+    "minimum_candidates_per_user": 20,
+    "excluded_short_list_users": 250,
+    "excluded_no_liked_users": 2,
+    "eligible_users": 2056,
+    "eligible_candidate_rows": 344980,
+    "eligible_user_fraction": 0.8908145580589255,
+    "mean_eligible_candidates_per_user": 167.79182879377433
+  },
+  "models": {
+    "random_seeded": {
+      "5": {
+        "ndcg": 0.520079984488973,
+        "precision": 0.6198443579766537,
+        "recall": 0.082466610061859
+      },
+      "10": {
+        "ndcg": 0.5300649814020454,
+        "precision": 0.622908560311284,
+        "recall": 0.16535888729318213
+      },
+      "20": {
+        "ndcg": 0.5650181351526853,
+        "precision": 0.625170233463035,
+        "recall": 0.3304187541560627
+      }
+    },
+    "movie_popularity": {
+      "5": {
+        "ndcg": 0.6169127946719254,
+        "precision": 0.7208171206225681,
+        "recall": 0.09100394234165009
+      },
+      "10": {
+        "ndcg": 0.6142885130616873,
+        "precision": 0.7051556420233464,
+        "recall": 0.17759895597143868
+      },
+      "20": {
+        "ndcg": 0.6341679153901804,
+        "precision": 0.6899075875486381,
+        "recall": 0.34501353458771045
+      }
+    },
+    "movie_mean_shrunk": {
+      "5": {
+        "ndcg": 0.6707123297548044,
+        "precision": 0.769260700389105,
+        "recall": 0.10126889693638186
+      },
+      "10": {
+        "ndcg": 0.6703680615531739,
+        "precision": 0.7593385214007782,
+        "recall": 0.19563660632311244
+      },
+      "20": {
+        "ndcg": 0.6912014256537964,
+        "precision": 0.7399562256809338,
+        "recall": 0.37264813187590073
+      }
+    },
+    "movie_rate_shrunk": {
+      "5": {
+        "ndcg": 0.6692625728391335,
+        "precision": 0.7688715953307392,
+        "recall": 0.10146123795593753
+      },
+      "10": {
+        "ndcg": 0.6702311578422153,
+        "precision": 0.7595817120622569,
+        "recall": 0.195978546533265
+      },
+      "20": {
+        "ndcg": 0.6910012578521606,
+        "precision": 0.7405642023346303,
+        "recall": 0.37255711275443754
+      }
+    },
+    "genre_affinity": {
+      "5": {
+        "ndcg": 0.5691628486124494,
+        "precision": 0.6817120622568092,
+        "recall": 0.09041555749323066
+      },
+      "10": {
+        "ndcg": 0.5810470685318297,
+        "precision": 0.6807392996108949,
+        "recall": 0.17849652671532146
+      },
+      "20": {
+        "ndcg": 0.6108789927751797,
+        "precision": 0.6715223735408561,
+        "recall": 0.3495932369047414
+      }
+    },
+    "hybrid_movie_affinity": {
+      "5": {
+        "ndcg": 0.6715721486845388,
+        "precision": 0.7729571984435798,
+        "recall": 0.10217671213541447
+      },
+      "10": {
+        "ndcg": 0.672386796408423,
+        "precision": 0.7625000000000002,
+        "recall": 0.19735873550091718
+      },
+      "20": {
+        "ndcg": 0.6932593103085853,
+        "precision": 0.7419747081712063,
+        "recall": 0.37460980974056174
+      }
+    }
+  },
+  "elapsed_seconds": 0.9921
+}
