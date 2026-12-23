@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "contract_version": "1.0.0",
+  "feature_run": "data/processed/features/runs/full",
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "duckdb_version": "2.0.1",
+  "sample_percentage": 1,
+  "seed": 42,
+  "sampling_method": "HASH(CAST(userId AS BIGINT) + seed) % 100 < percentage",
+  "predictor_count": 64,
+  "total_columns": 70,
+  "feature_groups": {
+    "historical": [
+      "user_rating_count",
+      "user_mean_rating",
+      "user_rating_std",
+      "user_min_rating",
+      "user_max_rating",
+      "user_positive_ratio",
+      "user_days_since_last_rating",
+      "user_history_days",
+      "user_is_cold",
+      "movie_rating_count",
+      "movie_mean_rating",
+      "movie_rating_std",
+      "movie_min_rating",
+      "movie_max_rating",
+      "movie_positive_ratio",
+      "movie_days_since_last_rating",
+      "movie_history_days",
+      "movie_is_cold",
+      "global_rating_count",
+      "global_mean_rating",
+      "global_positive_ratio"
+    ],
+    "content": [
+      "genre_action",
+      "genre_adventure",
+      "genre_animation",
+      "genre_children",
+      "genre_comedy",
+      "genre_crime",
+      "genre_documentary",
+      "genre_drama",
+      "genre_fantasy",
+      "genre_film_noir",
+      "genre_horror",
+      "genre_imax",
+      "genre_musical",
+      "genre_mystery",
+      "genre_romance",
+      "genre_sci_fi",
+      "genre_thriller",
+      "genre_war",
+      "genre_western",
+      "genre_count",
+      "genre_is_missing",
+      "release_year",
+      "release_decade",
+      "release_year_is_missing",
+      "title_char_count",
+      "title_word_count",
+      "movie_age_years",
+      "movie_release_in_future"
+    ],
+    "affinity": [
+      "affinity_genre_count",
+      "affinity_seen_genre_count",
+      "affinity_unseen_genre_count",
+      "affinity_genre_coverage",
+      "affinity_support_sum",
+      "affinity_support_mean",
+      "affinity_support_max",
+      "affinity_rating_mean",
+      "affinity_rating_min",
+      "affinity_rating_max",
+      "affinity_rating_std",
+      "affinity_rating_weighted",
+      "affinity_positive_ratio",
+      "affinity_rating_deviation",
+      "affinity_is_cold"
+    ]
+  },
+  "partitions": {
+    "train": {
+      "full_rows": 25600164,
+      "sample_rows": 245077,
+      "sample_users": 1738,
+      "first_timestamp": 822873600,
+      "last_timestamp": 1538519136,
+      "invalid_feature_rows": 0,
+      "invalid_target_or_metadata_rows": 0,
+      "target_distributions": {
+        "rating": {
+          "0.5": 3359,
+          "1.0": 7581,
+          "1.5": 4372,
+          "2.0": 15865,
+          "2.5": 12450,
+          "3.0": 46973,
+          "3.5": 29011,
+          "4.0": 66476,
+          "4.5": 21702,
+          "5.0": 37288
+        },
+        "liked": {
+          "0": 119611,
+          "1": 125466
+        },
+        "relevance": {
+          "0": 43627,
+          "1": 75984,
+          "2": 66476,
+          "3": 58990
+        }
+      }
+    },
+    "validation": {
+      "full_rows": 3200021,
+      "sample_rows": 32649,
+      "sample_users": 228,
+      "first_timestamp": 1538595215,
+      "last_timestamp": 1604603573,
+      "invalid_feature_rows": 0,
+      "invalid_target_or_metadata_rows": 0,
+      "target_distributions": {
+        "rating": {
+          "0.5": 480,
+          "1.0": 671,
+          "1.5": 515,
+          "2.0": 2310,
+          "2.5": 1835,
+          "3.0": 4906,
+          "3.5": 5072,
+          "4.0": 8199,
+          "4.5": 4083,
+          "5.0": 4578
+        },
+        "liked": {
+          "0": 15789,
+          "1": 16860
+        },
+        "relevance": {
+          "0": 5811,
+          "1": 9978,
+          "2": 8199,
+          "3": 8661
+        }
+      }
+    },
+    "test": {
+      "manifest_rows": 3200019,
+      "schema_and_inventory": "passed",
+      "sample_status": "reserved_for_final_evaluation"
+    }
+  },
+  "elapsed_seconds": 4.3358
+}

@@ -1,0 +1,19 @@
+regression:
+  version: "1.0.0"
+  models:
+    ridge:
+      alpha: 10.0
+      solver: lsqr
+      tolerance: 0.0001
+      max_iter: 1000
+    histogram_gradient_boosting:
+      learning_rate: 0.08
+      max_iter: 120
+      max_leaf_nodes: 31
+      min_samples_leaf: 50
+      l2_regularization: 1.0
+      max_bins: 255
+  resources:
+    matrix_budget_mib: 2048
+  artifacts:
+    directory: models/experiments
