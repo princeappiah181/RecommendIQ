@@ -1,6 +1,8 @@
 """Scalable point-in-time personalized genre affinity computation."""
 
+from contextlib import ExitStack
 from pathlib import Path
+from tempfile import TemporaryDirectory
 from time import perf_counter
 from typing import Any
 
@@ -173,14 +175,111 @@ def build_training_content_batch(connection, bucket: int, n_buckets: int) -> Non
     """)
 
 
-def build_training_affinity_batch(
-    connection, config, bucket: int, n_buckets: int
-) -> None:
-    """Materialize personalized affinity features for one user bucket."""
+def write_partitioned_content(connection, directory, n_buckets, compression):
+    """Partition completed training context by user hash."""
+
+    validate_bucket(0, n_buckets)
+
+    if compression not in {"zstd", "snappy", "uncompressed"}:
+        raise ValueError("Unsupported compression format.")
+
+    columns = connection.execute("DESCRIBE train_content_features").fetchall()
+
+    names = [row[0] for row in columns]
+
+    partition_column = "__affinity_bucket"
+
+    if partition_column in names:
+        raise ValueError("Partition column already exists.")
+
+    projection = ", ".join('"' + name.replace('"', '""') + '"' for name in names)
+
+    started = perf_counter()
+
+    connection.execute(f"""
+        COPY (
+            SELECT *,
+                CAST(
+                    HASH(userId) % {n_buckets}
+                    AS INTEGER
+                ) AS {partition_column}
+            FROM train_content_features
+        )
+        TO {sql_literal(str(directory))}
+        (
+            FORMAT PARQUET,
+            PARTITION_BY ({partition_column}),
+            COMPRESSION {compression}
+        )
+    """)
+
+    elapsed = perf_counter() - started
+    files = list(directory.rglob("*.parquet"))
+
+    return projection, {
+        "content_partition_seconds": round(elapsed, 4),
+        "content_partition_files": len(files),
+        "content_partition_size_mib": round(
+            sum(file.stat().st_size for file in files) / 1024**2,
+            4,
+        ),
+    }
+
+
+def read_partitioned_content(connection, directory, bucket, n_buckets, projection):
+    """Read only the requested physical user partition."""
+
+    validate_bucket(bucket, n_buckets)
+
+    files = sorted((directory / f"__affinity_bucket={bucket}").glob("*.parquet"))
+
+    if files:
+        connection.execute(
+            f"""
+            CREATE OR REPLACE TEMP TABLE train_content_batch AS
+            SELECT {projection}
+            FROM read_parquet(?, hive_partitioning = false)
+            """,
+            [[str(file) for file in files]],
+        )
+    else:
+        connection.execute("""
+            CREATE OR REPLACE TEMP TABLE train_content_batch AS
+            SELECT * FROM train_content_features
+            WHERE FALSE
+        """)
+
+
+def _build_training_affinity_batch(
+    connection,
+    config,
+    bucket,
+    n_buckets,
+    *,
+    partition_directory=None,
+    projection=None,
+):
+    """Assemble an affinity batch before integrity validation."""
+
     validate_affinity_config(config)
     validate_bucket(bucket, n_buckets)
+
     build_training_genre_history_batch(connection, config, bucket, n_buckets)
-    build_training_content_batch(connection, bucket, n_buckets)
+
+    if partition_directory is None:
+        build_training_content_batch(connection, bucket, n_buckets)
+    else:
+        if projection is None:
+            raise ValueError("Missing partition projection.")
+
+        read_partitioned_content(
+            connection,
+            partition_directory,
+            bucket,
+            n_buckets,
+            projection,
+        )
+
     build_affinity_features(
         connection,
         partition="train",
@@ -189,10 +288,20 @@ def build_training_affinity_batch(
         content_relation="train_content_batch",
         output_relation="train_affinity_batch_view",
     )
+
     connection.execute("""
         CREATE OR REPLACE TEMP TABLE train_affinity_batch AS
         SELECT * FROM train_affinity_batch_view
     """)
+
+
+def build_training_affinity_batch(
+    connection, config, bucket: int, n_buckets: int
+) -> None:
+    """Build and validate a standalone affinity batch."""
+
+    _build_training_affinity_batch(connection, config, bucket, n_buckets)
+
     validate_affinity_batch(connection)
 
 
@@ -290,48 +399,126 @@ def materialize_training_affinity(
     config: dict[str, Any],
     optimization_config: dict[str, Any],
     output_directory: Path,
+    *,
+    partition_content: bool = False,
+    single_validation: bool = False,
 ) -> dict[str, Any]:
-    """Export all user buckets into a fresh directory; return inventory on success."""
+    """Export affinity batches using configurable execution strategies."""
+
     validate_affinity_config(config)
+
+    if type(partition_content) is not bool:
+        raise TypeError("partition_content must be boolean.")
+
+    if type(single_validation) is not bool:
+        raise TypeError("single_validation must be boolean.")
+
     n_buckets = optimization_config["batching"]["affinity_user_buckets"]
+
     validate_bucket(0, n_buckets)
-    compression = optimization_config["storage"]["compression"]
+
+    compression = optimization_config["storage"]["compression"].lower()
+
+    if compression not in {"zstd", "snappy", "uncompressed"}:
+        raise ValueError("Unsupported compression format.")
+
     minimum = optimization_config["resources"]["minimum_free_disk_gib"]
+
     directory = Path(output_directory)
     directory.mkdir(parents=True, exist_ok=True)
+
     if any(directory.iterdir()):
         raise ValueError("Affinity output directory must be empty.")
+
     ensure_disk_capacity(directory, minimum)
+
     expected = connection.execute("SELECT COUNT(*) FROM train_split").fetchone()[0]
+
     content_count = connection.execute(
         "SELECT COUNT(*) FROM train_content_features"
     ).fetchone()[0]
+
     if expected == 0 or content_count != expected:
         raise RuntimeError("Invalid training or content row count.")
+
     started = perf_counter()
     records = []
-    for bucket in range(n_buckets):
-        ensure_disk_capacity(directory, minimum)
-        batch_started = perf_counter()
-        try:
-            build_training_affinity_batch(connection, config, bucket, n_buckets)
-            record = export_affinity_batch(
-                connection, directory / f"bucket_{bucket:04d}.parquet", compression
+
+    partition_details = {
+        "content_partition_seconds": 0.0,
+        "content_partition_files": 0,
+        "content_partition_size_mib": 0.0,
+    }
+
+    with ExitStack() as stack:
+        partition_directory = None
+        projection = None
+
+        if partition_content:
+            temporary = stack.enter_context(
+                TemporaryDirectory(
+                    prefix="affinity_content_",
+                    dir=directory.parent,
+                )
             )
-            record["bucket"] = bucket
-            record["batch_seconds"] = round(perf_counter() - batch_started, 4)
-            records.append(record)
-        finally:
-            connection.execute("DROP VIEW IF EXISTS train_affinity_batch_view")
-            for table in (
-                "train_affinity_batch",
-                "train_content_batch",
-                "train_genre_history_batch",
-            ):
-                connection.execute(f"DROP TABLE IF EXISTS {table}")
+
+            partition_directory = Path(temporary) / "partitions"
+
+            projection, partition_details = write_partitioned_content(
+                connection,
+                partition_directory,
+                n_buckets,
+                compression,
+            )
+
+        for bucket in range(n_buckets):
+            ensure_disk_capacity(directory, minimum)
+            batch_started = perf_counter()
+
+            try:
+                if not partition_content and not single_validation:
+                    # Preserve the historical execution path.
+                    build_training_affinity_batch(connection, config, bucket, n_buckets)
+                else:
+                    _build_training_affinity_batch(
+                        connection,
+                        config,
+                        bucket,
+                        n_buckets,
+                        partition_directory=partition_directory,
+                        projection=projection,
+                    )
+
+                    if not single_validation:
+                        validate_affinity_batch(connection)
+
+                # Export always performs full integrity validation.
+                record = export_affinity_batch(
+                    connection,
+                    directory / f"bucket_{bucket:04d}.parquet",
+                    compression,
+                )
+
+                record["bucket"] = bucket
+                record["batch_seconds"] = round(perf_counter() - batch_started, 4)
+
+                records.append(record)
+
+            finally:
+                connection.execute("DROP VIEW IF EXISTS train_affinity_batch_view")
+
+                for table in (
+                    "train_affinity_batch",
+                    "train_content_batch",
+                    "train_genre_history_batch",
+                ):
+                    connection.execute(f"DROP TABLE IF EXISTS {table}")
+
     observed = sum(record["row_count"] for record in records)
+
     if observed != expected:
         raise RuntimeError("Total affinity row count mismatch.")
+
     return {
         "row_count": observed,
         "user_buckets": n_buckets,
@@ -339,4 +526,7 @@ def materialize_training_affinity(
         "size_bytes": sum(record["size_bytes"] for record in records),
         "elapsed_seconds": round(perf_counter() - started, 4),
         "peak_memory_mib": round(peak_memory_mib(), 4),
+        "partition_content": partition_content,
+        "single_validation": single_validation,
+        **partition_details,
     }

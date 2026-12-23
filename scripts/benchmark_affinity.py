@@ -323,11 +323,29 @@ def write_report(report, destination):
         temporary.unlink(missing_ok=True)
 
 
-def run_benchmark(sample_percentage, user_buckets, order="reference-first"):
+def run_benchmark(
+    sample_percentage,
+    user_buckets,
+    order="reference-first",
+    *,
+    materializer=None,
+    comparison_buckets=None,
+    report_directory=None,
+):
     """Run one workload; preserve a JSON report for success or failure."""
     if type(sample_percentage) is not int or not 1 <= sample_percentage <= 10:
         raise ValueError("Sample percentage must be an integer between 1 and 10.")
     validate_bucket(0, user_buckets)
+    comparison_count = (
+        user_buckets if comparison_buckets is None else comparison_buckets
+    )
+
+    validate_bucket(0, comparison_count)
+
+    selected_materializer = (
+        materialize_training_affinity if materializer is None else materializer
+    )
+
     if order not in {"reference-first", "optimized-first"}:
         raise ValueError("Invalid execution order.")
     started = perf_counter()
@@ -335,6 +353,9 @@ def run_benchmark(sample_percentage, user_buckets, order="reference-first"):
         "reports/features/benchmarks/"
         f"affinity_{sample_percentage}pct_u{user_buckets}.json"
     )
+    if report_directory is not None:
+        destination = Path(report_directory) / destination.name
+
     report = {
         "project": "RecommendIQ",
         "created_at": datetime.now(UTC).isoformat(),
@@ -349,6 +370,12 @@ def run_benchmark(sample_percentage, user_buckets, order="reference-first"):
         "memory_scope": "Cumulative process high-water mark, not isolated stage RSS.",
         "status": "failed",
     }
+    if comparison_buckets is not None:
+        report["comparison_buckets"] = comparison_count
+
+    if materializer is not None:
+        report["implementation"] = "integrated_materializer"
+
     try:
         config = deepcopy(load_feature_config())
         optimization = config["optimization"]
@@ -395,10 +422,26 @@ def run_benchmark(sample_percentage, user_buckets, order="reference-first"):
                     ensure_disk_capacity(directory, minimum)
                     LOGGER.info("Building and exporting optimized affinity.")
                     start = perf_counter()
-                    inventory = materialize_training_affinity(
+                    inventory = selected_materializer(
                         con, affinity_config, optimization, directory / "optimized"
                     )
                     report["optimized_seconds"] = perf_counter() - start
+
+                    if materializer is not None:
+                        for key in (
+                            "partition_content",
+                            "single_validation",
+                            "content_partition_seconds",
+                            "content_partition_files",
+                            "content_partition_size_mib",
+                        ):
+                            if key in inventory:
+                                report[key] = inventory[key]
+
+                        if inventory.get("partition_content"):
+                            report["timing_scope"] += (
+                                " Includes physical content partitioning."
+                            )
                     report["optimized_peak_memory_mib"] = round(peak_memory_mib(), 4)
                     report["output_files"] = len(inventory["files"])
                     report["optimized_size_mib"] = round(
@@ -425,7 +468,7 @@ def run_benchmark(sample_percentage, user_buckets, order="reference-first"):
                 stage = perf_counter()
                 report["equivalence"] = compare_affinity_features(
                     con,
-                    user_buckets,
+                    comparison_count,
                     float(tolerance["relative_tolerance"]),
                     float(tolerance["absolute_tolerance"]),
                 )

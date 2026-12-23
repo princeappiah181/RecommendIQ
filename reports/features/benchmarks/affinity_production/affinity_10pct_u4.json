@@ -1,0 +1,206 @@
+{
+  "project": "RecommendIQ",
+  "created_at": "2026-12-23T07:59:43.747612+00:00",
+  "sample_percentage": 10,
+  "user_buckets": 4,
+  "execution_order": "reference-first",
+  "duckdb_version": "2.0.1",
+  "python_version": "3.12.7",
+  "sampling_method": "HASH(userId) % 100 < sample_percentage",
+  "timing_scope": "Affinity computation and Parquet export; shared context and final equivalence excluded. Optimized includes batch integrity checks.",
+  "memory_scope": "Cumulative process high-water mark, not isolated stage RSS.",
+  "status": "success",
+  "comparison_buckets": 4,
+  "implementation": "integrated_materializer",
+  "resources": {
+    "threads": 2,
+    "memory_limit": "3GB",
+    "max_temp_directory_size": "5GiB",
+    "minimum_free_disk_gib": 3.0
+  },
+  "compression": "zstd",
+  "sample_rows": 2639448,
+  "sample_users": 17118,
+  "shared_context_size_mib": 166.0306,
+  "preparation_seconds": 39.7683,
+  "preparation_peak_memory_mib": 1466.1094,
+  "reference_seconds": 4.6451,
+  "reference_size_mib": 292.6781,
+  "reference_peak_memory_mib": 1895.4844,
+  "optimized_seconds": 7.2981,
+  "partition_content": false,
+  "single_validation": true,
+  "content_partition_seconds": 0.0,
+  "content_partition_files": 0,
+  "content_partition_size_mib": 0.0,
+  "optimized_peak_memory_mib": 1895.4844,
+  "output_files": 4,
+  "optimized_size_mib": 320.8373,
+  "batches": [
+    {
+      "file": "bucket_0000.parquet",
+      "row_count": 785859,
+      "size_bytes": 100603302,
+      "elapsed_seconds": 0.734,
+      "peak_memory_mib": 1895.4844,
+      "bucket": 0,
+      "batch_seconds": 2.07
+    },
+    {
+      "file": "bucket_0001.parquet",
+      "row_count": 778488,
+      "size_bytes": 99946609,
+      "elapsed_seconds": 0.7312,
+      "peak_memory_mib": 1895.4844,
+      "bucket": 1,
+      "batch_seconds": 2.0691
+    },
+    {
+      "file": "bucket_0002.parquet",
+      "row_count": 534144,
+      "size_bytes": 66982608,
+      "elapsed_seconds": 0.5249,
+      "peak_memory_mib": 1895.4844,
+      "bucket": 2,
+      "batch_seconds": 1.5247
+    },
+    {
+      "file": "bucket_0003.parquet",
+      "row_count": 540957,
+      "size_bytes": 68889803,
+      "elapsed_seconds": 0.5149,
+      "peak_memory_mib": 1895.4844,
+      "bucket": 3,
+      "batch_seconds": 1.5325
+    }
+  ],
+  "equivalence": {
+    "reference_rows": 2639448,
+    "optimized_rows": 2639448,
+    "compared_rows": 2639448,
+    "original_columns": 55,
+    "missing_keys": 0,
+    "original_value_mismatches": {
+      "reference": 0,
+      "optimized": 0
+    },
+    "relative_tolerance": 1e-08,
+    "absolute_tolerance": 1e-08,
+    "features": [
+      {
+        "feature": "affinity_genre_count",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "exact",
+        "passed": true
+      },
+      {
+        "feature": "affinity_seen_genre_count",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "exact",
+        "passed": true
+      },
+      {
+        "feature": "affinity_unseen_genre_count",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "exact",
+        "passed": true
+      },
+      {
+        "feature": "affinity_genre_coverage",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_support_sum",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "exact",
+        "passed": true
+      },
+      {
+        "feature": "affinity_support_mean",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_support_max",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "exact",
+        "passed": true
+      },
+      {
+        "feature": "affinity_rating_mean",
+        "mismatches": 0,
+        "max_absolute_difference": 1.7763568394002505e-15,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_rating_min",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_rating_max",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_rating_std",
+        "mismatches": 0,
+        "max_absolute_difference": 9.298117831235686e-16,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_rating_weighted",
+        "mismatches": 0,
+        "max_absolute_difference": 1.7763568394002505e-15,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_positive_ratio",
+        "mismatches": 0,
+        "max_absolute_difference": 4.440892098500626e-16,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_rating_deviation",
+        "mismatches": 0,
+        "max_absolute_difference": 1.7763568394002505e-15,
+        "comparison": "tolerance",
+        "passed": true
+      },
+      {
+        "feature": "affinity_is_cold",
+        "mismatches": 0,
+        "max_absolute_difference": 0.0,
+        "comparison": "exact",
+        "passed": true
+      }
+    ],
+    "feature_mismatches": 0,
+    "maximum_absolute_difference": 1.7763568394002505e-15,
+    "passed": true
+  },
+  "comparison_seconds": 6.7936,
+  "speedup": 0.6365,
+  "runtime_reduction_pct": -57.1124,
+  "optimized_rows_per_second": 361662.52,
+  "total_seconds": 58.6277,
+  "peak_memory_mib": 2100.4375
+}

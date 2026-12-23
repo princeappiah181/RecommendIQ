@@ -1,0 +1,4 @@
+sample_percentage,sample_rows,user_buckets,comparison_buckets,physical_partitioning,single_validation,baseline_optimized_seconds,production_optimized_seconds,materialization_reduction_pct,baseline_comparison_seconds,production_comparison_seconds,baseline_total_seconds,production_total_seconds,total_runtime_reduction_pct,peak_memory_mib,equivalence_passed,feature_mismatches,original_value_mismatches
+10,2639448,4,4,False,True,8.1417,7.2981,10.3615,6.8849,6.7936,59.9032,58.6277,2.1293,2100.4375,True,0,0
+10,2639448,16,4,True,True,13.6332,10.6522,21.8657,19.0839,6.8709,76.9467,61.609,19.9329,2016.7031,True,0,0
+10,2639448,32,4,True,True,19.9223,13.5953,31.7584,36.0674,7.0213,100.2812,64.5919,35.5892,2142.4531,True,0,0

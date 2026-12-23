@@ -111,6 +111,10 @@ features:
 
 
   
+    affinity:
+      partition_content: false
+      single_validation: true
+
     resources:
       threads: 2
       memory_limit: "3GB"
@@ -124,6 +128,7 @@ features:
 
     benchmarking:
       sample_percentages: [1, 5, 10]
+      affinity_comparison_buckets: 4
 
     equivalence:
       relative_tolerance: 1.0e-8

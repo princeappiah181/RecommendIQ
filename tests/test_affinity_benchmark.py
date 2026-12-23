@@ -268,3 +268,141 @@ def test_summary_preserves_failed_runs(tmp_path):
     assert records[1]["equivalence_passed"] is None
     assert records[1]["status"] == "failed"
     assert records[1]["error"] == "Example resource failure"
+
+
+@pytest.mark.parametrize("buckets", [1, 8])
+@pytest.mark.parametrize("partition_content", [False, True])
+@pytest.mark.parametrize("single_validation", [False, True])
+def test_production_affinity_equivalence(
+    connection,
+    affinity_config,
+    tmp_path,
+    monkeypatch,
+    buckets,
+    partition_content,
+    single_validation,
+):
+    """All production execution strategies must preserve equivalence."""
+
+    from src.features import optimized_affinity as optimized
+
+    build_training_genre_history(connection, affinity_config)
+    build_affinity_features(connection, "train", affinity_config)
+
+    reference = tmp_path / "reference.parquet"
+
+    export_parquet(
+        connection,
+        "train_affinity_features",
+        reference,
+        "zstd",
+    )
+
+    calls = 0
+    original_validate = optimized.validate_affinity_batch
+
+    def counted_validation(con):
+        nonlocal calls
+        calls += 1
+        return original_validate(con)
+
+    monkeypatch.setattr(
+        optimized,
+        "validate_affinity_batch",
+        counted_validation,
+    )
+
+    inventory = optimized.materialize_training_affinity(
+        connection,
+        affinity_config,
+        optimization_config(buckets),
+        tmp_path / "batches",
+        partition_content=partition_content,
+        single_validation=single_validation,
+    )
+
+    assert inventory["row_count"] == 10
+    assert len(inventory["files"]) == buckets
+    assert inventory["partition_content"] == partition_content
+    assert inventory["single_validation"] == single_validation
+
+    expected_validations = buckets if single_validation else buckets * 2
+
+    assert calls == expected_validations
+
+    if partition_content:
+        assert inventory["content_partition_files"] > 0
+    else:
+        assert inventory["content_partition_files"] == 0
+
+    assert not list(tmp_path.glob("affinity_content_*"))
+
+    register_parquet(
+        connection,
+        "reference_affinity",
+        [reference],
+    )
+
+    register_parquet(
+        connection,
+        "optimized_affinity",
+        [record["file"] for record in inventory["files"]],
+    )
+
+    result = compare_affinity_features(connection, 4)
+
+    assert result["passed"]
+    assert result["compared_rows"] == 10
+    assert result["feature_mismatches"] == 0
+
+    assert result["original_value_mismatches"] == {
+        "reference": 0,
+        "optimized": 0,
+    }
+
+
+@pytest.mark.parametrize("partition_content", [False, True])
+def test_single_validation_rejects_corrupted_batch(
+    connection,
+    affinity_config,
+    tmp_path,
+    monkeypatch,
+    partition_content,
+):
+    """Deferred validation must still prevent invalid exports."""
+
+    from src.features import optimized_affinity as optimized
+
+    original_build = optimized._build_training_affinity_batch
+
+    def corrupt_batch(*args, **kwargs):
+        original_build(*args, **kwargs)
+
+        connection.execute("""
+            UPDATE train_affinity_batch
+            SET affinity_rating_mean = NULL
+        """)
+
+    monkeypatch.setattr(
+        optimized,
+        "_build_training_affinity_batch",
+        corrupt_batch,
+    )
+
+    output = tmp_path / "batches"
+
+    with pytest.raises(
+        RuntimeError,
+        match="Null or non-finite",
+    ):
+        optimized.materialize_training_affinity(
+            connection,
+            affinity_config,
+            optimization_config(1),
+            output,
+            partition_content=partition_content,
+            single_validation=True,
+        )
+
+    assert not list(output.glob("*.parquet"))
+    assert not list(tmp_path.glob("affinity_content_*"))
