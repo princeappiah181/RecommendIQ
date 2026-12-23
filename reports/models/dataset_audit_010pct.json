@@ -1,0 +1,158 @@
+{
+  "status": "passed",
+  "contract_version": "1.0.0",
+  "feature_run": "data/processed/features/runs/full",
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "duckdb_version": "2.0.1",
+  "sample_percentage": 10,
+  "seed": 42,
+  "sampling_method": "HASH(CAST(userId AS BIGINT) + seed) % 100 < percentage",
+  "predictor_count": 64,
+  "total_columns": 70,
+  "feature_groups": {
+    "historical": [
+      "user_rating_count",
+      "user_mean_rating",
+      "user_rating_std",
+      "user_min_rating",
+      "user_max_rating",
+      "user_positive_ratio",
+      "user_days_since_last_rating",
+      "user_history_days",
+      "user_is_cold",
+      "movie_rating_count",
+      "movie_mean_rating",
+      "movie_rating_std",
+      "movie_min_rating",
+      "movie_max_rating",
+      "movie_positive_ratio",
+      "movie_days_since_last_rating",
+      "movie_history_days",
+      "movie_is_cold",
+      "global_rating_count",
+      "global_mean_rating",
+      "global_positive_ratio"
+    ],
+    "content": [
+      "genre_action",
+      "genre_adventure",
+      "genre_animation",
+      "genre_children",
+      "genre_comedy",
+      "genre_crime",
+      "genre_documentary",
+      "genre_drama",
+      "genre_fantasy",
+      "genre_film_noir",
+      "genre_horror",
+      "genre_imax",
+      "genre_musical",
+      "genre_mystery",
+      "genre_romance",
+      "genre_sci_fi",
+      "genre_thriller",
+      "genre_war",
+      "genre_western",
+      "genre_count",
+      "genre_is_missing",
+      "release_year",
+      "release_decade",
+      "release_year_is_missing",
+      "title_char_count",
+      "title_word_count",
+      "movie_age_years",
+      "movie_release_in_future"
+    ],
+    "affinity": [
+      "affinity_genre_count",
+      "affinity_seen_genre_count",
+      "affinity_unseen_genre_count",
+      "affinity_genre_coverage",
+      "affinity_support_sum",
+      "affinity_support_mean",
+      "affinity_support_max",
+      "affinity_rating_mean",
+      "affinity_rating_min",
+      "affinity_rating_max",
+      "affinity_rating_std",
+      "affinity_rating_weighted",
+      "affinity_positive_ratio",
+      "affinity_rating_deviation",
+      "affinity_is_cold"
+    ]
+  },
+  "partitions": {
+    "train": {
+      "full_rows": 25600164,
+      "sample_rows": 2547020,
+      "sample_users": 17052,
+      "first_timestamp": 789652009,
+      "last_timestamp": 1538548590,
+      "invalid_feature_rows": 0,
+      "invalid_target_or_metadata_rows": 0,
+      "target_distributions": {
+        "rating": {
+          "0.5": 39795,
+          "1.0": 79063,
+          "1.5": 41665,
+          "2.0": 168400,
+          "2.5": 129332,
+          "3.0": 503979,
+          "3.5": 312346,
+          "4.0": 679801,
+          "4.5": 218047,
+          "5.0": 374592
+        },
+        "liked": {
+          "0": 1274580,
+          "1": 1272440
+        },
+        "relevance": {
+          "0": 458255,
+          "1": 816325,
+          "2": 679801,
+          "3": 592639
+        }
+      }
+    },
+    "validation": {
+      "full_rows": 3200021,
+      "sample_rows": 347082,
+      "sample_users": 2308,
+      "first_timestamp": 1538561370,
+      "last_timestamp": 1604605324,
+      "invalid_feature_rows": 0,
+      "invalid_target_or_metadata_rows": 0,
+      "target_distributions": {
+        "rating": {
+          "0.5": 6829,
+          "1.0": 7943,
+          "1.5": 7816,
+          "2.0": 17873,
+          "2.5": 23436,
+          "3.0": 52348,
+          "3.5": 58832,
+          "4.0": 79259,
+          "4.5": 39832,
+          "5.0": 52914
+        },
+        "liked": {
+          "0": 175077,
+          "1": 172005
+        },
+        "relevance": {
+          "0": 63897,
+          "1": 111180,
+          "2": 79259,
+          "3": 92746
+        }
+      }
+    },
+    "test": {
+      "manifest_rows": 3200019,
+      "schema_and_inventory": "passed",
+      "sample_status": "reserved_for_final_evaluation"
+    }
+  },
+  "elapsed_seconds": 4.5521
+}

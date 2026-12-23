@@ -1,0 +1,16 @@
+models:
+  contract_version: "1.0.0"
+  dataset:
+    run_directory: data/processed/features/runs/full
+    expected_rows:
+      train: 25600164
+      validation: 3200021
+      test: 3200019
+  sampling:
+    seed: 42
+    default_percentage: 10
+  resources:
+    threads: 2
+    memory_limit: "3GB"
+  reports:
+    directory: reports/models
