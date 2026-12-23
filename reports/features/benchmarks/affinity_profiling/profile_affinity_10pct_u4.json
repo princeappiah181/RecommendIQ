@@ -1,0 +1,53 @@
+{
+  "sample_percentage": 10,
+  "user_buckets": 4,
+  "sample_rows": 2639448,
+  "benchmark_status": "success",
+  "timings": {
+    "prepare_shared_inputs": {
+      "calls": 1,
+      "inclusive_seconds": 39.334755,
+      "exclusive_seconds": 39.334755
+    },
+    "build_training_genre_history_batch": {
+      "calls": 4,
+      "inclusive_seconds": 1.884661,
+      "exclusive_seconds": 1.884661
+    },
+    "build_training_content_batch": {
+      "calls": 4,
+      "inclusive_seconds": 1.28939,
+      "exclusive_seconds": 1.28939
+    },
+    "build_affinity_features": {
+      "calls": 4,
+      "inclusive_seconds": 0.007375,
+      "exclusive_seconds": 0.007375
+    },
+    "validate_affinity_batch": {
+      "calls": 8,
+      "inclusive_seconds": 1.438441,
+      "exclusive_seconds": 1.438441
+    },
+    "build_training_affinity_batch": {
+      "calls": 4,
+      "inclusive_seconds": 5.421158,
+      "exclusive_seconds": 1.51117
+    },
+    "export_affinity_batch": {
+      "calls": 4,
+      "inclusive_seconds": 2.47667,
+      "exclusive_seconds": 1.766791
+    },
+    "materialize_training_affinity": {
+      "calls": 1,
+      "inclusive_seconds": 8.000853,
+      "exclusive_seconds": 0.103026
+    },
+    "compare_affinity_features": {
+      "calls": 1,
+      "inclusive_seconds": 6.86547,
+      "exclusive_seconds": 6.86547
+    }
+  }
+}
