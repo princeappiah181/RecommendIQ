@@ -253,3 +253,5 @@ reports/eda/tables/*.csv
 # Generated feature benchmark artifacts
 reports/features/benchmarks/*
 !reports/features/benchmarks/.gitkeep
+
+.DS_Store
