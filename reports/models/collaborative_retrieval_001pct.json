@@ -1,0 +1,305 @@
+{
+  "sample_percentage": 1,
+  "seed": 42,
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "23c314383fe41bbfcca03789cde7d75a8cb9a874017999fa7def85bd7a70bbe0",
+  "duckdb_version": "2.0.1",
+  "cutoffs": [
+    50,
+    100,
+    200,
+    500
+  ],
+  "selection_metric": "recall_known_macro@200",
+  "status": "passed",
+  "task": "collaborative_retrieval",
+  "evaluation_partition": "validation",
+  "test_evaluated": false,
+  "evaluation_scope": "frozen training-cutoff catalog retrieval of novel observed positives",
+  "positive_definition": "latest observed validation rating liked=1; exclude any train-seen movie",
+  "unobserved_items": "unjudged; SVD models implicit positive indicators, not explicit dislikes",
+  "validation_rows": 32649,
+  "query_users": 228,
+  "personalized_query_users": 60,
+  "popularity_fallback_users": 168,
+  "training_catalog_movies": 50977,
+  "training_interactions": 25600164,
+  "train_max_timestamp": 1538551305,
+  "sample_validation_min_timestamp": 1538595215,
+  "baseline_report_sha256": "328f944c4d567d402102abf7690bb17ea7d546c332730b1a6a013db4897a9864",
+  "artifact_reused": false,
+  "artifact_directory": "/Users/princeappiah/Projects/RecommendIQ/models/experiments/retrieval_svd_064",
+  "artifact_manifest_sha256": "68943b3416a2bd709f562db5c8f9d45fac704d3b0a6b4b2bbabd6685ac669811",
+  "factor_artifact_sha256": "d44face54669b921aac8c409c4bab3f6fdbc83b60c6e41ea4db1e82a1def2d4a",
+  "factor_training": {
+    "status": "passed",
+    "task": "implicit_positive_svd",
+    "training_partition": "train",
+    "test_evaluated": false,
+    "validation_used_for_fit": false,
+    "interaction_weighting": "binary latest liked training user-movie pairs",
+    "n_components": 64,
+    "n_iter": 5,
+    "sklearn_version": "1.10.0",
+    "scipy_version": "1.18.1",
+    "duckdb_version": "2.0.1",
+    "numpy_version": "2.5.5",
+    "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+    "seed": 42,
+    "training_rows": 25600164,
+    "train_max_timestamp": 1538551305,
+    "training_catalog_movies": 50977,
+    "matrix_shape": [
+      170261,
+      50977
+    ],
+    "positive_pairs": 12758783,
+    "matrix_density": 0.0014700083363425706,
+    "csr_memory_mib": 97.99128723144531,
+    "embedding_memory_mib": 55.246307373046875,
+    "movies_with_positive_support": 34640,
+    "explained_variance_ratio_sum": 0.31596609950065613,
+    "fit_seconds": 2.6298,
+    "artifact": "factors.npz",
+    "artifact_sha256": "d44face54669b921aac8c409c4bab3f6fdbc83b60c6e41ea4db1e82a1def2d4a",
+    "artifact_size_mib": 55.24778747558594,
+    "process_peak_memory_mib": 2315.8125
+  },
+  "methods": {
+    "popularity": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.1646643409397188,
+          "recall_known_micro": 0.12229140722291407,
+          "recall_all_novel_macro": 0.15298148597121702,
+          "recall_all_novel_micro": 0.11648873072360617,
+          "hit_rate_known": 0.8678414096916299,
+          "warm_recall_known": 0.10273363283630384,
+          "cold_recall_known": 0.18641381580937053,
+          "catalog_coverage": 0.00510033936873492,
+          "unique_recommended_movies": 260,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.24096252384885786,
+          "recall_known_micro": 0.19458281444582815,
+          "recall_all_novel_macro": 0.22531710770916893,
+          "recall_all_novel_micro": 0.185349940688019,
+          "hit_rate_known": 0.8942731277533039,
+          "warm_recall_known": 0.13984656813240437,
+          "cold_recall_known": 0.2764734844873742,
+          "catalog_coverage": 0.008376326578653118,
+          "unique_recommended_movies": 427,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.3488759428934983,
+          "recall_known_micro": 0.29190535491905356,
+          "recall_all_novel_macro": 0.3221191234081137,
+          "recall_all_novel_micro": 0.27805456702253856,
+          "hit_rate_known": 0.9295154185022027,
+          "warm_recall_known": 0.23700285080110628,
+          "cold_recall_known": 0.3881647073783264,
+          "catalog_coverage": 0.013672832846185534,
+          "unique_recommended_movies": 697,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.5272961553125735,
+          "recall_known_micro": 0.46718555417185553,
+          "recall_all_novel_macro": 0.49184941436792884,
+          "recall_all_novel_micro": 0.44501779359430604,
+          "hit_rate_known": 0.960352422907489,
+          "warm_recall_known": 0.3667071208760064,
+          "cold_recall_known": 0.5836934947873204,
+          "catalog_coverage": 0.02679639837573808,
+          "unique_recommended_movies": 1366,
+          "mean_candidates": 500.0
+        }
+      }
+    },
+    "svd_dot": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.18376874841017304,
+          "recall_known_micro": 0.12764632627646327,
+          "recall_all_novel_macro": 0.1670803473119409,
+          "recall_all_novel_micro": 0.12158956109134045,
+          "hit_rate_known": 0.9030837004405287,
+          "warm_recall_known": 0.17623703107008598,
+          "cold_recall_known": 0.18641381580937053,
+          "catalog_coverage": 0.014830217549090766,
+          "unique_recommended_movies": 756,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.2748837269623053,
+          "recall_known_micro": 0.20523038605230387,
+          "recall_all_novel_macro": 0.2506167866329207,
+          "recall_all_novel_micro": 0.19549228944246738,
+          "hit_rate_known": 0.933920704845815,
+          "warm_recall_known": 0.2703569597722785,
+          "cold_recall_known": 0.2764734844873742,
+          "catalog_coverage": 0.02228455970339565,
+          "unique_recommended_movies": 1136,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.3816871814948253,
+          "recall_known_micro": 0.3055417185554172,
+          "recall_all_novel_macro": 0.3501590050872051,
+          "recall_all_novel_micro": 0.29104389086595495,
+          "hit_rate_known": 0.9515418502202643,
+          "warm_recall_known": 0.36324270101299166,
+          "cold_recall_known": 0.3881647073783264,
+          "catalog_coverage": 0.03301488906761873,
+          "unique_recommended_movies": 1683,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.5708389530515209,
+          "recall_known_micro": 0.48580323785803237,
+          "recall_all_novel_macro": 0.5280035921443187,
+          "recall_all_novel_micro": 0.4627520759193357,
+          "hit_rate_known": 0.9691629955947136,
+          "warm_recall_known": 0.5342361901428051,
+          "cold_recall_known": 0.5836934947873204,
+          "catalog_coverage": 0.056358750024520864,
+          "unique_recommended_movies": 2873,
+          "mean_candidates": 500.0
+        }
+      }
+    },
+    "svd_cosine": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.15777725034881732,
+          "recall_known_micro": 0.12173100871731009,
+          "recall_all_novel_macro": 0.14801625847282893,
+          "recall_all_novel_micro": 0.11595492289442468,
+          "hit_rate_known": 0.8634361233480177,
+          "warm_recall_known": 0.07623584361368306,
+          "cold_recall_known": 0.18641381580937053,
+          "catalog_coverage": 0.04723698923043725,
+          "unique_recommended_movies": 2408,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.23576197090836773,
+          "recall_known_micro": 0.1935865504358655,
+          "recall_all_novel_macro": 0.220425306318504,
+          "recall_all_novel_micro": 0.18440094899169632,
+          "hit_rate_known": 0.9074889867841409,
+          "warm_recall_known": 0.11983766105628167,
+          "cold_recall_known": 0.2764734844873742,
+          "catalog_coverage": 0.08654883574945564,
+          "unique_recommended_movies": 4412,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.3271219940616259,
+          "recall_known_micro": 0.28823163138231633,
+          "recall_all_novel_macro": 0.30605220040159326,
+          "recall_all_novel_micro": 0.27455516014234876,
+          "hit_rate_known": 0.920704845814978,
+          "warm_recall_known": 0.15330545444797017,
+          "cold_recall_known": 0.3881647073783264,
+          "catalog_coverage": 0.15149969594130686,
+          "unique_recommended_movies": 7723,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.5053059277353065,
+          "recall_known_micro": 0.46307596513075966,
+          "recall_all_novel_macro": 0.4739799540525626,
+          "recall_all_novel_micro": 0.4411032028469751,
+          "hit_rate_known": 0.9427312775330396,
+          "warm_recall_known": 0.2821006520617756,
+          "cold_recall_known": 0.5836934947873204,
+          "catalog_coverage": 0.2991937540459423,
+          "unique_recommended_movies": 15252,
+          "mean_candidates": 500.0
+        }
+      }
+    }
+  },
+  "paired_recall_vs_popularity": {
+    "svd_dot": {
+      "all_users": {
+        "users": 227,
+        "delta": 0.032811238601327085,
+        "ci95_lower": 0.018508854619169894,
+        "ci95_upper": 0.04868551901376365,
+        "repetitions": 2000,
+        "seed": 42,
+        "direction": "candidate_minus_popularity"
+      },
+      "warm_users": {
+        "users": 59,
+        "delta": 0.12623985021188555,
+        "ci95_lower": 0.07523265636648893,
+        "ci95_upper": 0.17863011601743262,
+        "repetitions": 2000,
+        "seed": 42,
+        "direction": "candidate_minus_popularity"
+      }
+    },
+    "svd_cosine": {
+      "all_users": {
+        "users": 227,
+        "delta": -0.02175394883187235,
+        "ci95_lower": -0.0439780099718435,
+        "ci95_upper": 1.7054214053955435e-05,
+        "repetitions": 2000,
+        "seed": 42,
+        "direction": "candidate_minus_popularity"
+      },
+      "warm_users": {
+        "users": 59,
+        "delta": -0.08369739635313601,
+        "ci95_lower": -0.17480815158873145,
+        "ci95_upper": -0.005640357338830016,
+        "repetitions": 2000,
+        "seed": 42,
+        "direction": "candidate_minus_popularity"
+      }
+    }
+  },
+  "best_validation_method": "svd_dot",
+  "retrieval_seconds": 0.2238,
+  "elapsed_seconds": 7.0064,
+  "process_peak_memory_mib": 2315.8125
+}

@@ -1,0 +1,8 @@
+collaborative:
+  version: "1.0.0"
+  n_components: 64
+  n_iter: 5
+  bootstrap_repetitions: 2000
+  artifacts:
+    directory: models/experiments
+    run_name: retrieval_svd_064
