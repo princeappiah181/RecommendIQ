@@ -1,0 +1,40 @@
+{
+  "status": "passed",
+  "task": "frozen_recommendation_http_smoke",
+  "bundle_manifest_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+  "portable_smoke_sha256": "8cb9bb024bf393f1985fa28462dc791f890ae4aa01956dfcf0d882cb18540187",
+  "reference_queries": 16,
+  "warm_reference_queries": 8,
+  "cold_reference_queries": 8,
+  "reference_candidate_rows": 3200,
+  "candidate_key_mismatches": 0,
+  "recommendation_rank_mismatches": 0,
+  "maximum_final_score_absolute_difference": 0.0,
+  "top_k_prefix_parity": true,
+  "unseen_user_fallback_passed": true,
+  "invalid_request_rejected": true,
+  "http_latency_ms": {
+    "minimum": 63.2368,
+    "median": 71.8645,
+    "p95": 133.363,
+    "maximum": 276.4966,
+    "observations": 16
+  },
+  "engine_latency_ms": {
+    "minimum": 60.6583,
+    "median": 69.5901,
+    "p95": 129.9237,
+    "maximum": 272.47,
+    "observations": 16
+  },
+  "portable_baseline_latency_ms": {
+    "minimum": 50.529,
+    "median": 56.2126,
+    "p95": 76.803,
+    "maximum": 112.2869,
+    "observations": 16
+  },
+  "latency_qualification": "16 sequential loopback requests, full JSON responses with 200 candidates; excludes startup; separate runs; not concurrent load or remote latency.",
+  "reference_source": "sealed label-free validation candidate scores",
+  "elapsed_seconds": 1.8493
+}
