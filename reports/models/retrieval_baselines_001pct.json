@@ -1,0 +1,293 @@
+{
+  "status": "passed",
+  "task": "candidate_retrieval",
+  "evaluation_partition": "validation",
+  "test_evaluated": false,
+  "evaluation_scope": "frozen training-cutoff catalog retrieval of novel observed positives",
+  "candidate_catalog_scope": "movies with at least one full-training interaction",
+  "genre_metadata_limitation": "static MovieLens genres, not historically versioned",
+  "query_scope": "sampled validation user IDs; no validation labels used for candidate generation",
+  "positive_definition": "latest observed validation rating liked=1; exclude any train-seen movie",
+  "unobserved_items": "unjudged, not assumed negative",
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "23c314383fe41bbfcca03789cde7d75a8cb9a874017999fa7def85bd7a70bbe0",
+  "duckdb_version": "2.0.1",
+  "seed": 42,
+  "sample_percentage": 1,
+  "validation_rows": 32649,
+  "validation_unique_pairs": 32649,
+  "query_users": 228,
+  "profile_query_users": 60,
+  "training_catalog_movies": 50977,
+  "training_interactions": 25600164,
+  "train_max_timestamp": 1538551305,
+  "sample_validation_min_timestamp": 1538595215,
+  "excluded_train_seen_positive_pairs": 0,
+  "cutoffs": [
+    50,
+    100,
+    200,
+    500
+  ],
+  "smoothing": 10.0,
+  "content_weight": 0.5,
+  "selection_metric": "recall_known_macro@200",
+  "best_validation_method": "popularity",
+  "methods": {
+    "popularity": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.1646643409397188,
+          "recall_known_micro": 0.12229140722291407,
+          "recall_all_novel_macro": 0.15298148597121702,
+          "recall_all_novel_micro": 0.11648873072360617,
+          "hit_rate_known": 0.8678414096916299,
+          "warm_recall_known": 0.10273363283630384,
+          "cold_recall_known": 0.18641381580937053,
+          "catalog_coverage": 0.00510033936873492,
+          "unique_recommended_movies": 260,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.24096252384885786,
+          "recall_known_micro": 0.19458281444582815,
+          "recall_all_novel_macro": 0.22531710770916893,
+          "recall_all_novel_micro": 0.185349940688019,
+          "hit_rate_known": 0.8942731277533039,
+          "warm_recall_known": 0.13984656813240437,
+          "cold_recall_known": 0.2764734844873742,
+          "catalog_coverage": 0.008376326578653118,
+          "unique_recommended_movies": 427,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.3488759428934983,
+          "recall_known_micro": 0.29190535491905356,
+          "recall_all_novel_macro": 0.3221191234081137,
+          "recall_all_novel_micro": 0.27805456702253856,
+          "hit_rate_known": 0.9295154185022027,
+          "warm_recall_known": 0.23700285080110628,
+          "cold_recall_known": 0.3881647073783264,
+          "catalog_coverage": 0.013672832846185534,
+          "unique_recommended_movies": 697,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.5272961553125735,
+          "recall_known_micro": 0.46718555417185553,
+          "recall_all_novel_macro": 0.49184941436792884,
+          "recall_all_novel_micro": 0.44501779359430604,
+          "hit_rate_known": 0.960352422907489,
+          "warm_recall_known": 0.3667071208760064,
+          "cold_recall_known": 0.5836934947873204,
+          "catalog_coverage": 0.02679639837573808,
+          "unique_recommended_movies": 1366,
+          "mean_candidates": 500.0
+        }
+      }
+    },
+    "smoothed_movie_rate": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.07928714625782002,
+          "recall_known_micro": 0.053985056039850564,
+          "recall_all_novel_macro": 0.07239892801484496,
+          "recall_all_novel_micro": 0.05142348754448398,
+          "hit_rate_known": 0.7312775330396476,
+          "warm_recall_known": 0.06826927556535117,
+          "cold_recall_known": 0.08315651751291328,
+          "catalog_coverage": 0.001843968848696471,
+          "unique_recommended_movies": 94,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.12489928221703636,
+          "recall_known_micro": 0.08785803237858032,
+          "recall_all_novel_macro": 0.11492293982084147,
+          "recall_all_novel_micro": 0.08368920521945433,
+          "hit_rate_known": 0.8590308370044053,
+          "warm_recall_known": 0.10997341126940634,
+          "cold_recall_known": 0.1301411059426921,
+          "catalog_coverage": 0.0031975204503992,
+          "unique_recommended_movies": 163,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.17563925916279718,
+          "recall_known_micro": 0.13567870485678704,
+          "recall_all_novel_macro": 0.16258144095621968,
+          "recall_all_novel_micro": 0.12924080664294188,
+          "hit_rate_known": 0.8854625550660793,
+          "warm_recall_known": 0.1357566210809287,
+          "cold_recall_known": 0.1896456618225009,
+          "catalog_coverage": 0.005806540204405909,
+          "unique_recommended_movies": 296,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.30327639707219495,
+          "recall_known_micro": 0.24831880448318805,
+          "recall_all_novel_macro": 0.2799231133379439,
+          "recall_all_novel_micro": 0.2365361803084223,
+          "hit_rate_known": 0.920704845814978,
+          "warm_recall_known": 0.23259997695068219,
+          "cold_recall_known": 0.3280972827101071,
+          "catalog_coverage": 0.013162798909312042,
+          "unique_recommended_movies": 671,
+          "mean_candidates": 500.0
+        }
+      }
+    },
+    "genre_cosine": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.13947551098107952,
+          "recall_known_micro": 0.11606475716064757,
+          "recall_all_novel_macro": 0.1329748604705436,
+          "recall_all_novel_micro": 0.11055753262158956,
+          "hit_rate_known": 0.7444933920704846,
+          "warm_recall_known": 0.005820676893742375,
+          "cold_recall_known": 0.18641381580937053,
+          "catalog_coverage": 0.02102909155109167,
+          "unique_recommended_movies": 1072,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.2070650784615138,
+          "recall_known_micro": 0.18524283935242838,
+          "recall_all_novel_macro": 0.19772688468780059,
+          "recall_all_novel_micro": 0.17645314353499406,
+          "hit_rate_known": 0.7665198237885462,
+          "warm_recall_known": 0.00942758333703,
+          "cold_recall_known": 0.2764734844873742,
+          "catalog_coverage": 0.04205818310218334,
+          "unique_recommended_movies": 2144,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.2919009185510651,
+          "recall_known_micro": 0.27689912826899127,
+          "recall_all_novel_macro": 0.2780897363414297,
+          "recall_all_novel_micro": 0.26376037959667853,
+          "hit_rate_known": 0.8061674008810573,
+          "warm_recall_known": 0.017793858839541377,
+          "cold_recall_known": 0.3881647073783264,
+          "catalog_coverage": 0.07191478509916237,
+          "unique_recommended_movies": 3666,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.4486296064560117,
+          "recall_known_micro": 0.4433997509339975,
+          "recall_all_novel_macro": 0.42762182302836227,
+          "recall_all_novel_micro": 0.42236061684460263,
+          "hit_rate_known": 0.8722466960352423,
+          "warm_recall_known": 0.06404090747872544,
+          "cold_recall_known": 0.5836934947873204,
+          "catalog_coverage": 0.13447240912568414,
+          "unique_recommended_movies": 6855,
+          "mean_candidates": 500.0
+        }
+      }
+    },
+    "genre_quality_hybrid": {
+      "query_users": 228,
+      "cold_query_users": 168,
+      "known_positive_eligible_users": {
+        "all": 227,
+        "warm": 59,
+        "cold": 168
+      },
+      "all_novel_positive_eligible_users": 227,
+      "known_novel_positive_pairs": 16060,
+      "all_novel_positive_pairs": 16860,
+      "catalog_reachable_positive_fraction": 0.9525504151838672,
+      "metrics": {
+        "50": {
+          "recall_known_macro": 0.15724991903596947,
+          "recall_known_micro": 0.11948941469489414,
+          "recall_all_novel_macro": 0.14769045302892184,
+          "recall_all_novel_micro": 0.1138196915776987,
+          "hit_rate_known": 0.8414096916299559,
+          "warm_recall_known": 0.07420695873204804,
+          "cold_recall_known": 0.18641381580937053,
+          "catalog_coverage": 0.010553779155305334,
+          "unique_recommended_movies": 538,
+          "mean_candidates": 50.0
+        },
+        "100": {
+          "recall_known_macro": 0.23048905057771266,
+          "recall_known_micro": 0.19097135740971358,
+          "recall_all_novel_macro": 0.21727450213779992,
+          "recall_all_novel_micro": 0.18190984578884936,
+          "hit_rate_known": 0.8722466960352423,
+          "warm_recall_known": 0.099550323512914,
+          "cold_recall_known": 0.2764734844873742,
+          "catalog_coverage": 0.01975400670890794,
+          "unique_recommended_movies": 1007,
+          "mean_candidates": 100.0
+        },
+        "200": {
+          "recall_known_macro": 0.3247356157122003,
+          "recall_known_micro": 0.2850560398505604,
+          "recall_all_novel_macro": 0.30540661985720247,
+          "recall_all_novel_micro": 0.2715302491103203,
+          "hit_rate_known": 0.9162995594713657,
+          "warm_recall_known": 0.14412396486628173,
+          "cold_recall_known": 0.3881647073783264,
+          "catalog_coverage": 0.03605547599897993,
+          "unique_recommended_movies": 1838,
+          "mean_candidates": 200.0
+        },
+        "500": {
+          "recall_known_macro": 0.4904104134791249,
+          "recall_known_micro": 0.4546077210460772,
+          "recall_all_novel_macro": 0.46030496369059953,
+          "recall_all_novel_micro": 0.4330367734282325,
+          "hit_rate_known": 0.9427312775330396,
+          "warm_recall_known": 0.2247907921269753,
+          "cold_recall_known": 0.5836934947873204,
+          "catalog_coverage": 0.0819977636973537,
+          "unique_recommended_movies": 4180,
+          "mean_candidates": 500.0
+        }
+      }
+    }
+  },
+  "data_preparation_seconds": 1.2134,
+  "elapsed_seconds": 1.4531,
+  "process_peak_memory_mib": 262.3594
+}
