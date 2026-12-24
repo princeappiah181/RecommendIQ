@@ -1,0 +1,314 @@
+{
+  "status": "passed",
+  "task": "ranking",
+  "run_name": "ranking_010pct",
+  "evaluation_partition": "validation",
+  "test_evaluated": false,
+  "evaluation_scope": "observed held-out movie reranking, not full-catalog retrieval",
+  "training_scope": "observed training interactions grouped by user across the training period; very long training queries capped to the most recent unique candidates",
+  "unobserved_movies_included": false,
+  "candidate_selection": "latest observed interaction per user/movie within each split",
+  "metric_averaging": "macro average over fixed eligible validation user cohort",
+  "graded_gain": "2^relevance - 1",
+  "feature_columns": [
+    "user_rating_count",
+    "user_mean_rating",
+    "user_rating_std",
+    "user_min_rating",
+    "user_max_rating",
+    "user_positive_ratio",
+    "user_days_since_last_rating",
+    "user_history_days",
+    "user_is_cold",
+    "movie_rating_count",
+    "movie_mean_rating",
+    "movie_rating_std",
+    "movie_min_rating",
+    "movie_max_rating",
+    "movie_positive_ratio",
+    "movie_days_since_last_rating",
+    "movie_history_days",
+    "movie_is_cold",
+    "global_rating_count",
+    "global_mean_rating",
+    "global_positive_ratio",
+    "genre_action",
+    "genre_adventure",
+    "genre_animation",
+    "genre_children",
+    "genre_comedy",
+    "genre_crime",
+    "genre_documentary",
+    "genre_drama",
+    "genre_fantasy",
+    "genre_film_noir",
+    "genre_horror",
+    "genre_imax",
+    "genre_musical",
+    "genre_mystery",
+    "genre_romance",
+    "genre_sci_fi",
+    "genre_thriller",
+    "genre_war",
+    "genre_western",
+    "genre_count",
+    "genre_is_missing",
+    "release_year",
+    "release_decade",
+    "release_year_is_missing",
+    "title_char_count",
+    "title_word_count",
+    "movie_age_years",
+    "movie_release_in_future",
+    "affinity_genre_count",
+    "affinity_seen_genre_count",
+    "affinity_unseen_genre_count",
+    "affinity_genre_coverage",
+    "affinity_support_sum",
+    "affinity_support_mean",
+    "affinity_support_max",
+    "affinity_rating_mean",
+    "affinity_rating_min",
+    "affinity_rating_max",
+    "affinity_rating_std",
+    "affinity_rating_weighted",
+    "affinity_positive_ratio",
+    "affinity_rating_deviation",
+    "affinity_is_cold"
+  ],
+  "predictor_count": 64,
+  "cutoffs": [
+    5,
+    10,
+    20
+  ],
+  "selection_metric": "ndcg@10",
+  "cohort": {
+    "candidate_rows": 347082,
+    "candidate_users": 2308,
+    "minimum_candidates_per_user": 20,
+    "excluded_short_list_users": 250,
+    "excluded_no_liked_users": 2,
+    "eligible_users": 2056,
+    "eligible_candidate_rows": 344980,
+    "eligible_user_fraction": 0.8908145580589255,
+    "mean_eligible_candidates_per_user": 167.79182879377433
+  },
+  "baselines": {
+    "random_seeded": {
+      "5": {
+        "ndcg": 0.520079984488973,
+        "precision": 0.6198443579766537,
+        "recall": 0.082466610061859
+      },
+      "10": {
+        "ndcg": 0.5300649814020454,
+        "precision": 0.622908560311284,
+        "recall": 0.16535888729318213
+      },
+      "20": {
+        "ndcg": 0.5650181351526853,
+        "precision": 0.625170233463035,
+        "recall": 0.3304187541560627
+      }
+    },
+    "movie_popularity": {
+      "5": {
+        "ndcg": 0.6169127946719254,
+        "precision": 0.7208171206225681,
+        "recall": 0.09100394234165009
+      },
+      "10": {
+        "ndcg": 0.6142885130616873,
+        "precision": 0.7051556420233464,
+        "recall": 0.17759895597143868
+      },
+      "20": {
+        "ndcg": 0.6341679153901804,
+        "precision": 0.6899075875486381,
+        "recall": 0.34501353458771045
+      }
+    },
+    "movie_mean_shrunk": {
+      "5": {
+        "ndcg": 0.6707123297548044,
+        "precision": 0.769260700389105,
+        "recall": 0.10126889693638186
+      },
+      "10": {
+        "ndcg": 0.6703680615531739,
+        "precision": 0.7593385214007782,
+        "recall": 0.19563660632311244
+      },
+      "20": {
+        "ndcg": 0.6912014256537964,
+        "precision": 0.7399562256809338,
+        "recall": 0.37264813187590073
+      }
+    },
+    "movie_rate_shrunk": {
+      "5": {
+        "ndcg": 0.6692625728391335,
+        "precision": 0.7688715953307392,
+        "recall": 0.10146123795593753
+      },
+      "10": {
+        "ndcg": 0.6702311578422153,
+        "precision": 0.7595817120622569,
+        "recall": 0.195978546533265
+      },
+      "20": {
+        "ndcg": 0.6910012578521606,
+        "precision": 0.7405642023346303,
+        "recall": 0.37255711275443754
+      }
+    },
+    "genre_affinity": {
+      "5": {
+        "ndcg": 0.5691628486124494,
+        "precision": 0.6817120622568092,
+        "recall": 0.09041555749323066
+      },
+      "10": {
+        "ndcg": 0.5810470685318297,
+        "precision": 0.6807392996108949,
+        "recall": 0.17849652671532146
+      },
+      "20": {
+        "ndcg": 0.6108789927751797,
+        "precision": 0.6715223735408561,
+        "recall": 0.3495932369047414
+      }
+    },
+    "hybrid_movie_affinity": {
+      "5": {
+        "ndcg": 0.6715721486845388,
+        "precision": 0.7729571984435798,
+        "recall": 0.10217671213541447
+      },
+      "10": {
+        "ndcg": 0.672386796408423,
+        "precision": 0.7625000000000002,
+        "recall": 0.19735873550091718
+      },
+      "20": {
+        "ndcg": 0.6932593103085853,
+        "precision": 0.7419747081712063,
+        "recall": 0.37460980974056174
+      }
+    }
+  },
+  "best_baseline": "hybrid_movie_affinity",
+  "models": {
+    "lightgbm_ranker": {
+      "metrics": {
+        "5": {
+          "ndcg": 0.6779601818681211,
+          "precision": 0.7786964980544747,
+          "recall": 0.10262781065751767
+        },
+        "10": {
+          "ndcg": 0.6764481567210048,
+          "precision": 0.764931906614786,
+          "recall": 0.19823786846099484
+        },
+        "20": {
+          "ndcg": 0.6950638566184111,
+          "precision": 0.7420963035019456,
+          "recall": 0.3747637409502761
+        }
+      },
+      "fit_seconds": 64.3332,
+      "prediction_seconds": 1.6942,
+      "parameters": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "num_leaves": 63,
+        "min_child_samples": 50,
+        "reg_lambda": 1.0,
+        "colsample_bytree": 0.9,
+        "max_bin": 255,
+        "truncation_level": 13
+      },
+      "estimator_library": {
+        "package": "lightgbm",
+        "version": "4.7.0"
+      },
+      "artifact": "lightgbm_ranker.joblib",
+      "artifact_sha256": "b795f7d087a006a6b14fb62b93c0f0b2e935315e4e0a7bab9d7a33931638b0b0",
+      "native_artifact": {
+        "filename": "lightgbm.txt",
+        "sha256": "3134dc630965c25c38360e5b859d35eaf003e3ac4fe1e635717362a6ae05d6d0"
+      },
+      "ndcg_delta_vs_best_baseline": 0.004061360312581752
+    },
+    "xgboost_ranker": {
+      "metrics": {
+        "5": {
+          "ndcg": 0.6765558112794577,
+          "precision": 0.775,
+          "recall": 0.1022596903752794
+        },
+        "10": {
+          "ndcg": 0.6765697776385224,
+          "precision": 0.7650291828793775,
+          "recall": 0.19811312491236188
+        },
+        "20": {
+          "ndcg": 0.6949230525852244,
+          "precision": 0.7419503891050584,
+          "recall": 0.3746851433399601
+        }
+      },
+      "fit_seconds": 126.6096,
+      "prediction_seconds": 0.2824,
+      "parameters": {
+        "n_estimators": 200,
+        "learning_rate": 0.05,
+        "max_depth": 6,
+        "min_child_weight": 10.0,
+        "reg_lambda": 1.0,
+        "subsample": 0.9,
+        "colsample_bytree": 0.9,
+        "max_bin": 256
+      },
+      "estimator_library": {
+        "package": "xgboost",
+        "version": "3.5.0"
+      },
+      "artifact": "xgboost_ranker.joblib",
+      "artifact_sha256": "0df82c35bf5259607e9a3228f7a3d1d210b27695a8f2d543265ce42b7d0817b0",
+      "native_artifact": {
+        "filename": "xgboost.ubj",
+        "sha256": "0e9a269ce9bdb9987fee58339c793292e0a4acfe1e3481092a19ee2793faffae"
+      },
+      "ndcg_delta_vs_best_baseline": 0.004182981230099414
+    }
+  },
+  "best_trainable_model": "xgboost_ranker",
+  "sample_percentage": 10,
+  "seed": 42,
+  "validation_rows": 347082,
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "ranking_baseline_sha256": "f72a8ffc4174020c2a213f6ab8868c94f8884eea122ac37f51c8efc2db5ea838",
+  "training_sample_rows": 2547020,
+  "training_unique_candidates": 2547020,
+  "training_duplicate_candidates_removed": 0,
+  "training_candidate_users": 17052,
+  "training_rows": 2538684,
+  "training_groups": 17013,
+  "max_training_candidates_per_user": 4096,
+  "training_candidates_removed_by_cap": 5844,
+  "training_noninformative_groups_removed": 39,
+  "training_noninformative_rows_removed": 2492,
+  "validation_candidates": 347082,
+  "matrix_size_mib": 715.541,
+  "matrix_dtype": "float32",
+  "baseline_smoothing": 10.0,
+  "scikit_learn_version": "1.10.0",
+  "numpy_version": "2.5.5",
+  "threads": 2,
+  "elapsed_seconds": 203.7743,
+  "process_peak_memory_mib": 2692.625
+}

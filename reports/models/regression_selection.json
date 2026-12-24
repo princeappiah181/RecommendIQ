@@ -88,5 +88,6 @@
   "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
   "artifact": "models/experiments/residual_tuning_more_rounds_010pct/residual_history_affinity.joblib",
   "artifact_sha256": "2f38b76bd0cb060f04f517235acf2ea722e1c0636e1e6939aed78a1973714cd2",
-  "test_evaluated": false
+  "test_evaluated": false,
+  "user_cold_policy": "use_baseline"
 }

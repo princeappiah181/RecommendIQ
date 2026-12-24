@@ -1,0 +1,81 @@
+{
+  "status": "selected_on_validation",
+  "task": "ranking",
+  "selected_policy": "fusion_rating_preference_ranker",
+  "challenger": "xgboost_ranker",
+  "sample_percentage": 10,
+  "selection_metric": "ndcg@10",
+  "evaluation_scope": "observed held-out movie reranking, not full-catalog retrieval",
+  "ranking_run": "ranking_010pct",
+  "baseline_smoothing": 10.0,
+  "best_statistical_baseline": "hybrid_movie_affinity",
+  "fusion_method": "per_user_percentile_average",
+  "fusion_components": [
+    "selected_residual_regression",
+    "selected_preference_classifier",
+    "xgboost_ranker"
+  ],
+  "fusion_weights": [
+    0.3333333333333333,
+    0.3333333333333333,
+    0.3333333333333333
+  ],
+  "validation_metrics": {
+    "5": {
+      "ndcg": 0.6777129159944537,
+      "precision": 0.7761673151750973,
+      "recall": 0.10261318698122451
+    },
+    "10": {
+      "ndcg": 0.677436764341042,
+      "precision": 0.7664883268482491,
+      "recall": 0.19900556002585423
+    },
+    "20": {
+      "ndcg": 0.6963381071606273,
+      "precision": 0.7438715953307393,
+      "recall": 0.3749287562181491
+    }
+  },
+  "cold_start_cohorts": {
+    "warm_users": {
+      "eligible_users": 431,
+      "ndcg": 0.6244378654191438
+    },
+    "cold_users": {
+      "eligible_users": 1625,
+      "ndcg": 0.6914937030704809
+    }
+  },
+  "paired_vs_best_baseline": {
+    "users": 2056,
+    "repetitions": 2000,
+    "seed": 42,
+    "delta": 0.005049967932619,
+    "ci95_lower": 0.0031559589024240625,
+    "ci95_upper": 0.006956785883905544,
+    "direction": "candidate_minus_reference"
+  },
+  "paired_vs_direct_xgboost": {
+    "users": 2056,
+    "repetitions": 2000,
+    "seed": 42,
+    "delta": 0.0008669867025196495,
+    "ci95_lower": -0.0014660913252500449,
+    "ci95_upper": 0.0032157049426276754,
+    "direction": "candidate_minus_reference"
+  },
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "regression_selection_sha256": "aeaec0d061e1eeec10d5dfd478b48d4f425d734f5c9fcdb1fd440b65f37dffcb",
+  "classification_selection_sha256": "e324b734e9a4ad27e4898451679cd5a3e3630bb0ad51d97e428824b666579478",
+  "ranking_manifest_sha256": "d781581bf0fca04088bb7ea0ce9ddbea4b04f86b40f55e8f5cef126aa0119897",
+  "regression_artifact_sha256": "2f38b76bd0cb060f04f517235acf2ea722e1c0636e1e6939aed78a1973714cd2",
+  "classification_artifact_sha256": "6fdeac990b5ab88aece9bd0ea3833981e7ae87403edfea1925a92a8008b798ba",
+  "ranker_artifact_sha256": {
+    "lightgbm_ranker": "b795f7d087a006a6b14fb62b93c0f0b2e935315e4e0a7bab9d7a33931638b0b0",
+    "xgboost_ranker": "0df82c35bf5259607e9a3228f7a3d1d210b27695a8f2d543265ce42b7d0817b0"
+  },
+  "comparison_report_sha256": "d854f1bbe8bbe78d0a55de7ac6be3fcc4a143c9e6b4a00fd0f2b40fb4e92230c",
+  "test_evaluated": false
+}
