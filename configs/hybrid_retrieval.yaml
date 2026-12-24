@@ -1,0 +1,18 @@
+hybrid_retrieval:
+  version: "1.0.0"
+  source_depth: 1000
+  rrf_constant: 60
+  bootstrap_repetitions: 2000
+  policies:
+    rrf_dot_popularity:
+      method: rrf
+      weights: {svd_dot: 0.75, popularity: 0.25}
+    rrf_dot_popularity_cosine:
+      method: rrf
+      weights: {svd_dot: 0.70, popularity: 0.20, svd_cosine: 0.10}
+    interleave_dot_popularity:
+      method: interleave
+      schedule: [svd_dot, svd_dot, svd_dot, svd_dot, popularity]
+    interleave_dot_cosine_content:
+      method: interleave
+      schedule: [svd_dot, svd_dot, svd_dot, svd_dot, svd_cosine, svd_dot, svd_dot, svd_dot, svd_dot, genre_quality_hybrid]

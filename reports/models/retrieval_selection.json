@@ -1,0 +1,162 @@
+{
+  "status": "selected_on_validation",
+  "task": "candidate_retrieval",
+  "selected_policy": "rrf_dot_popularity_cosine",
+  "challenger": "svd_dot",
+  "sample_percentage": 10,
+  "selection_metric": "recall_known_macro@200",
+  "candidate_budget": 200,
+  "cold_user_policy": "popularity",
+  "hybrid_settings": {
+    "version": "1.0.0",
+    "source_depth": 1000,
+    "rrf_constant": 60,
+    "bootstrap_repetitions": 2000,
+    "policies": {
+      "rrf_dot_popularity": {
+        "method": "rrf",
+        "weights": {
+          "svd_dot": 0.75,
+          "popularity": 0.25
+        }
+      },
+      "rrf_dot_popularity_cosine": {
+        "method": "rrf",
+        "weights": {
+          "svd_dot": 0.7,
+          "popularity": 0.2,
+          "svd_cosine": 0.1
+        }
+      },
+      "interleave_dot_popularity": {
+        "method": "interleave",
+        "schedule": [
+          "svd_dot",
+          "svd_dot",
+          "svd_dot",
+          "svd_dot",
+          "popularity"
+        ]
+      },
+      "interleave_dot_cosine_content": {
+        "method": "interleave",
+        "schedule": [
+          "svd_dot",
+          "svd_dot",
+          "svd_dot",
+          "svd_dot",
+          "svd_cosine",
+          "svd_dot",
+          "svd_dot",
+          "svd_dot",
+          "svd_dot",
+          "genre_quality_hybrid"
+        ]
+      }
+    }
+  },
+  "retrieval_settings": {
+    "version": "1.0.0",
+    "cutoffs": [
+      50,
+      100,
+      200,
+      500
+    ],
+    "selection_cutoff": 200,
+    "smoothing": 10.0,
+    "content_weight": 0.5
+  },
+  "validation_metrics": {
+    "query_users": 2308,
+    "cold_query_users": 1641,
+    "known_positive_eligible_users": {
+      "all": 2290,
+      "warm": 649,
+      "cold": 1641
+    },
+    "all_novel_positive_eligible_users": 2297,
+    "known_novel_positive_pairs": 162340,
+    "all_novel_positive_pairs": 172005,
+    "catalog_reachable_positive_fraction": 0.943809772971716,
+    "metrics": {
+      "50": {
+        "recall_known_macro": 0.1751948679150086,
+        "recall_known_micro": 0.12307502771960084,
+        "recall_all_novel_macro": 0.16171038148324518,
+        "recall_all_novel_micro": 0.11615941397052411,
+        "hit_rate_known": 0.8991266375545851,
+        "warm_recall_known": 0.15619244516766365,
+        "cold_recall_known": 0.18271014662495835,
+        "catalog_coverage": 0.027051415344174823,
+        "unique_recommended_movies": 1379,
+        "mean_candidates": 50.0
+      },
+      "100": {
+        "recall_known_macro": 0.26375569150447625,
+        "recall_known_micro": 0.19756067512627817,
+        "recall_all_novel_macro": 0.24441637599614746,
+        "recall_all_novel_micro": 0.18645969593907155,
+        "hit_rate_known": 0.9349344978165939,
+        "warm_recall_known": 0.23571800719760228,
+        "cold_recall_known": 0.27484433081901793,
+        "catalog_coverage": 0.037114777252486415,
+        "unique_recommended_movies": 1892,
+        "mean_candidates": 100.0
+      },
+      "200": {
+        "recall_known_macro": 0.3694177824255829,
+        "recall_known_micro": 0.29353209313785883,
+        "recall_all_novel_macro": 0.34307217897115183,
+        "recall_all_novel_micro": 0.27703845818435513,
+        "hit_rate_known": 0.9550218340611354,
+        "warm_recall_known": 0.33392243568130686,
+        "cold_recall_known": 0.3834558567930629,
+        "catalog_coverage": 0.05341624654255841,
+        "unique_recommended_movies": 2723,
+        "mean_candidates": 200.0
+      },
+      "500": {
+        "recall_known_macro": 0.5527168278502537,
+        "recall_known_micro": 0.4687507699889122,
+        "recall_all_novel_macro": 0.5134628674416464,
+        "recall_all_novel_micro": 0.44241155780355224,
+        "hit_rate_known": 0.9703056768558952,
+        "warm_recall_known": 0.5055449299880835,
+        "cold_recall_known": 0.5713728678944653,
+        "catalog_coverage": 0.10259528807109089,
+        "unique_recommended_movies": 5230,
+        "mean_candidates": 500.0
+      }
+    }
+  },
+  "paired_vs_svd_dot": {
+    "all_users": {
+      "users": 2290,
+      "delta": 0.0019483554513476968,
+      "ci95_lower": 0.0001477970448161187,
+      "ci95_upper": 0.003830590858779433,
+      "repetitions": 2000,
+      "seed": 42,
+      "direction": "candidate_minus_svd_dot"
+    },
+    "warm_users": {
+      "users": 649,
+      "delta": 0.006874782717390178,
+      "ci95_lower": 0.0004242250327297664,
+      "ci95_upper": 0.01384500213848448,
+      "repetitions": 2000,
+      "seed": 42,
+      "direction": "candidate_minus_svd_dot"
+    }
+  },
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "artifact_manifest_sha256": "68943b3416a2bd709f562db5c8f9d45fac704d3b0a6b4b2bbabd6685ac669811",
+  "factor_artifact_sha256": "d44face54669b921aac8c409c4bab3f6fdbc83b60c6e41ea4db1e82a1def2d4a",
+  "baseline_report_sha256": "00153be74d30fee4cf0ce29708b006cdb748919eac17ba50feaf2864c8eccc64",
+  "collaborative_report_sha256": "23448f813157d198006b3a9ed98cf8bd7bf4738da5ae50fd7ba6a9db08e91f40",
+  "hybrid_report_sha256": "ecb4982d97eed6057e6b9138e923e6ccf4a3daca588cbac9c9514dca76486583",
+  "artifact_directory": "models/experiments/retrieval_svd_064",
+  "test_evaluated": false
+}
