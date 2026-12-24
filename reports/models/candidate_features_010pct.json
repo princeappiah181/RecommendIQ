@@ -1,0 +1,677 @@
+{
+  "status": "passed",
+  "task": "catalog_candidate_features",
+  "evaluation_partition": "validation",
+  "test_evaluated": false,
+  "sample_percentage": 10,
+  "seed": 42,
+  "policy": "rrf_dot_popularity_cosine",
+  "candidate_budget": 200,
+  "query_timestamp": 1538551306,
+  "query_timestamp_policy": "one_second_after_training_end",
+  "training_rows": 25600164,
+  "train_max_timestamp": 1538551305,
+  "query_users": 2308,
+  "personalized_users": 667,
+  "popularity_fallback_users": 1641,
+  "candidate_rows": 461600,
+  "candidate_cold_user_rows": 328200,
+  "candidate_future_release_metadata_rows": 0,
+  "predictor_count": 64,
+  "output_columns": 68,
+  "feature_columns": [
+    "user_rating_count",
+    "user_mean_rating",
+    "user_rating_std",
+    "user_min_rating",
+    "user_max_rating",
+    "user_positive_ratio",
+    "user_days_since_last_rating",
+    "user_history_days",
+    "user_is_cold",
+    "movie_rating_count",
+    "movie_mean_rating",
+    "movie_rating_std",
+    "movie_min_rating",
+    "movie_max_rating",
+    "movie_positive_ratio",
+    "movie_days_since_last_rating",
+    "movie_history_days",
+    "movie_is_cold",
+    "global_rating_count",
+    "global_mean_rating",
+    "global_positive_ratio",
+    "genre_action",
+    "genre_adventure",
+    "genre_animation",
+    "genre_children",
+    "genre_comedy",
+    "genre_crime",
+    "genre_documentary",
+    "genre_drama",
+    "genre_fantasy",
+    "genre_film_noir",
+    "genre_horror",
+    "genre_imax",
+    "genre_musical",
+    "genre_mystery",
+    "genre_romance",
+    "genre_sci_fi",
+    "genre_thriller",
+    "genre_war",
+    "genre_western",
+    "genre_count",
+    "genre_is_missing",
+    "release_year",
+    "release_decade",
+    "release_year_is_missing",
+    "title_char_count",
+    "title_word_count",
+    "movie_age_years",
+    "movie_release_in_future",
+    "affinity_genre_count",
+    "affinity_seen_genre_count",
+    "affinity_unseen_genre_count",
+    "affinity_genre_coverage",
+    "affinity_support_sum",
+    "affinity_support_mean",
+    "affinity_support_max",
+    "affinity_rating_mean",
+    "affinity_rating_min",
+    "affinity_rating_max",
+    "affinity_rating_std",
+    "affinity_rating_weighted",
+    "affinity_positive_ratio",
+    "affinity_rating_deviation",
+    "affinity_is_cold"
+  ],
+  "schema": [
+    [
+      "userId",
+      "INTEGER"
+    ],
+    [
+      "movieId",
+      "INTEGER"
+    ],
+    [
+      "timestamp",
+      "BIGINT"
+    ],
+    [
+      "retrieval_rank",
+      "INTEGER"
+    ],
+    [
+      "user_rating_count",
+      "BIGINT"
+    ],
+    [
+      "user_mean_rating",
+      "DOUBLE"
+    ],
+    [
+      "user_rating_std",
+      "DOUBLE"
+    ],
+    [
+      "user_min_rating",
+      "DOUBLE"
+    ],
+    [
+      "user_max_rating",
+      "DOUBLE"
+    ],
+    [
+      "user_positive_ratio",
+      "DOUBLE"
+    ],
+    [
+      "user_days_since_last_rating",
+      "DOUBLE"
+    ],
+    [
+      "user_history_days",
+      "DOUBLE"
+    ],
+    [
+      "user_is_cold",
+      "UTINYINT"
+    ],
+    [
+      "movie_rating_count",
+      "BIGINT"
+    ],
+    [
+      "movie_mean_rating",
+      "DOUBLE"
+    ],
+    [
+      "movie_rating_std",
+      "DOUBLE"
+    ],
+    [
+      "movie_min_rating",
+      "DOUBLE"
+    ],
+    [
+      "movie_max_rating",
+      "DOUBLE"
+    ],
+    [
+      "movie_positive_ratio",
+      "DOUBLE"
+    ],
+    [
+      "movie_days_since_last_rating",
+      "DOUBLE"
+    ],
+    [
+      "movie_history_days",
+      "DOUBLE"
+    ],
+    [
+      "movie_is_cold",
+      "UTINYINT"
+    ],
+    [
+      "global_rating_count",
+      "BIGINT"
+    ],
+    [
+      "global_mean_rating",
+      "DOUBLE"
+    ],
+    [
+      "global_positive_ratio",
+      "DOUBLE"
+    ],
+    [
+      "genre_action",
+      "UTINYINT"
+    ],
+    [
+      "genre_adventure",
+      "UTINYINT"
+    ],
+    [
+      "genre_animation",
+      "UTINYINT"
+    ],
+    [
+      "genre_children",
+      "UTINYINT"
+    ],
+    [
+      "genre_comedy",
+      "UTINYINT"
+    ],
+    [
+      "genre_crime",
+      "UTINYINT"
+    ],
+    [
+      "genre_documentary",
+      "UTINYINT"
+    ],
+    [
+      "genre_drama",
+      "UTINYINT"
+    ],
+    [
+      "genre_fantasy",
+      "UTINYINT"
+    ],
+    [
+      "genre_film_noir",
+      "UTINYINT"
+    ],
+    [
+      "genre_horror",
+      "UTINYINT"
+    ],
+    [
+      "genre_imax",
+      "UTINYINT"
+    ],
+    [
+      "genre_musical",
+      "UTINYINT"
+    ],
+    [
+      "genre_mystery",
+      "UTINYINT"
+    ],
+    [
+      "genre_romance",
+      "UTINYINT"
+    ],
+    [
+      "genre_sci_fi",
+      "UTINYINT"
+    ],
+    [
+      "genre_thriller",
+      "UTINYINT"
+    ],
+    [
+      "genre_war",
+      "UTINYINT"
+    ],
+    [
+      "genre_western",
+      "UTINYINT"
+    ],
+    [
+      "genre_count",
+      "INTEGER"
+    ],
+    [
+      "genre_is_missing",
+      "UTINYINT"
+    ],
+    [
+      "release_year",
+      "INTEGER"
+    ],
+    [
+      "release_decade",
+      "INTEGER"
+    ],
+    [
+      "release_year_is_missing",
+      "UTINYINT"
+    ],
+    [
+      "title_char_count",
+      "BIGINT"
+    ],
+    [
+      "title_word_count",
+      "BIGINT"
+    ],
+    [
+      "movie_age_years",
+      "BIGINT"
+    ],
+    [
+      "movie_release_in_future",
+      "UTINYINT"
+    ],
+    [
+      "affinity_genre_count",
+      "INTEGER"
+    ],
+    [
+      "affinity_seen_genre_count",
+      "INTEGER"
+    ],
+    [
+      "affinity_unseen_genre_count",
+      "INTEGER"
+    ],
+    [
+      "affinity_genre_coverage",
+      "DOUBLE"
+    ],
+    [
+      "affinity_support_sum",
+      "BIGINT"
+    ],
+    [
+      "affinity_support_mean",
+      "DOUBLE"
+    ],
+    [
+      "affinity_support_max",
+      "BIGINT"
+    ],
+    [
+      "affinity_rating_mean",
+      "DOUBLE"
+    ],
+    [
+      "affinity_rating_min",
+      "DOUBLE"
+    ],
+    [
+      "affinity_rating_max",
+      "DOUBLE"
+    ],
+    [
+      "affinity_rating_std",
+      "DOUBLE"
+    ],
+    [
+      "affinity_rating_weighted",
+      "DOUBLE"
+    ],
+    [
+      "affinity_positive_ratio",
+      "DOUBLE"
+    ],
+    [
+      "affinity_rating_deviation",
+      "DOUBLE"
+    ],
+    [
+      "affinity_is_cold",
+      "UTINYINT"
+    ]
+  ],
+  "targets_in_candidate_artifact": [],
+  "observed_feature_parity": {
+    "passed": true,
+    "rows": 347082,
+    "feature_count": 64,
+    "absolute_tolerance": 1e-08,
+    "relative_tolerance": 1e-08,
+    "feature_mismatches": 0,
+    "maximum_absolute_difference": 1.7763568394002505e-15,
+    "cohorts": {
+      "user_warm_movie_warm": 57609,
+      "user_warm_movie_cold": 9199,
+      "user_cold_movie_warm": 268183,
+      "user_cold_movie_cold": 12091
+    },
+    "features": {
+      "user_rating_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_mean_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_rating_std": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_min_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_max_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_positive_ratio": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_days_since_last_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_history_days": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "user_is_cold": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_rating_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_mean_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_rating_std": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_min_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_max_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_positive_ratio": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_days_since_last_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_history_days": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_is_cold": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "global_rating_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "global_mean_rating": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "global_positive_ratio": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_action": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_adventure": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_animation": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_children": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_comedy": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_crime": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_documentary": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_drama": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_fantasy": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_film_noir": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_horror": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_imax": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_musical": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_mystery": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_romance": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_sci_fi": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_thriller": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_war": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_western": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "genre_is_missing": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "release_year": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "release_decade": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "release_year_is_missing": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "title_char_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "title_word_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_age_years": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "movie_release_in_future": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_genre_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_seen_genre_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_unseen_genre_count": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_genre_coverage": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_support_sum": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_support_mean": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_support_max": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_rating_mean": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 1.7763568394002505e-15
+      },
+      "affinity_rating_min": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_rating_max": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      },
+      "affinity_rating_std": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 6.800116025829084e-16
+      },
+      "affinity_rating_weighted": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 1.7763568394002505e-15
+      },
+      "affinity_positive_ratio": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 3.3306690738754696e-16
+      },
+      "affinity_rating_deviation": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 1.7763568394002505e-15
+      },
+      "affinity_is_cold": {
+        "mismatches": 0,
+        "maximum_absolute_difference": 0.0
+      }
+    }
+  },
+  "retrieval_metrics_reproduced": true,
+  "retrieval_metrics": {
+    "query_users": 2308,
+    "cold_query_users": 1641,
+    "known_positive_eligible_users": {
+      "all": 2290,
+      "warm": 649,
+      "cold": 1641
+    },
+    "all_novel_positive_eligible_users": 2297,
+    "known_novel_positive_pairs": 162340,
+    "all_novel_positive_pairs": 172005,
+    "catalog_reachable_positive_fraction": 0.943809772971716,
+    "metrics": {
+      "200": {
+        "recall_known_macro": 0.3694177824255829,
+        "recall_known_micro": 0.29353209313785883,
+        "recall_all_novel_macro": 0.34307217897115183,
+        "recall_all_novel_micro": 0.27703845818435513,
+        "hit_rate_known": 0.9550218340611354,
+        "warm_recall_known": 0.33392243568130686,
+        "cold_recall_known": 0.3834558567930629,
+        "catalog_coverage": 0.05341624654255841,
+        "unique_recommended_movies": 2723,
+        "mean_candidates": 200.0
+      }
+    }
+  },
+  "feature_manifest_sha256": "eec792fa857f49334ab488f5a1eef5eba000c1c31b1a07135936aeea81a53616",
+  "dataset_audit_sha256": "9b2fefeaed39f3131d1793c91cfb55354ce2e2663ad0b080054c67b588c8bca2",
+  "retrieval_selection_sha256": "4302675934878d738dd0e3b1c058b6a661a5b4982abdd407b42481f644c3abdb",
+  "hybrid_report_sha256": "ecb4982d97eed6057e6b9138e923e6ccf4a3daca588cbac9c9514dca76486583",
+  "factor_artifact_sha256": "d44face54669b921aac8c409c4bab3f6fdbc83b60c6e41ea4db1e82a1def2d4a",
+  "artifact_manifest_sha256": "68943b3416a2bd709f562db5c8f9d45fac704d3b0a6b4b2bbabd6685ac669811",
+  "movie_metadata_sha256": "3afea81d557adca1b3a406ffb9e391e7b9f4b54f53b5a1435dfcaa4c3405be96",
+  "artifact": "candidates.parquet",
+  "candidate_artifact_sha256": "199e14ebdd1d2760d6b2351df4aea58a6d7813801d3fad3f1da57fa9b28e01bc",
+  "candidate_artifact_size_bytes": 8507166,
+  "elapsed_seconds": 11.6506,
+  "process_peak_memory_mib": 1400.6562,
+  "artifact_directory": "/Users/princeappiah/Projects/RecommendIQ/data/processed/features/candidates/validation_010pct"
+}
