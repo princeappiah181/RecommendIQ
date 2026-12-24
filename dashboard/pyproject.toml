@@ -1,0 +1,11 @@
+[project]
+name = "recommendiq-dashboard"
+version = "0.1.0"
+description = "Local Streamlit frontend for RecommendIQ's frozen HTTP service"
+requires-python = ">=3.12,<3.13"
+dependencies = [
+    "streamlit>=1.53,<2",
+    "httpx>=0.28,<1",
+    "pydantic>=2,<3",
+    "pandas>=2.2,<4",
+]
