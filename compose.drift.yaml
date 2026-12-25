@@ -1,0 +1,41 @@
+# Add to base + monitoring + observability overlays. No existing files replaced.
+services:
+  api:
+    image: recommendiq-api:phase9f2b
+    command:
+      - python
+      - -m
+      - uvicorn
+      - api.drift_monitored:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - "1"
+      - --no-access-log
+    environment:
+      RECOMMENDIQ_DRIFT_REFERENCE: /drift/reference.json
+      RECOMMENDIQ_DRIFT_REFERENCE_SHA256: "${RECOMMENDIQ_DRIFT_REFERENCE_SHA256:?Set the verified serving drift reference SHA-256}"
+    volumes:
+      - type: bind
+        source: ./reports/monitoring/drift_serving_v2/reference.json
+        target: /drift/reference.json
+        read_only: true
+        bind:
+          create_host_path: false
+
+  prometheus:
+    command:
+      - "--config.file=/etc/recommendiq-drift/prometheus.yml"
+      - "--storage.tsdb.path=/prometheus"
+      - "--storage.tsdb.retention.time=7d"
+      - "--storage.tsdb.retention.size=512MB"
+      - "--web.listen-address=0.0.0.0:9090"
+    volumes:
+      - type: bind
+        source: ./deploy/observability/drift
+        target: /etc/recommendiq-drift
+        read_only: true
+        bind:
+          create_host_path: false

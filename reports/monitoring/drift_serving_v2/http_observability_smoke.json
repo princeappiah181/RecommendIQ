@@ -1,0 +1,98 @@
+{
+  "status": "passed",
+  "bundle_manifest_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+  "reference_sha256": "cde4966e40564abffd7f56868dd225522e3b2019c82fb479b22c29de538b8696",
+  "local_smoke_sha256": "e7916f79e46fcb8493751a932255a17399edab234f24004f8e58f55deb1d077f",
+  "query_users": 64,
+  "unique_candidate_rows": {
+    "all": 12800,
+    "warm": 6400,
+    "cold": 6400
+  },
+  "maximum_http_score_absolute_difference": 0.0,
+  "maximum_absolute_psi_difference": {
+    "all": 0.0,
+    "warm": 0.0,
+    "cold": 0.0
+  },
+  "status_counts": {
+    "all": {
+      "stable": 46,
+      "warning": 17,
+      "alert": 2
+    },
+    "warm": {
+      "stable": 50,
+      "warning": 5,
+      "alert": 10
+    },
+    "cold": {
+      "stable": 65,
+      "warning": 0,
+      "alert": 0
+    }
+  },
+  "observations": {
+    "observed": 64.0,
+    "duplicate": 12.0,
+    "capacity": 0.0,
+    "partial": 0.0,
+    "boundary": 0.0,
+    "capture_error": 0.0
+  },
+  "drift_metric_sample_count": 227,
+  "sequential_http_latency_ms": {
+    "minimum": 51.2045,
+    "median": 61.9755,
+    "p95": 77.4333,
+    "maximum": 1102.6746,
+    "observations": 64
+  },
+  "sequential_engine_latency_ms": {
+    "minimum": 47.1643,
+    "median": 58.2527,
+    "p95": 73.091,
+    "maximum": 1094.9238,
+    "observations": 64
+  },
+  "concurrent_duplicate_burst": {
+    "concurrency": 8,
+    "successful_requests": 8,
+    "elapsed_seconds": 0.4586,
+    "http_latency_ms": {
+      "minimum": 64.3973,
+      "median": 259.0218,
+      "p95": 434.6066,
+      "maximum": 452.1101,
+      "observations": 8
+    }
+  },
+  "grafana": {
+    "version": "13.4.1",
+    "panels": 12
+  },
+  "alert_rule_states": {
+    "RecommendIQTargetUnavailable": "inactive",
+    "RecommendIQInternalErrors": "inactive",
+    "RecommendIQQueueTimeout": "inactive",
+    "RecommendIQElevatedBusyFraction": "inactive",
+    "RecommendIQDriftSnapshotUnavailable": "inactive",
+    "RecommendIQDriftCaptureErrors": "inactive",
+    "RecommendIQDriftCohortShift": "pending"
+  },
+  "acceptance": {
+    "all_http_recommendations_match": true,
+    "all_cohorts_ready_and_conserved": true,
+    "psi_matches_offline_replay": true,
+    "distinct_users_and_duplicates": true,
+    "duplicate_requests_preserve_distributions": true,
+    "window_not_rotated": true,
+    "queue_and_http_counters_reconcile": true,
+    "prometheus_exact_drift_vector": true,
+    "grafana_proxy_exact_drift_vector": true,
+    "grafana_dashboard_provisioned": true,
+    "operational_and_drift_rules_healthy": true,
+    "fixed_cardinality": true
+  },
+  "qualification": "Sealed historical label-free HTTP replay; eight concurrent duplicate requests check queue integration, not a sustained load benchmark. Alert rule health does not prove real drift or model degradation."
+}

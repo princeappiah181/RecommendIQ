@@ -1,0 +1,37 @@
+# Label-free heuristic warnings only; no automated retraining.
+groups:
+  - name: recommendiq-drift
+    rules:
+      - alert: RecommendIQDriftSnapshotUnavailable
+        expr: |
+          (recommendiq_drift_snapshot_ok{job="recommendiq"} == 0)
+          and on(job,instance) (up{job="recommendiq"} == 1)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Drift snapshot unavailable
+          description: Operational telemetry remains available; inspect observer health.
+      - alert: RecommendIQDriftCaptureErrors
+        expr: |
+          increase(recommendiq_drift_observations_total{job="recommendiq",outcome="capture_error"}[5m]) > 0
+          and on(job,instance) (up{job="recommendiq"} == 1)
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Drift capture errors observed
+          description: Check predictor and ranker contracts; requests may still succeed.
+      - alert: RecommendIQDriftCohortShift
+        expr: |
+          (recommendiq_drift_status_count{job="recommendiq",status="alert"} > 0)
+          and on(job,instance,cohort) (recommendiq_drift_cohort_ready{job="recommendiq"} == 1)
+          and on(job,instance) (recommendiq_drift_snapshot_ok{job="recommendiq"} == 1)
+          and on(job,instance) (recommendiq_drift_window_age_seconds{job="recommendiq"} >= 120)
+          and on(job,instance) (up{job="recommendiq"} == 1)
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Sustained heuristic drift in {{ $labels.cohort }} cohort
+          description: Review sample size, user mix, feature distributions and serving quality. This does not demonstrate model degradation.

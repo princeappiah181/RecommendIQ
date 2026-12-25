@@ -1,0 +1,133 @@
+rule_files:
+  - /etc/recommendiq-drift/alerts.yml
+evaluation_interval: 10s
+tests:
+  - name: Healthy ready cohort with sustained heuristic shift
+    interval: 10s
+    input_series:
+      - series: 'up{job="recommendiq",instance="api:8000"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_snapshot_ok{job="recommendiq",instance="api:8000"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_window_age_seconds{job="recommendiq",instance="api:8000"}'
+        values: '0+10x30'
+      - series: 'recommendiq_drift_cohort_ready{job="recommendiq",instance="api:8000",cohort="warm"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_status_count{job="recommendiq",instance="api:8000",cohort="warm",status="alert"}'
+        values: '2+0x30'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RecommendIQDriftCohortShift
+        exp_alerts: []
+      - eval_time: 5m
+        alertname: RecommendIQDriftCohortShift
+        exp_alerts:
+          - exp_labels:
+              job: recommendiq
+              instance: api:8000
+              cohort: warm
+              status: alert
+              severity: warning
+            exp_annotations:
+              summary: Sustained heuristic drift in warm cohort
+              description: Review sample size, user mix, feature distributions and serving quality. This does not demonstrate model degradation.
+  - name: Insufficient cohort must not trigger shift
+    interval: 10s
+    input_series:
+      - series: 'up{job="recommendiq",instance="api:8000"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_snapshot_ok{job="recommendiq",instance="api:8000"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_window_age_seconds{job="recommendiq",instance="api:8000"}'
+        values: '0+10x30'
+      - series: 'recommendiq_drift_cohort_ready{job="recommendiq",instance="api:8000",cohort="cold"}'
+        values: '0+0x30'
+      - series: 'recommendiq_drift_status_count{job="recommendiq",instance="api:8000",cohort="cold",status="alert"}'
+        values: '4+0x30'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: RecommendIQDriftCohortShift
+        exp_alerts: []
+  - name: Snapshot failure remains operationally visible
+    interval: 10s
+    input_series:
+      - series: 'up{job="recommendiq",instance="api:8000"}'
+        values: '1+0x12'
+      - series: 'recommendiq_drift_snapshot_ok{job="recommendiq",instance="api:8000"}'
+        values: '0+0x12'
+    alert_rule_test:
+      - eval_time: 2m
+        alertname: RecommendIQDriftSnapshotUnavailable
+        exp_alerts:
+          - exp_labels:
+              job: recommendiq
+              instance: api:8000
+              severity: warning
+            exp_annotations:
+              summary: Drift snapshot unavailable
+              description: Operational telemetry remains available; inspect observer health.
+  - name: Window resets interrupt pending alerts
+    interval: 10s
+    input_series:
+      - series: 'up{job="recommendiq",instance="api:8000"}'
+        values: '1+0x36'
+      - series: 'recommendiq_drift_snapshot_ok{job="recommendiq",instance="api:8000"}'
+        values: '1+0x36'
+      - series: 'recommendiq_drift_window_age_seconds{job="recommendiq",instance="api:8000"}'
+        values: '700+10x19 0+10x16'
+      - series: 'recommendiq_drift_cohort_ready{job="recommendiq",instance="api:8000",cohort="warm"}'
+        values: '1+0x36'
+      - series: 'recommendiq_drift_status_count{job="recommendiq",instance="api:8000",cohort="warm",status="alert"}'
+        values: '2+0x36'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RecommendIQDriftCohortShift
+        exp_alerts:
+          - exp_labels:
+              job: recommendiq
+              instance: api:8000
+              cohort: warm
+              status: alert
+              severity: warning
+            exp_annotations:
+              summary: Sustained heuristic drift in warm cohort
+              description: Review sample size, user mix, feature distributions and serving quality. This does not demonstrate model degradation.
+      - eval_time: 6m
+        alertname: RecommendIQDriftCohortShift
+        exp_alerts: []
+  - name: Capture error triggers warning with healthy scrape
+    interval: 10s
+    input_series:
+      - series: 'up{job="recommendiq",instance="api:8000"}'
+        values: '1+0x18'
+      - series: 'recommendiq_drift_observations_total{job="recommendiq",instance="api:8000",outcome="capture_error"}'
+        values: '0 1+0x17'
+    alert_rule_test:
+      - eval_time: 3m
+        alertname: RecommendIQDriftCaptureErrors
+        exp_alerts:
+          - exp_labels:
+              job: recommendiq
+              instance: api:8000
+              outcome: capture_error
+              severity: warning
+            exp_annotations:
+              summary: Drift capture errors observed
+              description: Check predictor and ranker contracts; requests may still succeed.
+  - name: Snapshot failure suppresses drift cohort alert
+    interval: 10s
+    input_series:
+      - series: 'up{job="recommendiq",instance="api:8000"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_snapshot_ok{job="recommendiq",instance="api:8000"}'
+        values: '0+0x30'
+      - series: 'recommendiq_drift_window_age_seconds{job="recommendiq",instance="api:8000"}'
+        values: '0+10x30'
+      - series: 'recommendiq_drift_cohort_ready{job="recommendiq",instance="api:8000",cohort="warm"}'
+        values: '1+0x30'
+      - series: 'recommendiq_drift_status_count{job="recommendiq",instance="api:8000",cohort="warm",status="alert"}'
+        values: '10+0x30'
+    alert_rule_test:
+      - eval_time: 5m
+        alertname: RecommendIQDriftCohortShift
+        exp_alerts: []

@@ -1,0 +1,790 @@
+{
+  "id": null,
+  "uid": "recommendiq-drift",
+  "title": "RecommendIQ | Candidate Drift",
+  "description": "Label-free, process-local candidate drift; fixed 15-minute windows; heuristic PSI, no production accuracy inference.",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "5s",
+  "tags": [
+    "recommendiq",
+    "mlops",
+    "drift",
+    "local"
+  ],
+  "time": {
+    "from": "now-30m",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Drift snapshot health",
+      "description": "1 = successful snapshot; 0 = observer rendering failure; no data = API or metrics unavailable.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_snapshot_ok{job=\"recommendiq\"} and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "Snapshot",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "title": "Current window age",
+      "description": "Tumbling 900-second window; age resets on expiry.",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_window_age_seconds{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "Age",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Observed users",
+      "description": "Distinct complete 200-candidate users in the current window; pooled and cohort counts.",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_cohort_users{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "{{cohort}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Cohort sample sufficiency",
+      "description": "1 = at least 30 distinct users; 0 = insufficient data. PSI is absent until ready.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_cohort_ready{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "{{cohort}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "orange",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Monitored distribution status",
+      "description": "65 distributions per ready cohort. No data is not stable. Status counts are heuristic.",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_status_count{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1) and on(job,instance,cohort) (recommendiq_drift_cohort_ready{job=\"recommendiq\"} == 1)",
+          "legendFormat": "{{cohort}} \u00b7 {{status}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Insufficient data",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "Window sample sizes",
+      "description": "Distinct users by cohort. Capacity is 2,048 pooled users.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_cohort_users{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "{{cohort}}",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_minimum_users_per_cohort{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "Minimum",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Maximum PSI by cohort",
+      "description": "Highest PSI among the 65 monitored distributions; warning at 0.10, alert at 0.25.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "max by (cohort) (recommendiq_drift_psi{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1) and on(job,instance,cohort) (recommendiq_drift_cohort_ready{job=\"recommendiq\"} == 1))",
+          "legendFormat": "{{cohort}}",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_warning_threshold{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "Warning threshold",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_alert_threshold{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "Alert threshold",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 3,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "All cohort \u00b7 top 10 PSI",
+      "description": "Highest current PSI values; heuristic thresholds, not evidence of model degradation.",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 8,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "topk(10, recommendiq_drift_psi{job=\"recommendiq\",cohort=\"all\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1) and on(job,instance,cohort) (recommendiq_drift_cohort_ready{job=\"recommendiq\"} == 1))",
+          "legendFormat": "{{distribution}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 3,
+          "noValue": "Insufficient data",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.1
+              },
+              {
+                "color": "red",
+                "value": 0.25
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Warm cohort \u00b7 top 10 PSI",
+      "description": "Highest current PSI values; heuristic thresholds, not evidence of model degradation.",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 8,
+        "y": 20,
+        "w": 8,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "topk(10, recommendiq_drift_psi{job=\"recommendiq\",cohort=\"warm\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1) and on(job,instance,cohort) (recommendiq_drift_cohort_ready{job=\"recommendiq\"} == 1))",
+          "legendFormat": "{{distribution}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 3,
+          "noValue": "Insufficient data",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.1
+              },
+              {
+                "color": "red",
+                "value": 0.25
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Cold cohort \u00b7 top 10 PSI",
+      "description": "Highest current PSI values; heuristic thresholds, not evidence of model degradation.",
+      "type": "bargauge",
+      "gridPos": {
+        "x": 16,
+        "y": 20,
+        "w": 8,
+        "h": 12
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "topk(10, recommendiq_drift_psi{job=\"recommendiq\",cohort=\"cold\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1) and on(job,instance,cohort) (recommendiq_drift_cohort_ready{job=\"recommendiq\"} == 1))",
+          "legendFormat": "{{distribution}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 3,
+          "noValue": "Insufficient data",
+          "color": {
+            "mode": "thresholds"
+          },
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "green",
+                "value": null
+              },
+              {
+                "color": "orange",
+                "value": 0.1
+              },
+              {
+                "color": "red",
+                "value": 0.25
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "orientation": "horizontal",
+        "displayMode": "gradient",
+        "showUnfilled": true,
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        }
+      }
+    },
+    {
+      "id": 11,
+      "title": "Observer outcomes since startup",
+      "description": "Lifetime outcomes; duplicates, incomplete pools and errors do not add observations. Counters reset on restart.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 32,
+        "w": 24,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_observations_total{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "{{outcome}}",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "custom": {
+            "drawStyle": "line",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "spanNulls": false
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "desc"
+        }
+      }
+    },
+    {
+      "id": 12,
+      "title": "Current candidate rows",
+      "description": "200 candidates per successfully observed distinct user in this window.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 16,
+        "w": 12,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_drift_candidate_rows{job=\"recommendiq\"} and on(job,instance) (recommendiq_drift_snapshot_ok{job=\"recommendiq\"} == 1) and on(job,instance) (up{job=\"recommendiq\"} == 1)",
+          "legendFormat": "{{cohort}}",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "decimals": 0,
+          "noValue": "Unavailable",
+          "color": {
+            "mode": "palette-classic"
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    }
+  ]
+}
