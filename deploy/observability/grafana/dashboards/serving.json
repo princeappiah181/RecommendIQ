@@ -1,0 +1,748 @@
+{
+  "id": null,
+  "uid": "recommendiq-serving",
+  "title": "RecommendIQ | Serving Health",
+  "description": "Local frozen recommendation service \u2014 throughput, FIFO admission, latency, and readiness.",
+  "schemaVersion": 39,
+  "version": 1,
+  "editable": false,
+  "timezone": "browser",
+  "refresh": "5s",
+  "tags": [
+    "recommendiq",
+    "mlops",
+    "local"
+  ],
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "templating": {
+    "list": []
+  },
+  "panels": [
+    {
+      "id": 1,
+      "title": "Scrape target",
+      "description": "1 = Prometheus can collect API metrics; 0 = unavailable.",
+      "type": "stat",
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "up{job=\"recommendiq\"}",
+          "legendFormat": "Target",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "red",
+                "value": null
+              },
+              {
+                "color": "green",
+                "value": 1
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 2,
+      "title": "In-flight inferences",
+      "description": "Current active workers. Capacity is one.",
+      "type": "stat",
+      "gridPos": {
+        "x": 6,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_inference_active{job=\"recommendiq\"}",
+          "legendFormat": "Active",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 3,
+      "title": "Waiting requests",
+      "description": "Current FIFO queue occupancy, capacity seven.",
+      "type": "stat",
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_queue_pending{job=\"recommendiq\"}",
+          "legendFormat": "Pending",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 4,
+      "title": "Completed inferences",
+      "description": "Cumulative process-local completions since API startup; resets on restart.",
+      "type": "stat",
+      "gridPos": {
+        "x": 18,
+        "y": 0,
+        "w": 6,
+        "h": 4
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_inference_completed_total{job=\"recommendiq\"}",
+          "legendFormat": "Completed",
+          "editorMode": "code",
+          "range": false,
+          "instant": true,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "none",
+          "color": {
+            "mode": "thresholds"
+          },
+          "decimals": 0,
+          "thresholds": {
+            "mode": "absolute",
+            "steps": [
+              {
+                "color": "blue",
+                "value": null
+              }
+            ]
+          }
+        },
+        "overrides": []
+      },
+      "options": {
+        "reduceOptions": {
+          "calcs": [
+            "lastNotNull"
+          ],
+          "fields": "",
+          "values": false
+        },
+        "colorMode": "value",
+        "graphMode": "none",
+        "justifyMode": "auto"
+      }
+    },
+    {
+      "id": 5,
+      "title": "Recommendation throughput",
+      "description": "Successful responses, standardized busy responses and internal errors per second over one minute.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"200\"}[1m]))",
+          "legendFormat": "Successful",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"503\"}[1m]))",
+          "legendFormat": "Busy (503)",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"500\"}[1m]))",
+          "legendFormat": "Internal errors (500)",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 6,
+      "title": "P95 latency estimates",
+      "description": "Prometheus histogram estimates over one minute; null when no observations exist. Not exact sample percentiles or a production SLA.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 4,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(recommendiq_http_request_duration_seconds_bucket{job=\"recommendiq\",route=\"recommendations\",status=\"200\"}[1m])))",
+          "legendFormat": "HTTP success",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(recommendiq_queue_wait_seconds_bucket{job=\"recommendiq\"}[1m])))",
+          "legendFormat": "Admitted queue wait",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "histogram_quantile(0.95, sum by (le) (rate(recommendiq_worker_duration_seconds_bucket{job=\"recommendiq\",outcome=\"ok\"}[1m])))",
+          "legendFormat": "Worker duration",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "s",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 7,
+      "title": "Queue occupancy and capacity",
+      "description": "Current pending/active gauges and configured queue capacity; instantaneous samples may miss short bursts.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_queue_pending{job=\"recommendiq\"}",
+          "legendFormat": "Pending",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_queue_capacity{job=\"recommendiq\"}",
+          "legendFormat": "Queue capacity",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_inference_active{job=\"recommendiq\"}",
+          "legendFormat": "Active",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "recommendiq_queue_peak_pending{job=\"recommendiq\"}",
+          "legendFormat": "Peak pending",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "D"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 8,
+      "title": "Rejection rate by reason",
+      "description": "One-minute rate of full queue or waiting deadline rejection; not equivalent to internal errors.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 12,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum by (reason) (rate(recommendiq_queue_rejections_total{job=\"recommendiq\"}[1m]))",
+          "legendFormat": "{{reason}}",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 9,
+      "title": "Success fraction",
+      "description": "Successful / (successful + busy), one-minute window. Undefined with no requests. Excludes invalid or unauthorized requests.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 0,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"200\"}[1m])) / (sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"200\"}[1m])) + sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"503\"}[1m])))",
+          "legendFormat": "Success fraction",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "min": 0,
+          "max": 1
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    },
+    {
+      "id": 10,
+      "title": "Readiness and invalid requests",
+      "description": "Readiness probes and invalid request rate. Docker and test probes may both contribute.",
+      "type": "timeseries",
+      "gridPos": {
+        "x": 12,
+        "y": 20,
+        "w": 12,
+        "h": 8
+      },
+      "datasource": {
+        "type": "prometheus",
+        "uid": "recommendiq-prometheus"
+      },
+      "targets": [
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"readiness\",status=\"200\"}[1m]))",
+          "legendFormat": "Ready",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "A"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"readiness\",status=\"503\"}[1m]))",
+          "legendFormat": "Not ready",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "B"
+        },
+        {
+          "datasource": {
+            "type": "prometheus",
+            "uid": "recommendiq-prometheus"
+          },
+          "expr": "sum(rate(recommendiq_http_requests_total{job=\"recommendiq\",route=\"recommendations\",status=\"422\"}[1m]))",
+          "legendFormat": "Invalid (422)",
+          "editorMode": "code",
+          "range": true,
+          "instant": false,
+          "refId": "C"
+        }
+      ],
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps",
+          "color": {
+            "mode": "palette-classic"
+          },
+          "decimals": 2,
+          "custom": {
+            "drawStyle": "line",
+            "lineInterpolation": "linear",
+            "lineWidth": 2,
+            "fillOpacity": 10,
+            "showPoints": "never",
+            "spanNulls": false
+          },
+          "min": 0
+        },
+        "overrides": []
+      },
+      "options": {
+        "legend": {
+          "displayMode": "list",
+          "placement": "bottom",
+          "showLegend": true,
+          "calcs": []
+        },
+        "tooltip": {
+          "mode": "multi",
+          "sort": "none"
+        }
+      }
+    }
+  ]
+}

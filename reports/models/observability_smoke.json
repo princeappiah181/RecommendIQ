@@ -1,0 +1,228 @@
+{
+  "status": "passed",
+  "task": "local_prometheus_grafana_collection_smoke",
+  "bundle_manifest_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+  "monitoring_smoke_sha256": "da7f2c89605af46150ed84f7ede3b13a66bca66892ad990d419821872a7ebe17",
+  "deployment": {
+    "existing_services": {
+      "images": {
+        "api": "sha256:d8f61660bdfc7de9f788f7ee4407ec8d015aadef7231c21cf3af353de8a524b2",
+        "dashboard": "sha256:9d700de79ebad7e7daf96c9bb24936e57997a988c24e3f10dd3c462dc0bc1930"
+      },
+      "api_os": "linux",
+      "api_architecture": "arm64"
+    },
+    "prometheus_image": "sha256:51c6c8c4b7866c76507995b1a16559e32ea8e96a75f77aba60d681ff40a973b9",
+    "grafana_image": "sha256:495a3352495cdac7a81ba1167c77c3063fe97200b37290675b843bc7e2c7aebf"
+  },
+  "grafana": {
+    "version": "13.4.1",
+    "panels": 10,
+    "data_source_uid": "recommendiq-prometheus"
+  },
+  "alert_rule_states": {
+    "RecommendIQTargetUnavailable": "inactive",
+    "RecommendIQInternalErrors": "inactive",
+    "RecommendIQQueueTimeout": "inactive",
+    "RecommendIQElevatedBusyFraction": "inactive"
+  },
+  "dashboard_sha256": "5b1f41d517c5836f298de5fe9d5fb23cd86a250036aa738fd3f3da8551dd8732",
+  "recommendation_attempts": 48,
+  "phases": {
+    "within_capacity": {
+      "attempts": 16,
+      "successes": 16,
+      "busy_503": 0,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "success_rate": 1.0,
+      "elapsed_seconds": 1.143,
+      "attempts_per_second": 13.9985,
+      "accepted_requests_per_second": 13.9985,
+      "successful_http_latency_ms": {
+        "minimum": 57.6692,
+        "median": 363.681,
+        "p95": 686.8004,
+        "maximum": 730.5311,
+        "observations": 16
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 47.2285,
+        "median": 53.347,
+        "p95": 91.5032,
+        "maximum": 150.4841,
+        "observations": 16
+      },
+      "busy_http_latency_ms": null,
+      "warm_successes": 8,
+      "cold_successes": 8,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 2,
+      "health_failures": 0,
+      "health_latency_ms": {
+        "minimum": 2.8504,
+        "median": 3.8164,
+        "p95": 4.6858,
+        "maximum": 4.7824,
+        "observations": 2
+      }
+    },
+    "overload": {
+      "attempts": 16,
+      "successes": 8,
+      "busy_503": 8,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 8,
+        "busy": 8
+      },
+      "success_rate": 0.5,
+      "elapsed_seconds": 0.4717,
+      "attempts_per_second": 33.9229,
+      "accepted_requests_per_second": 16.9615,
+      "successful_http_latency_ms": {
+        "minimum": 72.372,
+        "median": 280.1172,
+        "p95": 448.6284,
+        "maximum": 466.147,
+        "observations": 8
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 49.0461,
+        "median": 56.0742,
+        "p95": 65.8297,
+        "maximum": 66.9663,
+        "observations": 8
+      },
+      "busy_http_latency_ms": {
+        "minimum": 9.2247,
+        "median": 10.4781,
+        "p95": 11.8043,
+        "maximum": 12.0285,
+        "observations": 8
+      },
+      "warm_successes": 4,
+      "cold_successes": 4,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 1,
+      "health_failures": 0,
+      "health_latency_ms": {
+        "minimum": 5.9305,
+        "median": 5.9305,
+        "p95": 5.9305,
+        "maximum": 5.9305,
+        "observations": 1
+      }
+    },
+    "recovery": {
+      "attempts": 16,
+      "successes": 16,
+      "busy_503": 0,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "success_rate": 1.0,
+      "elapsed_seconds": 0.9782,
+      "attempts_per_second": 16.3557,
+      "accepted_requests_per_second": 16.3557,
+      "successful_http_latency_ms": {
+        "minimum": 47.4865,
+        "median": 59.7001,
+        "p95": 69.3406,
+        "maximum": 72.5678,
+        "observations": 16
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 43.4895,
+        "median": 55.1544,
+        "p95": 64.2236,
+        "maximum": 68.0357,
+        "observations": 16
+      },
+      "busy_http_latency_ms": null,
+      "warm_successes": 8,
+      "cold_successes": 8,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 0,
+      "health_failures": 0,
+      "health_latency_ms": null
+    }
+  },
+  "delta": {
+    "http_successes": 40.0,
+    "http_busy": 8.0,
+    "http_invalid": 1.0,
+    "http_internal_errors": 0.0,
+    "inference_started": 40.0,
+    "inference_completed": 40.0,
+    "queue_full": 8.0,
+    "queue_timeout": 0.0,
+    "queue_cancelled_wait": 0.0,
+    "queue_wait_observations": 40.0,
+    "worker_ok_observations": 40.0,
+    "worker_error_observations": 0.0,
+    "worker_cancelled_observations": 0.0,
+    "readiness_successes": 3.0,
+    "readiness_failures": 0.0
+  },
+  "direct_final_counters": {
+    "http_successes": 96.0,
+    "http_busy": 16.0,
+    "http_invalid": 2.0,
+    "http_internal_errors": 0.0,
+    "inference_started": 96.0,
+    "inference_completed": 96.0,
+    "queue_full": 16.0,
+    "queue_timeout": 0.0,
+    "queue_wait_observations": 96.0,
+    "worker_ok_observations": 96.0,
+    "queue_pending": 0.0,
+    "inference_active": 0.0
+  },
+  "prometheus_final_counters": {
+    "http_successes": 96.0,
+    "http_busy": 16.0,
+    "http_invalid": 2.0,
+    "http_internal_errors": 0.0,
+    "inference_started": 96.0,
+    "inference_completed": 96.0,
+    "queue_full": 16.0,
+    "queue_timeout": 0.0,
+    "queue_wait_observations": 96.0,
+    "worker_ok_observations": 96.0,
+    "queue_pending": 0.0,
+    "inference_active": 0.0
+  },
+  "grafana_proxy_final_counters": {
+    "http_successes": 96.0,
+    "http_busy": 16.0,
+    "http_invalid": 2.0,
+    "http_internal_errors": 0.0,
+    "inference_started": 96.0,
+    "inference_completed": 96.0,
+    "queue_full": 16.0,
+    "queue_timeout": 0.0,
+    "queue_wait_observations": 96.0,
+    "worker_ok_observations": 96.0,
+    "queue_pending": 0.0,
+    "inference_active": 0.0
+  },
+  "acceptance": {
+    "http_counts_match": true,
+    "worker_and_queue_counts_match": true,
+    "readiness_count_includes_probes": true,
+    "queue_drained": true,
+    "queue_limits_retained": true,
+    "histograms_valid": true,
+    "monotonic_uptime": true,
+    "expected_workload_outcomes": true,
+    "prometheus_reconciles": true,
+    "grafana_proxy_reconciles": true,
+    "dashboard_provisioned": true,
+    "alert_rules_evaluated": true
+  },
+  "qualification": "Local finite workload, direct scrape and collector/proxy reconciliation. No alert delivery, production SLO, independent model quality test, external network exposure, or Grafana visual rendering asserted."
+}

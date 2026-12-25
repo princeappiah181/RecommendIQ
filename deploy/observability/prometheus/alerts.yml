@@ -1,0 +1,43 @@
+# Provisional local-development alerts. No notification destination configured.
+groups:
+  - name: recommendiq-serving
+    rules:
+      - alert: RecommendIQTargetUnavailable
+        expr: up{job="recommendiq"} == 0 or absent(up{job="recommendiq"})
+        for: 30s
+        labels:
+          severity: critical
+        annotations:
+          summary: RecommendIQ metrics target unavailable
+          description: Inspect the API readiness and Prometheus target status.
+      - alert: RecommendIQInternalErrors
+        expr: sum(increase(recommendiq_http_requests_total{job="recommendiq",route="recommendations",status="500"}[5m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Recommendation endpoint reported internal errors
+          description: Inspect sanitized API logs; distinguish internal errors from busy responses.
+      - alert: RecommendIQQueueTimeout
+        expr: sum(increase(recommendiq_queue_rejections_total{job="recommendiq",reason="timeout"}[5m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: Requests exceeded the queue waiting deadline
+          description: Inspect worker duration, queue occupancy, and offered load.
+      - alert: RecommendIQElevatedBusyFraction
+        expr: |
+          (
+            sum(increase(recommendiq_http_requests_total{job="recommendiq",route="recommendations",status="503"}[5m]))
+            /
+            sum(increase(recommendiq_http_requests_total{job="recommendiq",route="recommendations",status=~"200|503"}[5m]))
+          ) > 0.20
+          and
+          sum(increase(recommendiq_http_requests_total{job="recommendiq",route="recommendations",status=~"200|503"}[5m])) >= 20
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: Sustained elevated recommendation busy fraction
+          description: A development burst can intentionally exercise overload; correlate with latency and queue limits.
