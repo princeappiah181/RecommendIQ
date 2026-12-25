@@ -1,0 +1,3891 @@
+{
+  "status": "passed",
+  "task": "label_free_candidate_drift_reference",
+  "source": "frozen 10% validation candidate features and XGBoost ranker scores",
+  "scope": "full 200-candidate lists; candidate-row weighted within user cohorts",
+  "bundle_manifest_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+  "observability_smoke_sha256": "2249021518ffb946f22a548ac6167183f253cd769e36f2ea5adf198ae7a8b10b",
+  "candidate_manifest_sha256": "190b91d9700e9ed6fce50c8a826a1d35ed357046cc3e8a0fe5fb378e5e5503f0",
+  "score_manifest_sha256": "eb60dc158b71df556249bf3999ab8ccc18a9d9a7faeee4677d453d6e70ed64d8",
+  "candidate_artifact_sha256": "199e14ebdd1d2760d6b2351df4aea58a6d7813801d3fad3f1da57fa9b28e01bc",
+  "score_artifact_sha256": "3959b9b25a5607bd4e99e95897ee90c1b69d1893b1ab04b4b3e5557780e7e10a",
+  "query_timestamp": 1538551306,
+  "candidate_budget": 200,
+  "predictors": [
+    "user_rating_count",
+    "user_mean_rating",
+    "user_rating_std",
+    "user_min_rating",
+    "user_max_rating",
+    "user_positive_ratio",
+    "user_days_since_last_rating",
+    "user_history_days",
+    "user_is_cold",
+    "movie_rating_count",
+    "movie_mean_rating",
+    "movie_rating_std",
+    "movie_min_rating",
+    "movie_max_rating",
+    "movie_positive_ratio",
+    "movie_days_since_last_rating",
+    "movie_history_days",
+    "movie_is_cold",
+    "global_rating_count",
+    "global_mean_rating",
+    "global_positive_ratio",
+    "genre_action",
+    "genre_adventure",
+    "genre_animation",
+    "genre_children",
+    "genre_comedy",
+    "genre_crime",
+    "genre_documentary",
+    "genre_drama",
+    "genre_fantasy",
+    "genre_film_noir",
+    "genre_horror",
+    "genre_imax",
+    "genre_musical",
+    "genre_mystery",
+    "genre_romance",
+    "genre_sci_fi",
+    "genre_thriller",
+    "genre_war",
+    "genre_western",
+    "genre_count",
+    "genre_is_missing",
+    "release_year",
+    "release_decade",
+    "release_year_is_missing",
+    "title_char_count",
+    "title_word_count",
+    "movie_age_years",
+    "movie_release_in_future",
+    "affinity_genre_count",
+    "affinity_seen_genre_count",
+    "affinity_unseen_genre_count",
+    "affinity_genre_coverage",
+    "affinity_support_sum",
+    "affinity_support_mean",
+    "affinity_support_max",
+    "affinity_rating_mean",
+    "affinity_rating_min",
+    "affinity_rating_max",
+    "affinity_rating_std",
+    "affinity_rating_weighted",
+    "affinity_positive_ratio",
+    "affinity_rating_deviation",
+    "affinity_is_cold"
+  ],
+  "monitored_score": "ranker_score",
+  "seed": 42,
+  "minimum_users_per_cohort": 30,
+  "psi_epsilon": 1e-06,
+  "thresholds_heuristic": {
+    "warning": 0.1,
+    "alert": 0.25
+  },
+  "reference": {
+    "all": {
+      "users": 1153,
+      "rows": 230600,
+      "cold_user_fraction": 0.7111882046834345,
+      "histograms": {
+        "user_rating_count": {
+          "kind": "quantile",
+          "edges": [
+            171.0,
+            528.0
+          ],
+          "minimum": 0.0,
+          "maximum": 2738.0,
+          "counts": [
+            0,
+            184400,
+            23000,
+            23200,
+            0
+          ]
+        },
+        "user_mean_rating": {
+          "kind": "quantile",
+          "edges": [
+            3.489795918367347,
+            3.531869893489745,
+            3.8940972222222223
+          ],
+          "minimum": 1.6733870967741935,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            23000,
+            2400,
+            182000,
+            23200,
+            0
+          ]
+        },
+        "user_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.7162867209900422,
+            0.9320795948884602
+          ],
+          "minimum": 0.0,
+          "maximum": 2.2313030735414037,
+          "counts": [
+            0,
+            184400,
+            23000,
+            23200,
+            0
+          ]
+        },
+        "user_min_rating": {
+          "kind": "categorical",
+          "edges": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            3.531869893489745,
+            4.0,
+            5.0
+          ],
+          "minimum": 0.5,
+          "maximum": 5.0,
+          "counts": [
+            37600,
+            12800,
+            5000,
+            4800,
+            2000,
+            1800,
+            1000,
+            164000,
+            800,
+            800,
+            0
+          ]
+        },
+        "user_max_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745,
+            4.0,
+            4.5,
+            5.0
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 5.0,
+          "counts": [
+            164000,
+            200,
+            1600,
+            64800,
+            0
+          ]
+        },
+        "user_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.4491279069767442,
+            0.49838676814726657,
+            0.6551724137931034
+          ],
+          "minimum": 0.045871559633027525,
+          "maximum": 1.0,
+          "counts": [
+            0,
+            23000,
+            6400,
+            178000,
+            23200,
+            0
+          ]
+        },
+        "user_days_since_last_rating": {
+          "kind": "quantile",
+          "edges": [
+            31.43552083333333,
+            226.8587037037037
+          ],
+          "minimum": -1.0,
+          "maximum": 4357.280625,
+          "counts": [
+            0,
+            184400,
+            23000,
+            23200,
+            0
+          ]
+        },
+        "user_history_days": {
+          "kind": "quantile",
+          "edges": [
+            291.8127777777778,
+            1088.9162037037038
+          ],
+          "minimum": 0.0,
+          "maximum": 7677.125810185185,
+          "counts": [
+            0,
+            184400,
+            23000,
+            23200,
+            0
+          ]
+        },
+        "user_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            66600,
+            164000,
+            0
+          ]
+        },
+        "movie_rating_count": {
+          "kind": "quantile",
+          "edges": [
+            8838.0,
+            18714.0,
+            22446.0,
+            24317.0,
+            26288.0,
+            29994.0,
+            33788.0,
+            38313.0,
+            50994.0
+          ],
+          "minimum": 413.0,
+          "maximum": 85040.0,
+          "counts": [
+            0,
+            23059,
+            22994,
+            22824,
+            22590,
+            23578,
+            22797,
+            22840,
+            23720,
+            22947,
+            23251,
+            0
+          ]
+        },
+        "movie_mean_rating": {
+          "kind": "quantile",
+          "edges": [
+            3.3263960134838046,
+            3.4979404248827186,
+            3.641249866695105,
+            3.741414934501426,
+            3.821107067611569,
+            3.8931424190716424,
+            3.9666084860574324,
+            4.0499322906986,
+            4.1343726865724255
+          ],
+          "minimum": 2.317464743845112,
+          "maximum": 4.494805194805195,
+          "counts": [
+            0,
+            23038,
+            22754,
+            23381,
+            22719,
+            23374,
+            22843,
+            22445,
+            23651,
+            23096,
+            23299,
+            0
+          ]
+        },
+        "movie_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.818113925355061,
+            0.8594981630869033,
+            0.8803685279613314,
+            0.8963988121770713,
+            0.916688809593567,
+            0.9369016913185759,
+            0.9609326117020989,
+            0.9872276173380157,
+            1.032385393231391
+          ],
+          "minimum": 0.6586639958120903,
+          "maximum": 1.352244840012249,
+          "counts": [
+            0,
+            22720,
+            23194,
+            23165,
+            22673,
+            22980,
+            22774,
+            23773,
+            22950,
+            22771,
+            23600,
+            0
+          ]
+        },
+        "movie_min_rating": {
+          "kind": "categorical",
+          "edges": [
+            0.5,
+            1.0
+          ],
+          "minimum": 0.5,
+          "maximum": 1.0,
+          "counts": [
+            230599,
+            1,
+            0
+          ]
+        },
+        "movie_max_rating": {
+          "kind": "categorical",
+          "edges": [
+            5.0
+          ],
+          "minimum": 5.0,
+          "maximum": 5.0,
+          "counts": [
+            230600,
+            0
+          ]
+        },
+        "movie_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.4004733876542175,
+            0.46210417416336813,
+            0.5315012755513934,
+            0.5846194725537521,
+            0.6223897911832946,
+            0.6560688475190889,
+            0.691060806345008,
+            0.7344013855812946,
+            0.7621269407127343
+          ],
+          "minimum": 0.10795952513743924,
+          "maximum": 0.9051948051948052,
+          "counts": [
+            0,
+            22918,
+            22511,
+            23051,
+            23629,
+            23190,
+            22528,
+            23593,
+            22958,
+            23023,
+            23199,
+            0
+          ]
+        },
+        "movie_days_since_last_rating": {
+          "kind": "quantile",
+          "edges": [
+            0.010208333333333333,
+            0.03967592592592593,
+            0.1400347222222222,
+            0.16549768518518518,
+            0.3663194444444444,
+            0.4240625,
+            0.49876157407407407,
+            0.7326388888888888,
+            1.9318009259259654
+          ],
+          "minimum": 0.0001273148148148148,
+          "maximum": 83.38581018518518,
+          "counts": [
+            0,
+            22837,
+            22375,
+            23180,
+            23234,
+            23141,
+            23580,
+            22658,
+            23447,
+            23088,
+            23060,
+            0
+          ]
+        },
+        "movie_history_days": {
+          "kind": "quantile",
+          "edges": [
+            3968.1477199074075,
+            5615.731122685185,
+            6520.014618055556,
+            7085.2780439814815,
+            7628.568645833333,
+            8013.2311689814815,
+            8083.213252314815,
+            8249.06306712963,
+            8251.255266203703
+          ],
+          "minimum": 140.8059722222222,
+          "maximum": 8667.810208333334,
+          "counts": [
+            0,
+            23046,
+            22314,
+            23217,
+            22897,
+            23196,
+            22901,
+            23271,
+            23341,
+            22517,
+            23900,
+            0
+          ]
+        },
+        "movie_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            230600,
+            0
+          ]
+        },
+        "global_rating_count": {
+          "kind": "categorical",
+          "edges": [
+            25600164.0
+          ],
+          "minimum": 25600164.0,
+          "maximum": 25600164.0,
+          "counts": [
+            230600,
+            0
+          ]
+        },
+        "global_mean_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            230600,
+            0
+          ]
+        },
+        "global_positive_ratio": {
+          "kind": "categorical",
+          "edges": [
+            0.49838676814726657
+          ],
+          "minimum": 0.49838676814726657,
+          "maximum": 0.49838676814726657,
+          "counts": [
+            230600,
+            0
+          ]
+        },
+        "genre_action": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            149539,
+            81061,
+            0
+          ]
+        },
+        "genre_adventure": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            159257,
+            71343,
+            0
+          ]
+        },
+        "genre_animation": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            212387,
+            18213,
+            0
+          ]
+        },
+        "genre_children": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            208019,
+            22581,
+            0
+          ]
+        },
+        "genre_comedy": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            157118,
+            73482,
+            0
+          ]
+        },
+        "genre_crime": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            180810,
+            49790,
+            0
+          ]
+        },
+        "genre_documentary": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            230115,
+            485,
+            0
+          ]
+        },
+        "genre_drama": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            132297,
+            98303,
+            0
+          ]
+        },
+        "genre_fantasy": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            199691,
+            30909,
+            0
+          ]
+        },
+        "genre_film_noir": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            227932,
+            2668,
+            0
+          ]
+        },
+        "genre_horror": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            219343,
+            11257,
+            0
+          ]
+        },
+        "genre_imax": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            216743,
+            13857,
+            0
+          ]
+        },
+        "genre_musical": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            222442,
+            8158,
+            0
+          ]
+        },
+        "genre_mystery": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            210678,
+            19922,
+            0
+          ]
+        },
+        "genre_romance": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            189264,
+            41336,
+            0
+          ]
+        },
+        "genre_sci_fi": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            180940,
+            49660,
+            0
+          ]
+        },
+        "genre_thriller": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            162023,
+            68577,
+            0
+          ]
+        },
+        "genre_war": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            218315,
+            12285,
+            0
+          ]
+        },
+        "genre_western": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            227493,
+            3107,
+            0
+          ]
+        },
+        "genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            6,
+            23024,
+            60783,
+            82474,
+            44214,
+            14424,
+            3719,
+            1956,
+            0
+          ]
+        },
+        "genre_is_missing": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            230594,
+            6,
+            0
+          ]
+        },
+        "release_year": {
+          "kind": "quantile",
+          "edges": [
+            1980.0,
+            1988.0,
+            1992.0,
+            1994.0,
+            1995.0,
+            1998.0,
+            2000.0,
+            2002.0,
+            2007.0
+          ],
+          "minimum": -1.0,
+          "maximum": 2018.0,
+          "counts": [
+            0,
+            22676,
+            21656,
+            22711,
+            12487,
+            16099,
+            41659,
+            20625,
+            19236,
+            29079,
+            24372,
+            0
+          ]
+        },
+        "release_decade": {
+          "kind": "categorical",
+          "edges": [
+            -1.0,
+            1900.0,
+            1920.0,
+            1930.0,
+            1940.0,
+            1950.0,
+            1960.0,
+            1970.0,
+            1980.0,
+            1990.0,
+            2000.0,
+            2010.0
+          ],
+          "minimum": -1.0,
+          "maximum": 2010.0,
+          "counts": [
+            31,
+            1,
+            118,
+            1246,
+            1574,
+            2248,
+            4642,
+            12816,
+            32798,
+            102439,
+            58731,
+            13956,
+            0
+          ]
+        },
+        "release_year_is_missing": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            230569,
+            31,
+            0
+          ]
+        },
+        "title_char_count": {
+          "kind": "quantile",
+          "edges": [
+            7.0,
+            9.0,
+            11.0,
+            13.0,
+            15.0,
+            18.0,
+            20.0,
+            26.0,
+            36.0
+          ],
+          "minimum": 1.0,
+          "maximum": 107.0,
+          "counts": [
+            0,
+            20824,
+            20994,
+            23763,
+            24446,
+            23044,
+            23620,
+            19493,
+            26358,
+            24286,
+            23772,
+            0
+          ]
+        },
+        "title_word_count": {
+          "kind": "categorical",
+          "edges": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "minimum": 1.0,
+          "maximum": 16.0,
+          "counts": [
+            50880,
+            65793,
+            43337,
+            23901,
+            12814,
+            12096,
+            8153,
+            4319,
+            3125,
+            3005,
+            71,
+            219,
+            1966,
+            900,
+            19,
+            2,
+            0
+          ]
+        },
+        "movie_age_years": {
+          "kind": "quantile",
+          "edges": [
+            11.0,
+            16.0,
+            18.0,
+            20.0,
+            23.0,
+            24.0,
+            26.0,
+            30.0,
+            38.0
+          ],
+          "minimum": -1.0,
+          "maximum": 116.0,
+          "counts": [
+            0,
+            22365,
+            23192,
+            17470,
+            21768,
+            28815,
+            21392,
+            26004,
+            19413,
+            23709,
+            26472,
+            0
+          ]
+        },
+        "movie_release_in_future": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            230600,
+            0
+          ]
+        },
+        "affinity_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            6,
+            23024,
+            60783,
+            82474,
+            44214,
+            14424,
+            3719,
+            1956,
+            0
+          ]
+        },
+        "affinity_seen_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            164157,
+            9333,
+            16722,
+            22464,
+            12003,
+            4435,
+            1187,
+            299,
+            0
+          ]
+        },
+        "affinity_unseen_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            65102,
+            15104,
+            44497,
+            59951,
+            31999,
+            9846,
+            2461,
+            1640,
+            0
+          ]
+        },
+        "affinity_genre_coverage": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            0.16666666666666666,
+            0.2,
+            0.25,
+            0.2857142857142857,
+            0.3333333333333333,
+            0.4,
+            0.5,
+            0.5714285714285714,
+            0.6,
+            0.6666666666666666,
+            0.7142857142857143,
+            0.75,
+            0.8,
+            0.8333333333333334,
+            0.8571428571428571,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            164157,
+            2,
+            10,
+            43,
+            1,
+            83,
+            16,
+            264,
+            2,
+            38,
+            399,
+            5,
+            288,
+            137,
+            50,
+            9,
+            65096,
+            0
+          ]
+        },
+        "affinity_support_sum": {
+          "kind": "quantile",
+          "edges": [
+            123.0,
+            360.0
+          ],
+          "minimum": 0.0,
+          "maximum": 4059.0,
+          "counts": [
+            0,
+            184444,
+            23020,
+            23136,
+            0
+          ]
+        },
+        "affinity_support_mean": {
+          "kind": "quantile",
+          "edges": [
+            45.666666666666664,
+            137.33333333333334
+          ],
+          "minimum": 0.0,
+          "maximum": 1610.0,
+          "counts": [
+            0,
+            184468,
+            23066,
+            23066,
+            0
+          ]
+        },
+        "affinity_support_max": {
+          "kind": "quantile",
+          "edges": [
+            68.0,
+            201.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1610.0,
+          "counts": [
+            0,
+            184299,
+            23080,
+            23221,
+            0
+          ]
+        },
+        "affinity_rating_mean": {
+          "kind": "quantile",
+          "edges": [
+            3.504532561099247,
+            3.531869893489745,
+            3.915924638172773
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            23059,
+            1405,
+            183074,
+            23062,
+            0
+          ]
+        },
+        "affinity_rating_min": {
+          "kind": "quantile",
+          "edges": [
+            3.402553980019336,
+            3.531869893489745,
+            3.82451026119403
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            23058,
+            6519,
+            177959,
+            23064,
+            0
+          ]
+        },
+        "affinity_rating_max": {
+          "kind": "quantile",
+          "edges": [
+            3.531869893489745,
+            3.564241917502787,
+            4.0146458281908375
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            18962,
+            165516,
+            23055,
+            23067,
+            0
+          ]
+        },
+        "affinity_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.03800631675720334,
+            0.10267907757799602
+          ],
+          "minimum": 0.0,
+          "maximum": 1.438946874619887,
+          "counts": [
+            0,
+            184479,
+            23060,
+            23061,
+            0
+          ]
+        },
+        "affinity_rating_weighted": {
+          "kind": "quantile",
+          "edges": [
+            3.5073129251700674,
+            3.531869893489745,
+            3.9223073753243938
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            23042,
+            1220,
+            183278,
+            23060,
+            0
+          ]
+        },
+        "affinity_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.4565184606520955,
+            0.4983867681472665,
+            0.49838676814726657,
+            0.666667092006519
+          ],
+          "minimum": 0.014724895571701015,
+          "maximum": 1.0,
+          "counts": [
+            0,
+            23060,
+            4167,
+            66424,
+            113889,
+            23060,
+            0
+          ]
+        },
+        "affinity_rating_deviation": {
+          "kind": "quantile",
+          "edges": [
+            -0.01273949789923597,
+            0.0,
+            0.054488123039493144
+          ],
+          "minimum": -1.648285038438794,
+          "maximum": 1.6283946476522924,
+          "counts": [
+            0,
+            23060,
+            3827,
+            180653,
+            23060,
+            0
+          ]
+        },
+        "affinity_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            66443,
+            164157,
+            0
+          ]
+        },
+        "ranker_score": {
+          "kind": "quantile",
+          "edges": [
+            -1.4404520273208616,
+            -1.131018042564392,
+            -0.8902819156646729,
+            -0.6925433874130249,
+            -0.45047108829021454,
+            -0.326197510957718,
+            -0.10971352458000183,
+            0.10565086454153061,
+            0.303485244512558
+          ],
+          "minimum": -3.2395544052124023,
+          "maximum": 1.5905816555023193,
+          "counts": [
+            0,
+            23060,
+            22274,
+            23484,
+            23375,
+            23107,
+            23060,
+            22308,
+            23182,
+            23427,
+            23323,
+            0
+          ]
+        }
+      }
+    },
+    "warm": {
+      "users": 333,
+      "rows": 66600,
+      "cold_user_fraction": 0.0,
+      "histograms": {
+        "user_rating_count": {
+          "kind": "quantile",
+          "edges": [
+            63.0,
+            118.0,
+            168.0,
+            217.0,
+            318.0,
+            439.0,
+            601.0,
+            868.0,
+            1209.0
+          ],
+          "minimum": 1.0,
+          "maximum": 2738.0,
+          "counts": [
+            0,
+            6600,
+            6600,
+            6400,
+            7000,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            0
+          ]
+        },
+        "user_mean_rating": {
+          "kind": "quantile",
+          "edges": [
+            2.9981949458483754,
+            3.2444168734491314,
+            3.4059982094897046,
+            3.56,
+            3.703826955074875,
+            3.8262711864406778,
+            3.9525884161968223,
+            4.102836879432624,
+            4.319327731092437
+          ],
+          "minimum": 1.6733870967741935,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            6600,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            0
+          ]
+        },
+        "user_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.5674693686667149,
+            0.6532498450057221,
+            0.7135285747735409,
+            0.765750877400559,
+            0.8241428206103812,
+            0.8950318447335978,
+            0.9594787594292634,
+            1.0781587826529555,
+            1.172556082767606
+          ],
+          "minimum": 0.0,
+          "maximum": 2.2313030735414037,
+          "counts": [
+            0,
+            6600,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            0
+          ]
+        },
+        "user_min_rating": {
+          "kind": "categorical",
+          "edges": [
+            0.5,
+            1.0,
+            1.5,
+            2.0,
+            2.5,
+            3.0,
+            3.5,
+            4.0,
+            5.0
+          ],
+          "minimum": 0.5,
+          "maximum": 5.0,
+          "counts": [
+            37600,
+            12800,
+            5000,
+            4800,
+            2000,
+            1800,
+            1000,
+            800,
+            800,
+            0
+          ]
+        },
+        "user_max_rating": {
+          "kind": "categorical",
+          "edges": [
+            4.0,
+            4.5,
+            5.0
+          ],
+          "minimum": 4.0,
+          "maximum": 5.0,
+          "counts": [
+            200,
+            1600,
+            64800,
+            0
+          ]
+        },
+        "user_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.25118483412322273,
+            0.3250825082508251,
+            0.41133004926108374,
+            0.47769156159068865,
+            0.5595238095238095,
+            0.6046511627906976,
+            0.6901960784313725,
+            0.7570093457943925,
+            0.8518518518518519
+          ],
+          "minimum": 0.045871559633027525,
+          "maximum": 1.0,
+          "counts": [
+            0,
+            6600,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            0
+          ]
+        },
+        "user_days_since_last_rating": {
+          "kind": "quantile",
+          "edges": [
+            5.9679976851851855,
+            16.640810185185185,
+            29.791944444444443,
+            52.72342592592592,
+            76.56146990740741,
+            177.57717592592593,
+            293.4484375,
+            612.4086226851852,
+            1064.3261689814815
+          ],
+          "minimum": 0.39310185185185187,
+          "maximum": 4357.280625,
+          "counts": [
+            0,
+            6600,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            0
+          ]
+        },
+        "user_history_days": {
+          "kind": "quantile",
+          "edges": [
+            3.053773148148148,
+            104.29952546296296,
+            275.13443287037035,
+            477.4025925925926,
+            744.7638078703703,
+            993.6385995370371,
+            1313.8431597222223,
+            2206.3640277777777,
+            3956.0233449074076
+          ],
+          "minimum": 0.0,
+          "maximum": 7677.125810185185,
+          "counts": [
+            0,
+            6600,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            6600,
+            6600,
+            6800,
+            0
+          ]
+        },
+        "user_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "movie_rating_count": {
+          "kind": "quantile",
+          "edges": [
+            3910.0,
+            5821.0,
+            7811.0,
+            9773.0,
+            12085.0,
+            14886.80000000001,
+            19001.0,
+            24646.0,
+            33842.0
+          ],
+          "minimum": 413.0,
+          "maximum": 85040.0,
+          "counts": [
+            0,
+            6640,
+            6647,
+            6607,
+            6734,
+            6640,
+            6692,
+            6626,
+            6582,
+            6769,
+            6663,
+            0
+          ]
+        },
+        "movie_mean_rating": {
+          "kind": "quantile",
+          "edges": [
+            3.375198242094201,
+            3.5301284598066482,
+            3.641249866695105,
+            3.725226172943404,
+            3.788517301372511,
+            3.843929879644165,
+            3.9082201814186717,
+            3.9856157060938866,
+            4.083157894736842
+          ],
+          "minimum": 2.317464743845112,
+          "maximum": 4.494805194805195,
+          "counts": [
+            0,
+            6574,
+            6736,
+            6663,
+            6661,
+            6663,
+            6647,
+            6625,
+            6678,
+            6656,
+            6697,
+            0
+          ]
+        },
+        "movie_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.8137589067589183,
+            0.8487301795734674,
+            0.8729462488972834,
+            0.8957664105949648,
+            0.91516370326641,
+            0.9369016913185759,
+            0.960983184437867,
+            0.9902298913106893,
+            1.0370406823830907
+          ],
+          "minimum": 0.6586639958120903,
+          "maximum": 1.352244840012249,
+          "counts": [
+            0,
+            6629,
+            6646,
+            6663,
+            6626,
+            6694,
+            6668,
+            6692,
+            6658,
+            6634,
+            6690,
+            0
+          ]
+        },
+        "movie_min_rating": {
+          "kind": "categorical",
+          "edges": [
+            0.5,
+            1.0
+          ],
+          "minimum": 0.5,
+          "maximum": 1.0,
+          "counts": [
+            66599,
+            1,
+            0
+          ]
+        },
+        "movie_max_rating": {
+          "kind": "categorical",
+          "edges": [
+            5.0
+          ],
+          "minimum": 5.0,
+          "maximum": 5.0,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "movie_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.4108536736463883,
+            0.474334282364763,
+            0.5306460519050249,
+            0.5679107720534982,
+            0.6003545768405337,
+            0.6290442741592167,
+            0.6630466686234223,
+            0.7025271330111701,
+            0.7463844057849508
+          ],
+          "minimum": 0.10795952513743924,
+          "maximum": 0.9051948051948052,
+          "counts": [
+            0,
+            6627,
+            6653,
+            6688,
+            6628,
+            6703,
+            6561,
+            6721,
+            6674,
+            6624,
+            6721,
+            0
+          ]
+        },
+        "movie_days_since_last_rating": {
+          "kind": "quantile",
+          "edges": [
+            0.03954861111111111,
+            0.16015046296296295,
+            0.2665162037037037,
+            0.38534722222222223,
+            0.47800925925925924,
+            0.4990509259259259,
+            0.9064236111111111,
+            1.4703819444444444,
+            2.5693402777777776
+          ],
+          "minimum": 0.0001273148148148148,
+          "maximum": 83.38581018518518,
+          "counts": [
+            0,
+            6563,
+            6743,
+            6622,
+            6628,
+            6695,
+            6608,
+            6750,
+            6653,
+            6648,
+            6690,
+            0
+          ]
+        },
+        "movie_history_days": {
+          "kind": "quantile",
+          "edges": [
+            1825.8734722222223,
+            3181.6789583333334,
+            4364.830185185185,
+            5410.213935185186,
+            6409.103668981482,
+            7024.219664351852,
+            7628.568645833333,
+            8013.261597222222,
+            8243.351087962963
+          ],
+          "minimum": 140.8059722222222,
+          "maximum": 8667.810208333334,
+          "counts": [
+            0,
+            6549,
+            6738,
+            6612,
+            6733,
+            6634,
+            6693,
+            6651,
+            6647,
+            6668,
+            6675,
+            0
+          ]
+        },
+        "movie_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "global_rating_count": {
+          "kind": "categorical",
+          "edges": [
+            25600164.0
+          ],
+          "minimum": 25600164.0,
+          "maximum": 25600164.0,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "global_mean_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "global_positive_ratio": {
+          "kind": "categorical",
+          "edges": [
+            0.49838676814726657
+          ],
+          "minimum": 0.49838676814726657,
+          "maximum": 0.49838676814726657,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "genre_action": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            46219,
+            20381,
+            0
+          ]
+        },
+        "genre_adventure": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            50197,
+            16403,
+            0
+          ]
+        },
+        "genre_animation": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            60687,
+            5913,
+            0
+          ]
+        },
+        "genre_children": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            61239,
+            5361,
+            0
+          ]
+        },
+        "genre_comedy": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            46418,
+            20182,
+            0
+          ]
+        },
+        "genre_crime": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            53710,
+            12890,
+            0
+          ]
+        },
+        "genre_documentary": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            66115,
+            485,
+            0
+          ]
+        },
+        "genre_drama": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            32257,
+            34343,
+            0
+          ]
+        },
+        "genre_fantasy": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            58651,
+            7949,
+            0
+          ]
+        },
+        "genre_film_noir": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            65572,
+            1028,
+            0
+          ]
+        },
+        "genre_horror": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            62723,
+            3877,
+            0
+          ]
+        },
+        "genre_imax": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            62583,
+            4017,
+            0
+          ]
+        },
+        "genre_musical": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            64182,
+            2418,
+            0
+          ]
+        },
+        "genre_mystery": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            59798,
+            6802,
+            0
+          ]
+        },
+        "genre_romance": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            54784,
+            11816,
+            0
+          ]
+        },
+        "genre_sci_fi": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            53840,
+            12760,
+            0
+          ]
+        },
+        "genre_thriller": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            47223,
+            19377,
+            0
+          ]
+        },
+        "genre_war": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            62515,
+            4085,
+            0
+          ]
+        },
+        "genre_western": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            65133,
+            1467,
+            0
+          ]
+        },
+        "genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            6,
+            9084,
+            16503,
+            22614,
+            12234,
+            4584,
+            1259,
+            316,
+            0
+          ]
+        },
+        "genre_is_missing": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            66594,
+            6,
+            0
+          ]
+        },
+        "release_year": {
+          "kind": "quantile",
+          "edges": [
+            1976.0,
+            1988.0,
+            1994.0,
+            1997.0,
+            2000.0,
+            2003.0,
+            2006.0,
+            2009.0,
+            2013.0
+          ],
+          "minimum": -1.0,
+          "maximum": 2018.0,
+          "counts": [
+            0,
+            6607,
+            6565,
+            6498,
+            6303,
+            6480,
+            6661,
+            6502,
+            6098,
+            7437,
+            7449,
+            0
+          ]
+        },
+        "release_decade": {
+          "kind": "categorical",
+          "edges": [
+            -1.0,
+            1900.0,
+            1920.0,
+            1930.0,
+            1940.0,
+            1950.0,
+            1960.0,
+            1970.0,
+            1980.0,
+            1990.0,
+            2000.0,
+            2010.0
+          ],
+          "minimum": -1.0,
+          "maximum": 2010.0,
+          "counts": [
+            31,
+            1,
+            118,
+            426,
+            754,
+            1428,
+            2182,
+            2976,
+            7378,
+            17159,
+            21011,
+            13136,
+            0
+          ]
+        },
+        "release_year_is_missing": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            66569,
+            31,
+            0
+          ]
+        },
+        "title_char_count": {
+          "kind": "quantile",
+          "edges": [
+            7.0,
+            9.0,
+            11.0,
+            12.0,
+            14.0,
+            17.0,
+            19.0,
+            24.0,
+            34.0
+          ],
+          "minimum": 1.0,
+          "maximum": 107.0,
+          "counts": [
+            0,
+            6064,
+            6234,
+            7363,
+            3255,
+            7720,
+            8052,
+            5489,
+            8103,
+            7197,
+            7123,
+            0
+          ]
+        },
+        "title_word_count": {
+          "kind": "categorical",
+          "edges": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            11.0,
+            12.0,
+            13.0,
+            14.0,
+            15.0,
+            16.0
+          ],
+          "minimum": 1.0,
+          "maximum": 16.0,
+          "counts": [
+            14800,
+            19053,
+            13817,
+            6681,
+            3794,
+            3896,
+            1593,
+            1039,
+            665,
+            545,
+            71,
+            219,
+            326,
+            80,
+            19,
+            2,
+            0
+          ]
+        },
+        "movie_age_years": {
+          "kind": "quantile",
+          "edges": [
+            5.0,
+            9.0,
+            12.0,
+            15.0,
+            18.0,
+            21.0,
+            24.0,
+            30.0,
+            42.0
+          ],
+          "minimum": -1.0,
+          "maximum": 116.0,
+          "counts": [
+            0,
+            5571,
+            7596,
+            5496,
+            6936,
+            6268,
+            6536,
+            6399,
+            7697,
+            7197,
+            6904,
+            0
+          ]
+        },
+        "movie_release_in_future": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            66600,
+            0
+          ]
+        },
+        "affinity_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            6,
+            9084,
+            16503,
+            22614,
+            12234,
+            4584,
+            1259,
+            316,
+            0
+          ]
+        },
+        "affinity_seen_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 0.0,
+          "maximum": 7.0,
+          "counts": [
+            157,
+            9333,
+            16722,
+            22464,
+            12003,
+            4435,
+            1187,
+            299,
+            0
+          ]
+        },
+        "affinity_unseen_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0
+          ],
+          "minimum": 0.0,
+          "maximum": 6.0,
+          "counts": [
+            65102,
+            1164,
+            217,
+            91,
+            19,
+            6,
+            1,
+            0
+          ]
+        },
+        "affinity_genre_coverage": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            0.16666666666666666,
+            0.2,
+            0.25,
+            0.2857142857142857,
+            0.3333333333333333,
+            0.4,
+            0.5,
+            0.5714285714285714,
+            0.6,
+            0.6666666666666666,
+            0.7142857142857143,
+            0.75,
+            0.8,
+            0.8333333333333334,
+            0.8571428571428571,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            157,
+            2,
+            10,
+            43,
+            1,
+            83,
+            16,
+            264,
+            2,
+            38,
+            399,
+            5,
+            288,
+            137,
+            50,
+            9,
+            65096,
+            0
+          ]
+        },
+        "affinity_support_sum": {
+          "kind": "quantile",
+          "edges": [
+            36.0,
+            76.0,
+            119.0,
+            166.0,
+            225.0,
+            305.0,
+            418.0,
+            584.0,
+            862.0999999999985
+          ],
+          "minimum": 0.0,
+          "maximum": 4059.0,
+          "counts": [
+            0,
+            6587,
+            6634,
+            6616,
+            6763,
+            6658,
+            6701,
+            6621,
+            6671,
+            6689,
+            6660,
+            0
+          ]
+        },
+        "affinity_support_mean": {
+          "kind": "quantile",
+          "edges": [
+            14.0,
+            29.25,
+            44.5,
+            62.0,
+            84.5,
+            116.25,
+            160.5,
+            222.0,
+            329.3333333333333
+          ],
+          "minimum": 0.0,
+          "maximum": 1610.0,
+          "counts": [
+            0,
+            6633,
+            6659,
+            6602,
+            6745,
+            6650,
+            6670,
+            6654,
+            6627,
+            6693,
+            6667,
+            0
+          ]
+        },
+        "affinity_support_max": {
+          "kind": "quantile",
+          "edges": [
+            20.0,
+            42.0,
+            67.0,
+            90.0,
+            126.0,
+            171.0,
+            235.0,
+            320.0,
+            482.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1610.0,
+          "counts": [
+            0,
+            6619,
+            6328,
+            6918,
+            6588,
+            6794,
+            6578,
+            6773,
+            6533,
+            6800,
+            6669,
+            0
+          ]
+        },
+        "affinity_rating_mean": {
+          "kind": "quantile",
+          "edges": [
+            3.014812252083612,
+            3.2807200815005695,
+            3.444458122403155,
+            3.578897064891626,
+            3.7170542635658914,
+            3.8465527962379507,
+            3.9741331325251013,
+            4.123972602739726,
+            4.33698183511877
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            6652,
+            6667,
+            6659,
+            6660,
+            6661,
+            6661,
+            6658,
+            6661,
+            6647,
+            6674,
+            0
+          ]
+        },
+        "affinity_rating_min": {
+          "kind": "quantile",
+          "edges": [
+            2.8683257918552036,
+            3.150802203065134,
+            3.3354197901049476,
+            3.471170520231214,
+            3.609044610624033,
+            3.750750750750751,
+            3.885447124756335,
+            4.044877201686926,
+            4.261538461538462
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            6614,
+            6695,
+            6670,
+            6657,
+            6652,
+            6656,
+            6653,
+            6677,
+            6660,
+            6666,
+            0
+          ]
+        },
+        "affinity_rating_max": {
+          "kind": "quantile",
+          "edges": [
+            3.137461817748871,
+            3.396324994689299,
+            3.5546805808978093,
+            3.683943568587005,
+            3.8327221611049995,
+            3.9566936728395063,
+            4.072722148349425,
+            4.204997550742232,
+            4.415631610348755
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            6660,
+            6627,
+            6684,
+            6642,
+            6685,
+            6656,
+            6659,
+            6666,
+            6624,
+            6697,
+            0
+          ]
+        },
+        "affinity_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.015625,
+            0.03648107664803534,
+            0.05511249747288274,
+            0.07207406635546529,
+            0.09152370228640273,
+            0.11311738597090394,
+            0.1433190606080913,
+            0.19254491331856305
+          ],
+          "minimum": 0.0,
+          "maximum": 1.438946874619887,
+          "counts": [
+            0,
+            13315,
+            6665,
+            6660,
+            6660,
+            6659,
+            6661,
+            6660,
+            6660,
+            6660,
+            0
+          ]
+        },
+        "affinity_rating_weighted": {
+          "kind": "quantile",
+          "edges": [
+            3.021424241230991,
+            3.2869208868493955,
+            3.4490864283413187,
+            3.587219312719707,
+            3.7271968011663668,
+            3.853990423040135,
+            3.982344193124438,
+            4.1309226195347115,
+            4.341852173752599
+          ],
+          "minimum": 0.8254977330967869,
+          "maximum": 5.0,
+          "counts": [
+            0,
+            6660,
+            6660,
+            6660,
+            6656,
+            6664,
+            6659,
+            6656,
+            6664,
+            6661,
+            6660,
+            0
+          ]
+        },
+        "affinity_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.24988018671764947,
+            0.33638782631081865,
+            0.41920378316523216,
+            0.4939276134439239,
+            0.5601396731859375,
+            0.6274156200147469,
+            0.6983418914299363,
+            0.7686959349872768,
+            0.8703098536755145
+          ],
+          "minimum": 0.014724895571701015,
+          "maximum": 1.0,
+          "counts": [
+            0,
+            6660,
+            6660,
+            6660,
+            6659,
+            6659,
+            6662,
+            6660,
+            6660,
+            6660,
+            6660,
+            0
+          ]
+        },
+        "affinity_rating_deviation": {
+          "kind": "quantile",
+          "edges": [
+            -0.11284350469904592,
+            -0.058338600309993355,
+            -0.02502886359887846,
+            -0.0008973731162705977,
+            0.01728223258612971,
+            0.04110700894578994,
+            0.06773185270300175,
+            0.10285836231828638,
+            0.16166970111417944
+          ],
+          "minimum": -1.648285038438794,
+          "maximum": 1.6283946476522924,
+          "counts": [
+            0,
+            6654,
+            6666,
+            6657,
+            6663,
+            6654,
+            6666,
+            6657,
+            6644,
+            6676,
+            6663,
+            0
+          ]
+        },
+        "affinity_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            66443,
+            157,
+            0
+          ]
+        },
+        "ranker_score": {
+          "kind": "quantile",
+          "edges": [
+            -1.5799832224845887,
+            -1.253131890296936,
+            -1.0260669112205505,
+            -0.8627256155014038,
+            -0.7253044247627258,
+            -0.5753106117248534,
+            -0.3980717569589615,
+            -0.17529137134552,
+            0.10139634087681769
+          ],
+          "minimum": -3.2395544052124023,
+          "maximum": 1.5905816555023193,
+          "counts": [
+            0,
+            6660,
+            6660,
+            6660,
+            6660,
+            6660,
+            6660,
+            6660,
+            6660,
+            6660,
+            6660,
+            0
+          ]
+        }
+      }
+    },
+    "cold": {
+      "users": 820,
+      "rows": 164000,
+      "cold_user_fraction": 1.0,
+      "histograms": {
+        "user_rating_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_mean_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_rating_std": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_min_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_max_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_positive_ratio": {
+          "kind": "categorical",
+          "edges": [
+            0.49838676814726657
+          ],
+          "minimum": 0.49838676814726657,
+          "maximum": 0.49838676814726657,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_days_since_last_rating": {
+          "kind": "categorical",
+          "edges": [
+            -1.0
+          ],
+          "minimum": -1.0,
+          "maximum": -1.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_history_days": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "user_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            1.0
+          ],
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "movie_rating_count": {
+          "kind": "quantile",
+          "edges": [
+            22146.60000000002,
+            23945.600000000224,
+            25310.99999999971,
+            27158.600000002305,
+            30172.5,
+            33477.79999999856,
+            36729.89999999938,
+            40698.80000001524,
+            52790.30000000287
+          ],
+          "minimum": 20793.0,
+          "maximum": 85040.0,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        },
+        "movie_mean_rating": {
+          "kind": "quantile",
+          "edges": [
+            3.3250968635949296,
+            3.494278246424151,
+            3.6430868395279346,
+            3.7620680910599535,
+            3.842648400146273,
+            3.918181667660096,
+            3.986719203146436,
+            4.069921900944353,
+            4.147773305745587
+          ],
+          "minimum": 2.6364996098153126,
+          "maximum": 4.416745939261338,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        },
+        "movie_rating_std": {
+          "kind": "quantile",
+          "edges": [
+            0.820959088431835,
+            0.863124996821834,
+            0.8809633789514701,
+            0.8966704459431831,
+            0.9175198237405282,
+            0.9371325896454424,
+            0.9607075021071277,
+            0.9802619798303556,
+            1.0305108352292653
+          ],
+          "minimum": 0.7443062814352398,
+          "maximum": 1.2334185073964767,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        },
+        "movie_min_rating": {
+          "kind": "categorical",
+          "edges": [
+            0.5
+          ],
+          "minimum": 0.5,
+          "maximum": 0.5,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "movie_max_rating": {
+          "kind": "categorical",
+          "edges": [
+            5.0
+          ],
+          "minimum": 5.0,
+          "maximum": 5.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "movie_positive_ratio": {
+          "kind": "quantile",
+          "edges": [
+            0.39646961798982416,
+            0.4580111545477365,
+            0.5322201760151897,
+            0.5955386529256348,
+            0.6286285144007323,
+            0.6650835499113098,
+            0.7035039366274692,
+            0.7378592821054301,
+            0.7662252366472262
+          ],
+          "minimum": 0.18733200381513918,
+          "maximum": 0.8668577136198244,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        },
+        "movie_days_since_last_rating": {
+          "kind": "quantile",
+          "edges": [
+            0.00949421296296325,
+            0.035460648148149865,
+            0.1382025462962956,
+            0.16238425925925992,
+            0.17074074074074075,
+            0.3687523148148143,
+            0.48212847222218,
+            0.5210833333343564,
+            1.3350960648152173
+          ],
+          "minimum": 0.0036689814814814814,
+          "maximum": 7.285775462962963,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        },
+        "movie_history_days": {
+          "kind": "quantile",
+          "edges": [
+            5607.898146990807,
+            6491.204298611122,
+            7030.464045138863,
+            7541.416481481581,
+            8011.7399305555555,
+            8041.116238425916,
+            8241.99701967591,
+            8250.807597222221,
+            8251.295643518519
+          ],
+          "minimum": 2998.8950810185183,
+          "maximum": 8667.810208333334,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        },
+        "movie_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "global_rating_count": {
+          "kind": "categorical",
+          "edges": [
+            25600164.0
+          ],
+          "minimum": 25600164.0,
+          "maximum": 25600164.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "global_mean_rating": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "global_positive_ratio": {
+          "kind": "categorical",
+          "edges": [
+            0.49838676814726657
+          ],
+          "minimum": 0.49838676814726657,
+          "maximum": 0.49838676814726657,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "genre_action": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            103320,
+            60680,
+            0
+          ]
+        },
+        "genre_adventure": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            109060,
+            54940,
+            0
+          ]
+        },
+        "genre_animation": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            151700,
+            12300,
+            0
+          ]
+        },
+        "genre_children": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            146780,
+            17220,
+            0
+          ]
+        },
+        "genre_comedy": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            110700,
+            53300,
+            0
+          ]
+        },
+        "genre_crime": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            127100,
+            36900,
+            0
+          ]
+        },
+        "genre_documentary": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "genre_drama": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            100040,
+            63960,
+            0
+          ]
+        },
+        "genre_fantasy": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            141040,
+            22960,
+            0
+          ]
+        },
+        "genre_film_noir": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            162360,
+            1640,
+            0
+          ]
+        },
+        "genre_horror": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            156620,
+            7380,
+            0
+          ]
+        },
+        "genre_imax": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            154160,
+            9840,
+            0
+          ]
+        },
+        "genre_musical": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            158260,
+            5740,
+            0
+          ]
+        },
+        "genre_mystery": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            150880,
+            13120,
+            0
+          ]
+        },
+        "genre_romance": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            134480,
+            29520,
+            0
+          ]
+        },
+        "genre_sci_fi": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            127100,
+            36900,
+            0
+          ]
+        },
+        "genre_thriller": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            114800,
+            49200,
+            0
+          ]
+        },
+        "genre_war": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            155800,
+            8200,
+            0
+          ]
+        },
+        "genre_western": {
+          "kind": "categorical",
+          "edges": [
+            0.0,
+            1.0
+          ],
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "counts": [
+            162360,
+            1640,
+            0
+          ]
+        },
+        "genre_count": {
+          "kind": "categorical",
+          "edges": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 1.0,
+          "maximum": 7.0,
+          "counts": [
+            13940,
+            44280,
+            59860,
+            31980,
+            9840,
+            2460,
+            1640,
+            0
+          ]
+        },
+        "genre_is_missing": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "release_year": {
+          "kind": "quantile",
+          "edges": [
+            1980.0,
+            1988.0,
+            1991.0,
+            1994.0,
+            1995.0,
+            1996.0,
+            1998.0,
+            2000.0,
+            2003.0
+          ],
+          "minimum": 1939.0,
+          "maximum": 2010.0,
+          "counts": [
+            0,
+            14760,
+            16400,
+            16400,
+            12300,
+            13940,
+            18860,
+            16400,
+            16400,
+            20500,
+            18040,
+            0
+          ]
+        },
+        "release_decade": {
+          "kind": "categorical",
+          "edges": [
+            1930.0,
+            1940.0,
+            1950.0,
+            1960.0,
+            1970.0,
+            1980.0,
+            1990.0,
+            2000.0,
+            2010.0
+          ],
+          "minimum": 1930.0,
+          "maximum": 2010.0,
+          "counts": [
+            820,
+            820,
+            820,
+            2460,
+            9840,
+            25420,
+            85280,
+            37720,
+            820,
+            0
+          ]
+        },
+        "release_year_is_missing": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "title_char_count": {
+          "kind": "quantile",
+          "edges": [
+            7.0,
+            9.0,
+            11.0,
+            13.0,
+            15.0,
+            18.0,
+            20.0,
+            26.0,
+            37.0
+          ],
+          "minimum": 2.0,
+          "maximum": 87.0,
+          "counts": [
+            0,
+            14760,
+            14760,
+            16400,
+            17220,
+            16400,
+            15580,
+            13940,
+            18860,
+            18860,
+            17220,
+            0
+          ]
+        },
+        "title_word_count": {
+          "kind": "categorical",
+          "edges": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0,
+            8.0,
+            9.0,
+            10.0,
+            13.0,
+            14.0
+          ],
+          "minimum": 1.0,
+          "maximum": 14.0,
+          "counts": [
+            36080,
+            46740,
+            29520,
+            17220,
+            9020,
+            8200,
+            6560,
+            3280,
+            2460,
+            2460,
+            1640,
+            820,
+            0
+          ]
+        },
+        "movie_age_years": {
+          "kind": "quantile",
+          "edges": [
+            15.0,
+            18.0,
+            20.0,
+            22.0,
+            23.0,
+            24.0,
+            27.0,
+            30.0,
+            38.0
+          ],
+          "minimum": 8.0,
+          "maximum": 79.0,
+          "counts": [
+            0,
+            13940,
+            17220,
+            17220,
+            15580,
+            7380,
+            18860,
+            23780,
+            13940,
+            18040,
+            18040,
+            0
+          ]
+        },
+        "movie_release_in_future": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 1.0,
+          "maximum": 7.0,
+          "counts": [
+            13940,
+            44280,
+            59860,
+            31980,
+            9840,
+            2460,
+            1640,
+            0
+          ]
+        },
+        "affinity_seen_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_unseen_genre_count": {
+          "kind": "categorical",
+          "edges": [
+            1.0,
+            2.0,
+            3.0,
+            4.0,
+            5.0,
+            6.0,
+            7.0
+          ],
+          "minimum": 1.0,
+          "maximum": 7.0,
+          "counts": [
+            13940,
+            44280,
+            59860,
+            31980,
+            9840,
+            2460,
+            1640,
+            0
+          ]
+        },
+        "affinity_genre_coverage": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_support_sum": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_support_mean": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_support_max": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_rating_mean": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_rating_min": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_rating_max": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_rating_std": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_rating_weighted": {
+          "kind": "categorical",
+          "edges": [
+            3.531869893489745
+          ],
+          "minimum": 3.531869893489745,
+          "maximum": 3.531869893489745,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_positive_ratio": {
+          "kind": "categorical",
+          "edges": [
+            0.4983867681472665,
+            0.49838676814726657,
+            0.4983867681472666
+          ],
+          "minimum": 0.4983867681472665,
+          "maximum": 0.4983867681472666,
+          "counts": [
+            66424,
+            97563,
+            13,
+            0
+          ]
+        },
+        "affinity_rating_deviation": {
+          "kind": "categorical",
+          "edges": [
+            0.0
+          ],
+          "minimum": 0.0,
+          "maximum": 0.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "affinity_is_cold": {
+          "kind": "categorical",
+          "edges": [
+            1.0
+          ],
+          "minimum": 1.0,
+          "maximum": 1.0,
+          "counts": [
+            164000,
+            0
+          ]
+        },
+        "ranker_score": {
+          "kind": "quantile",
+          "edges": [
+            -1.312041163444466,
+            -1.0475077629089269,
+            -0.835988062620183,
+            -0.4809018015861485,
+            -0.3989088535308838,
+            -0.21892824172979236,
+            -0.009322025627193281,
+            0.1609470754863194,
+            0.357249858975417
+          ],
+          "minimum": -2.045212507247925,
+          "maximum": 1.0915863513946533,
+          "counts": [
+            0,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            16400,
+            0
+          ]
+        }
+      }
+    }
+  },
+  "labels_or_test_interactions_accessed": false,
+  "models_refit": false
+}

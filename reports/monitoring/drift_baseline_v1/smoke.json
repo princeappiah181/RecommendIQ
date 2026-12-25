@@ -1,0 +1,4486 @@
+{
+  "status": "passed",
+  "reference_kind": "label_free_candidate_drift_reference",
+  "cohorts_reference": {
+    "all": {
+      "users": 1153,
+      "rows": 230600,
+      "cold_user_fraction": 0.7111882046834345
+    },
+    "warm": {
+      "users": 333,
+      "rows": 66600,
+      "cold_user_fraction": 0.0
+    },
+    "cold": {
+      "users": 820,
+      "rows": 164000,
+      "cold_user_fraction": 1.0
+    }
+  },
+  "candidate_rows": 461600,
+  "query_users": 2308,
+  "monitor_count": 65,
+  "identity": {
+    "all": {
+      "users": 1153,
+      "rows": 230600,
+      "cold_user_fraction": 0.7111882046834345,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 65,
+        "warning": 0,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "warm": {
+      "users": 333,
+      "rows": 66600,
+      "cold_user_fraction": 0.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 65,
+        "warning": 0,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "cold": {
+      "users": 820,
+      "rows": 164000,
+      "cold_user_fraction": 1.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 65,
+        "warning": 0,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_min": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    }
+  },
+  "holdout": {
+    "all": {
+      "users": 1155,
+      "rows": 231000,
+      "cold_user_fraction": 0.7108225108225108,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 65,
+        "warning": 0,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.022812752011947553,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0025974025974025974,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 0.00026409816296099544,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 0.002954759523531778,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 0.04569892407612731,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.002013208539339514,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.02912892208735641,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.003463203463203463,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.01358172872285301,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0017316017316017316,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 0.0015944017074741722,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 6.508339072434629e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0007709763367751433,
+          "status": "stable",
+          "out_of_reference_range_fraction": 6.926406926406926e-05,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 2.396665427398858e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 4.142105744730454e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 8.33529686902598e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 2.3750341629883136e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 9.581918110486141e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 2.1645021645021645e-05,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.00036758124812721904,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 3.4101156790745435e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 1.1443225909748256e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 5.632723032038889e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 3.439517425624315e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 3.4341771477225906e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 5.799956215978893e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 1.1256056852556205e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 1.1993107421155215e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 1.3747762341892339e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 1.7550007749858737e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 1.772226215292336e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 2.0232288269341922e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 2.618117021053064e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 4.840848366627449e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 1.9117868041075705e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 3.7034580767508762e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 1.892849842976967e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 1.8689162139706307e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 4.017822318683425e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 2.300870400547491e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 6.304921853315902e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.000393782904106683,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0003229518172223319,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 4.479889769962552e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 5.541982334863541e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 7.430937647071354e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 4.329004329004329e-06,
+          "unknown_category_fraction": 4.329004329004329e-06
+        },
+        "movie_age_years": {
+          "psi": 0.0003537791530809901,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 2.300870400547491e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.00011107163195025885,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 1.9961090749432123e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0004151666952885541,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 4.329004329004329e-06
+        },
+        "affinity_support_sum": {
+          "psi": 0.0031987973630254393,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.00022943722943722945,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 0.004492572515896,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0004891774891774891,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 0.009317749803325243,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0010649350649350648,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0010058547804778987,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 0.0005556926691763805,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 0.0015167706463847014,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 5.970073484779762e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.000907184604986428,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.0017071856281374643,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0002943722943722944,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.00028954407069466185,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 5.595025968563894e-08,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.00016516297634394653,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "warm": {
+      "users": 334,
+      "rows": 66800,
+      "cold_user_fraction": 0.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 61,
+        "warning": 4,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.16276526963509186,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.008982035928143712,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 0.032649886483195084,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 0.04230426565655938,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 0.17681916874704887,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.00696656019327559,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.13438556321577047,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.011976047904191617,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.18267067852303392,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.014970059880239521,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 0.02522434631618105,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.006088644542059771,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.00023952095808383233,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.0002629779033060576,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0004091695287080525,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 3.148519536825253e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0001979235444214848,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0008493970083125456,
+          "status": "stable",
+          "out_of_reference_range_fraction": 7.48502994011976e-05,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0024963634268419174,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 4.156793438350474e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 1.7848174266518197e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 6.200282453394773e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 4.789405956366441e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 4.291615727025764e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 6.991183125333138e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 3.78032015437597e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.00014795231193559999,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.00018158093340683656,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 1.6403061889735706e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.00017479209460968513,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0002363362505209728,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 3.0138105750333784e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 5.146050817302186e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.00023236885018265916,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 4.961226755368341e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.00022967427576059255,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.00020096763323217137,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 2.8284697255732507e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.00025916447759975726,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 2.1995395934364606e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0018867528845118268,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0016429629302867471,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 1.5357767919134388e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.00065745299874017,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0006379280196038142,
+          "status": "stable",
+          "out_of_reference_range_fraction": 1.497005988023952e-05,
+          "unknown_category_fraction": 1.497005988023952e-05
+        },
+        "movie_age_years": {
+          "psi": 0.0022422694211363878,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.00025916447759975726,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0006706470786668835,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0014411954949816886,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0017615307585709496,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 1.497005988023952e-05
+        },
+        "affinity_support_sum": {
+          "psi": 0.02531763417511549,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0007934131736526946,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 0.031052127340757102,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0016916167664670658,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 0.05376046626503289,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.003682634730538922,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 0.013088578685195858,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 0.012335403175877347,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 0.018907272421061945,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 0.0027588476883129774,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.011482353385098364,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.016047865627095776,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0010179640718562875,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0025804288700662045,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 0.00028644041033692823,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.002099552254675187,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "cold": {
+      "users": 821,
+      "rows": 164200,
+      "cold_user_fraction": 1.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 65,
+        "warning": 0,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_min": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_positive_ratio": {
+          "psi": 2.2238286006508494e-08,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    }
+  },
+  "cold_mix": {
+    "all": {
+      "users": 821,
+      "rows": 164200,
+      "cold_user_fraction": 1.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 40,
+        "warning": 1,
+        "alert": 24
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 2.351711482805613,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 2.4530711086990227,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 2.351711482805613,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 3.3266590893746817,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 3.691192667164672,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 2.6499221916352376,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 2.351711482805613,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 2.351711482805613,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 3.7298059289059404,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 2.3450961678027125,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.010876764876975059,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0024887238939459693,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 7.261803292603742e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.010064227407977095,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.02679677988428099,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.09279702537961564,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0014807811909940479,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0030068505811640823,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0002230521916022976,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0005495882350595643,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0001844228002573929,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0004803201575368233,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.016097493608482928,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0054553321229394176,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.00030071908567917227,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.00023137173268865995,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0003258987874502887,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 1.4693471325248734e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 4.192429964014295e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0005359044595394955,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 3.7753075413033024e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0005422853149259015,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 3.264245174236001e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0002189617138717172,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.001047730665444753,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.003271459165682206,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 8.577344589445525e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.09524573645419472,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.16345587866057376,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0006598709967814114,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0013327410458114277,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.010734156560581649,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.08452250113017411,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.003271459165682206,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 3.266070094727282,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 3.6373225783428014,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 3.6802794946283273,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 2.3492320477708164,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 2.347879795550602,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 2.3574001834026435,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 2.4032918303893833,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 2.651586686292777,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 3.326878129306928,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 2.347260331326182,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 2.394089719794879,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 2.538409021304436,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 2.516705600769319,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 3.720057718829103,
+          "status": "alert",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.02297388672260063,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "warm": {
+      "users": 0,
+      "rows": 0,
+      "cold_user_fraction": null,
+      "status": "insufficient_users"
+    },
+    "cold": {
+      "users": 821,
+      "rows": 164200,
+      "cold_user_fraction": 1.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 65,
+        "warning": 0,
+        "alert": 0
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_min": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_positive_ratio": {
+          "psi": 2.2238286006508494e-08,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        }
+      }
+    }
+  },
+  "synthetic_feature_and_score_shift": {
+    "all": {
+      "users": 1155,
+      "rows": 231000,
+      "cold_user_fraction": 0.7108225108225108,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 63,
+        "warning": 0,
+        "alert": 2
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.022812752011947553,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0025974025974025974,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 0.00026409816296099544,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 0.002954759523531778,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 0.04569892407612731,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.002013208539339514,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.02912892208735641,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.003463203463203463,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.01358172872285301,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0017316017316017316,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 0.0015944017074741722,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 6.508339072434629e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0007709763367751433,
+          "status": "stable",
+          "out_of_reference_range_fraction": 6.926406926406926e-05,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 25.32826019767722,
+          "status": "alert",
+          "out_of_reference_range_fraction": 1.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 4.142105744730454e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 8.33529686902598e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 2.3750341629883136e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 9.581918110486141e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 2.1645021645021645e-05,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.00036758124812721904,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 3.4101156790745435e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 1.1443225909748256e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 5.632723032038889e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 3.439517425624315e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 3.4341771477225906e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 5.799956215978893e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 1.1256056852556205e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 1.1993107421155215e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 1.3747762341892339e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 1.7550007749858737e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 1.772226215292336e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 2.0232288269341922e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 2.618117021053064e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 4.840848366627449e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 1.9117868041075705e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 3.7034580767508762e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 1.892849842976967e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 1.8689162139706307e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 4.017822318683425e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 2.300870400547491e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 6.304921853315902e-07,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.000393782904106683,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0003229518172223319,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 4.479889769962552e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 5.541982334863541e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 7.430937647071354e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 4.329004329004329e-06,
+          "unknown_category_fraction": 4.329004329004329e-06
+        },
+        "movie_age_years": {
+          "psi": 0.0003537791530809901,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 2.300870400547491e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.00011107163195025885,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 1.9961090749432123e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0004151666952885541,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 4.329004329004329e-06
+        },
+        "affinity_support_sum": {
+          "psi": 0.0031987973630254393,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.00022943722943722945,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 0.004492572515896,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0004891774891774891,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 0.009317749803325243,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0010649350649350648,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0010058547804778987,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 0.0005556926691763805,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 0.0015167706463847014,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 5.970073484779762e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.000907184604986428,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.0017071856281374643,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0002943722943722944,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.00028954407069466185,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 5.595025968563894e-08,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 25.32830237434758,
+          "status": "alert",
+          "out_of_reference_range_fraction": 1.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "warm": {
+      "users": 334,
+      "rows": 66800,
+      "cold_user_fraction": 0.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 59,
+        "warning": 4,
+        "alert": 2
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.16276526963509186,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.008982035928143712,
+          "unknown_category_fraction": null
+        },
+        "user_mean_rating": {
+          "psi": 0.032649886483195084,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_rating_std": {
+          "psi": 0.04230426565655938,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_min_rating": {
+          "psi": 0.17681916874704887,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.00696656019327559,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.13438556321577047,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.011976047904191617,
+          "unknown_category_fraction": null
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.18267067852303392,
+          "status": "warning",
+          "out_of_reference_range_fraction": 0.014970059880239521,
+          "unknown_category_fraction": null
+        },
+        "user_history_days": {
+          "psi": 0.02522434631618105,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.006088644542059771,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.00023952095808383233,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 25.32816146327739,
+          "status": "alert",
+          "out_of_reference_range_fraction": 1.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0004091695287080525,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 3.148519536825253e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0001979235444214848,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0008493970083125456,
+          "status": "stable",
+          "out_of_reference_range_fraction": 7.48502994011976e-05,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0024963634268419174,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 4.156793438350474e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 1.7848174266518197e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 6.200282453394773e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 4.789405956366441e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 4.291615727025764e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 6.991183125333138e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 3.78032015437597e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.00014795231193559999,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.00018158093340683656,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 1.6403061889735706e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.00017479209460968513,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0002363362505209728,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 3.0138105750333784e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 5.146050817302186e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.00023236885018265916,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 4.961226755368341e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.00022967427576059255,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.00020096763323217137,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 2.8284697255732507e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.00025916447759975726,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 2.1995395934364606e-06,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0018867528845118268,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0016429629302867471,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 1.5357767919134388e-05,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.00065745299874017,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0006379280196038142,
+          "status": "stable",
+          "out_of_reference_range_fraction": 1.497005988023952e-05,
+          "unknown_category_fraction": 1.497005988023952e-05
+        },
+        "movie_age_years": {
+          "psi": 0.0022422694211363878,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.00025916447759975726,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0006706470786668835,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0014411954949816886,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0017615307585709496,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 1.497005988023952e-05
+        },
+        "affinity_support_sum": {
+          "psi": 0.02531763417511549,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0007934131736526946,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_mean": {
+          "psi": 0.031052127340757102,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0016916167664670658,
+          "unknown_category_fraction": null
+        },
+        "affinity_support_max": {
+          "psi": 0.05376046626503289,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.003682634730538922,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_mean": {
+          "psi": 0.013088578685195858,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_min": {
+          "psi": 0.012335403175877347,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_max": {
+          "psi": 0.018907272421061945,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_std": {
+          "psi": 0.0027588476883129774,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.011482353385098364,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_positive_ratio": {
+          "psi": 0.016047865627095776,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0010179640718562875,
+          "unknown_category_fraction": null
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0025804288700662045,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "affinity_is_cold": {
+          "psi": 0.00028644041033692823,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 25.328143085166978,
+          "status": "alert",
+          "out_of_reference_range_fraction": 1.0,
+          "unknown_category_fraction": null
+        }
+      }
+    },
+    "cold": {
+      "users": 821,
+      "rows": 164200,
+      "cold_user_fraction": 1.0,
+      "status": "evaluated",
+      "status_counts": {
+        "stable": 63,
+        "warning": 0,
+        "alert": 2
+      },
+      "metrics": {
+        "user_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "user_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_mean_rating": {
+          "psi": 25.328143085166978,
+          "status": "alert",
+          "out_of_reference_range_fraction": 1.0,
+          "unknown_category_fraction": null
+        },
+        "movie_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_min_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_max_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_days_since_last_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_history_days": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_rating_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_mean_rating": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "global_positive_ratio": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_action": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_adventure": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_animation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_children": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_comedy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_crime": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_documentary": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_drama": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_fantasy": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_film_noir": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_horror": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_imax": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_musical": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_mystery": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_romance": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_sci_fi": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_thriller": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_war": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_western": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "genre_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "release_decade": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "release_year_is_missing": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "title_char_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "title_word_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "movie_age_years": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": null
+        },
+        "movie_release_in_future": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_seen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_unseen_genre_count": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_genre_coverage": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_sum": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_support_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_mean": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_min": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_max": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_std": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_weighted": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_positive_ratio": {
+          "psi": 2.2238286006508494e-08,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_rating_deviation": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "affinity_is_cold": {
+          "psi": 0.0,
+          "status": "stable",
+          "out_of_reference_range_fraction": 0.0,
+          "unknown_category_fraction": 0.0
+        },
+        "ranker_score": {
+          "psi": 25.328143085166978,
+          "status": "alert",
+          "out_of_reference_range_fraction": 1.0,
+          "unknown_category_fraction": null
+        }
+      }
+    }
+  },
+  "acceptance": {
+    "all_65_inputs_monitored": true,
+    "disjoint_user_partitions": true,
+    "all_candidate_rows_conserved": true,
+    "identity_psi_zero": true,
+    "all_holdout_cohorts_evaluated": true,
+    "cold_mix_detected": true,
+    "absent_warm_cohort_not_scored": true,
+    "cold_cohort_unchanged_by_mix": true,
+    "synthetic_feature_shift_detected": true,
+    "synthetic_score_shift_detected": true
+  },
+  "qualification": "Offline label-free replay, not online telemetry or independent evidence of production drift. Holdout warnings are reported, not suppressed. Injected feature and score values are synthetic detector tests, not reranker outputs.",
+  "elapsed_seconds": 2.8519,
+  "reference_sha256": "20f829ffebf3c3db5f8bb5d5a641f22ac44458ad1cdd365214dd2d16af88f336"
+}
