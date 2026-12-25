@@ -1,0 +1,16 @@
+# Explicit opt-in overlay. Keep the Phase 9A image and baseline compose intact.
+services:
+  api:
+    image: recommendiq-api:phase9c
+    command:
+      - python
+      - -m
+      - uvicorn
+      - api.queued:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - "1"
+      - --no-access-log
