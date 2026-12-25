@@ -1,0 +1,15 @@
+# Allowlist only the dependency manifests and application source.
+**
+!pyproject.toml
+!uv.lock
+!README.md
+!api/
+!api/**
+!src/
+!src/**
+**/__pycache__/
+**/*.pyc
+**/.DS_Store
+**/.env
+**/.env.*
+**/.venv/

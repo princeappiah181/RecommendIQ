@@ -1,0 +1,76 @@
+name: recommendiq-local
+
+services:
+  api:
+    image: recommendiq-api:phase9a
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.api
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    # Runtime query-temporary storage is separate from the immutable artifact.
+    tmpfs:
+      - /tmp:size=2g,mode=1777
+    environment:
+      RECOMMENDIQ_BUNDLE_DIR: /bundle
+      RECOMMENDIQ_BUNDLE_SHA256: "${RECOMMENDIQ_BUNDLE_SHA256:?Set the trusted Phase 8B bundle manifest SHA-256}"
+      RECOMMENDIQ_API_KEY: "${RECOMMENDIQ_API_KEY:-}"
+    volumes:
+      - type: bind
+        source: ./models/serving/recommendiq_frozen_v1
+        target: /bundle
+        read_only: true
+        bind:
+          create_host_path: false
+    # Unique host ports permit comparison with the Phase 8C/8D local services.
+    ports:
+      - "127.0.0.1:18000:8000"
+      - "127.0.0.1:18501:8501"
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8000/health/ready', timeout=4).status == 200"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  dashboard:
+    image: recommendiq-dashboard:phase9a
+    build:
+      context: .
+      dockerfile: deploy/Dockerfile.dashboard
+    init: true
+    read_only: true
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    tmpfs:
+      - /tmp:size=512m,mode=1777
+    environment:
+      RECOMMENDIQ_API_URL: http://127.0.0.1:8000
+      RECOMMENDIQ_BUNDLE_SHA256: "${RECOMMENDIQ_BUNDLE_SHA256:?Set the trusted Phase 8B bundle manifest SHA-256}"
+      RECOMMENDIQ_API_KEY: "${RECOMMENDIQ_API_KEY:-}"
+    # Keep the local-only dashboard client unchanged. Both containers share
+    # the API service's private network namespace; not the host's network.
+    network_mode: "service:api"
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test:
+        - CMD
+        - python
+        - -c
+        - "import urllib.request; assert urllib.request.urlopen('http://127.0.0.1:8501/_stcore/health', timeout=4).status == 200"
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s

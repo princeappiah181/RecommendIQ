@@ -1,0 +1,27 @@
+# syntax=docker/dockerfile:1
+FROM ghcr.io/astral-sh/uv:0.13.16 AS uvbin
+FROM python:3.12-slim-bookworm
+
+ENV UV_PROJECT_ENVIRONMENT=/opt/venv \
+    UV_PYTHON_DOWNLOADS=never \
+    UV_NO_CACHE=1 \
+    PATH="/opt/venv/bin:$PATH" \
+    PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    HOME=/tmp
+
+WORKDIR /app
+COPY --from=uvbin /uv /usr/local/bin/uv
+RUN groupadd --gid 10001 recommendiq \
+    && useradd --uid 10001 --gid 10001 --no-create-home recommendiq
+
+COPY dashboard/pyproject.toml dashboard/uv.lock ./dashboard/
+RUN uv sync --project dashboard --locked --no-dev --no-install-project --python /usr/local/bin/python
+
+# The UI receives only the shared HTTP schemas, not API/model implementation.
+COPY api/__init__.py api/schemas.py ./api/
+COPY dashboard/__init__.py dashboard/app.py dashboard/client.py dashboard/presentation.py ./dashboard/
+RUN python -c "import streamlit; from dashboard.client import DashboardSettings; print(streamlit.__version__)"
+
+USER 10001:10001
+CMD ["python", "-m", "streamlit", "run", "dashboard/app.py", "--server.address", "0.0.0.0", "--server.port", "8501", "--browser.gatherUsageStats", "false", "--server.headless", "true", "--server.fileWatcherType", "none"]

@@ -1,0 +1,12 @@
+# No model, raw data, reports or backend source in the dashboard build context.
+**
+!api/
+!api/__init__.py
+!api/schemas.py
+!dashboard/
+!dashboard/__init__.py
+!dashboard/pyproject.toml
+!dashboard/uv.lock
+!dashboard/app.py
+!dashboard/client.py
+!dashboard/presentation.py

@@ -1,0 +1,49 @@
+{
+  "status": "passed",
+  "task": "local_linux_container_frozen_http_smoke",
+  "bundle_manifest_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+  "prior_api_smoke_sha256": "a6fb311cd820cb30bf0b2a7ebb3a5b73c3965573c186b36ba7ad1d1cab5b2660",
+  "container_platform": {
+    "images": {
+      "api": "sha256:a507f5bbe4dea196f0aa571ff67c9d2898a5fc21a2e2a5089f051761de7e8699",
+      "dashboard": "sha256:9d700de79ebad7e7daf96c9bb24936e57997a988c24e3f10dd3c462dc0bc1930"
+    },
+    "api_os": "linux",
+    "api_architecture": "arm64"
+  },
+  "read_only_bundle_verified": true,
+  "non_root_read_only_services_verified": true,
+  "loopback_host_ports_verified": true,
+  "dashboard_health_passed": true,
+  "reference_queries": 16,
+  "reference_candidate_rows": 3200,
+  "candidate_key_mismatches": 0,
+  "recommendation_rank_mismatches": 0,
+  "maximum_final_score_absolute_difference": 0.0,
+  "top_k_prefix_parity": true,
+  "unseen_user_fallback_passed": true,
+  "invalid_request_rejected": true,
+  "http_latency_ms": {
+    "minimum": 50.0152,
+    "median": 61.2409,
+    "p95": 353.4794,
+    "maximum": 1127.0199,
+    "observations": 16
+  },
+  "engine_latency_ms": {
+    "minimum": 46.0574,
+    "median": 57.1486,
+    "p95": 345.3324,
+    "maximum": 1110.2927,
+    "observations": 16
+  },
+  "native_http_baseline_latency_ms": {
+    "minimum": 63.2368,
+    "median": 71.8645,
+    "p95": 133.363,
+    "maximum": 276.4966,
+    "observations": 16
+  },
+  "latency_qualification": "16 sequential local Docker host-port requests, full JSON responses; separate runs, not concurrent load or remote network latency.",
+  "elapsed_seconds": 3.1513
+}
