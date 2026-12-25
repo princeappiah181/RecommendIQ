@@ -1,0 +1,230 @@
+{
+  "status": "passed",
+  "task": "local_monitored_fifo_serving_smoke",
+  "bundle_manifest_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+  "queue_benchmark_sha256": "907311194c28e74af3c380fff2d4988cac8a5f7cd27a2e155af65d07839cfe3b",
+  "container_platform": {
+    "images": {
+      "api": "sha256:d8f61660bdfc7de9f788f7ee4407ec8d015aadef7231c21cf3af353de8a524b2",
+      "dashboard": "sha256:9d700de79ebad7e7daf96c9bb24936e57997a988c24e3f10dd3c462dc0bc1930"
+    },
+    "api_os": "linux",
+    "api_architecture": "arm64"
+  },
+  "reference_users": 16,
+  "recommendation_attempts": 64,
+  "phases": {
+    "sequential": {
+      "attempts": 16,
+      "successes": 16,
+      "busy_503": 0,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "success_rate": 1.0,
+      "elapsed_seconds": 2.2096,
+      "attempts_per_second": 7.2412,
+      "accepted_requests_per_second": 7.2412,
+      "successful_http_latency_ms": {
+        "minimum": 46.203,
+        "median": 61.9883,
+        "p95": 387.9283,
+        "maximum": 1175.0722,
+        "observations": 16
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 43.1641,
+        "median": 58.7313,
+        "p95": 382.7755,
+        "maximum": 1166.4348,
+        "observations": 16
+      },
+      "busy_http_latency_ms": null,
+      "warm_successes": 8,
+      "cold_successes": 8,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 0,
+      "health_failures": 0,
+      "health_latency_ms": null
+    },
+    "within_capacity": {
+      "attempts": 16,
+      "successes": 16,
+      "busy_503": 0,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "success_rate": 1.0,
+      "elapsed_seconds": 0.8823,
+      "attempts_per_second": 18.1352,
+      "accepted_requests_per_second": 18.1352,
+      "successful_http_latency_ms": {
+        "minimum": 54.143,
+        "median": 249.8083,
+        "p95": 445.8392,
+        "maximum": 484.1746,
+        "observations": 16
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 42.9587,
+        "median": 51.1731,
+        "p95": 67.3583,
+        "maximum": 68.3054,
+        "observations": 16
+      },
+      "busy_http_latency_ms": null,
+      "warm_successes": 8,
+      "cold_successes": 8,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 2,
+      "health_failures": 0,
+      "health_latency_ms": {
+        "minimum": 3.2204,
+        "median": 3.9676,
+        "p95": 4.6401,
+        "maximum": 4.7148,
+        "observations": 2
+      }
+    },
+    "overload": {
+      "attempts": 16,
+      "successes": 8,
+      "busy_503": 8,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 8,
+        "busy": 8
+      },
+      "success_rate": 0.5,
+      "elapsed_seconds": 0.4531,
+      "attempts_per_second": 35.3145,
+      "accepted_requests_per_second": 17.6573,
+      "successful_http_latency_ms": {
+        "minimum": 85.3006,
+        "median": 278.5733,
+        "p95": 430.8415,
+        "maximum": 447.8922,
+        "observations": 8
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 46.4044,
+        "median": 52.1569,
+        "p95": 69.3358,
+        "maximum": 75.8209,
+        "observations": 8
+      },
+      "busy_http_latency_ms": {
+        "minimum": 8.7008,
+        "median": 9.9352,
+        "p95": 11.5577,
+        "maximum": 11.8502,
+        "observations": 8
+      },
+      "warm_successes": 4,
+      "cold_successes": 4,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 1,
+      "health_failures": 0,
+      "health_latency_ms": {
+        "minimum": 6.5259,
+        "median": 6.5259,
+        "p95": 6.5259,
+        "maximum": 6.5259,
+        "observations": 1
+      }
+    },
+    "recovery": {
+      "attempts": 16,
+      "successes": 16,
+      "busy_503": 0,
+      "unexpected_failures": 0,
+      "outcomes": {
+        "success": 16
+      },
+      "success_rate": 1.0,
+      "elapsed_seconds": 0.9916,
+      "attempts_per_second": 16.1351,
+      "accepted_requests_per_second": 16.1351,
+      "successful_http_latency_ms": {
+        "minimum": 50.2831,
+        "median": 59.5691,
+        "p95": 74.5154,
+        "maximum": 98.3723,
+        "observations": 16
+      },
+      "successful_engine_latency_ms": {
+        "minimum": 45.4476,
+        "median": 54.6125,
+        "p95": 69.6548,
+        "maximum": 92.339,
+        "observations": 16
+      },
+      "busy_http_latency_ms": null,
+      "warm_successes": 8,
+      "cold_successes": 8,
+      "maximum_final_score_absolute_difference": 0.0,
+      "health_probes": 0,
+      "health_failures": 0,
+      "health_latency_ms": null
+    }
+  },
+  "counter_deltas": {
+    "http_successes": 56.0,
+    "http_busy": 8.0,
+    "http_invalid": 1.0,
+    "http_internal_errors": 0.0,
+    "inference_started": 56.0,
+    "inference_completed": 56.0,
+    "queue_full": 8.0,
+    "queue_timeout": 0.0,
+    "queue_cancelled_wait": 0.0,
+    "queue_wait_observations": 56.0,
+    "worker_ok_observations": 56.0,
+    "worker_error_observations": 0.0,
+    "worker_cancelled_observations": 0.0,
+    "readiness_successes": 4.0,
+    "readiness_failures": 0.0
+  },
+  "interval_latency_metrics": {
+    "http_success": {
+      "observations": 56,
+      "mean_ms": 163.5989,
+      "p95_bucket_upper_bound_ms": 500.0,
+      "p95_exceeds_largest_finite_bucket": false
+    },
+    "http_busy": {
+      "observations": 8,
+      "mean_ms": 2.7398,
+      "p95_bucket_upper_bound_ms": 5.0,
+      "p95_exceeds_largest_finite_bucket": false
+    },
+    "admitted_queue_wait": {
+      "observations": 56,
+      "mean_ms": 84.5765,
+      "p95_bucket_upper_bound_ms": 500.0,
+      "p95_exceeds_largest_finite_bucket": false
+    },
+    "worker_success": {
+      "observations": 56,
+      "mean_ms": 77.2351,
+      "p95_bucket_upper_bound_ms": 100.0,
+      "p95_exceeds_largest_finite_bucket": false
+    }
+  },
+  "metric_sample_count": 200,
+  "acceptance": {
+    "http_counts_match": true,
+    "worker_and_queue_counts_match": true,
+    "readiness_count_includes_probes": true,
+    "queue_drained": true,
+    "queue_limits_retained": true,
+    "histograms_valid": true,
+    "monotonic_uptime": true,
+    "invalid_request_rejected": true,
+    "frozen_http_parity_and_recovery": true,
+    "metrics_cardinality_bounded": true
+  },
+  "qualification": "Process-local cumulative metrics; HTTP duration to final ASGI response dispatch; worker duration from admission to future completion; no assertion about production SLO or remote latency. No Prometheus server or alert delivery is tested here."
+}

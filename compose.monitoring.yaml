@@ -1,0 +1,16 @@
+# Retains the selected Phase 9C queue; adds process-local instrumentation.
+services:
+  api:
+    image: recommendiq-api:phase9d
+    command:
+      - python
+      - -m
+      - uvicorn
+      - api.monitored:app
+      - --host
+      - 0.0.0.0
+      - --port
+      - "8000"
+      - --workers
+      - "1"
+      - --no-access-log
