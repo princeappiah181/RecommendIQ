@@ -1,5 +1,7 @@
 # RecommendIQ
 
+![RecommendIQ System Architecture](docs/images/recommendiq-architecture.png)
+
 **End-to-end personalized movie recommendations, learning to rank, and ML serving observability.**
 
 RecommendIQ is a reproducible machine learning engineering project built on MovieLens 32M. It combines point-in-time feature engineering, collaborative candidate retrieval, retrieval-aware learning to rank, a portable inference engine, a FastAPI service, a Streamlit application, and Prometheus/Grafana monitoring.
