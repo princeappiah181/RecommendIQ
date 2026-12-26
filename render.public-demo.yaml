@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: recommendiq-public-demo
+    runtime: docker
+    plan: free
+    autoDeployTrigger: "off"
+    dockerfilePath: ./deploy/Dockerfile.public-demo
+    dockerContext: .
+    healthCheckPath: /_stcore/health
+    envVars:
+      - key: RECOMMENDIQ_PUBLIC_SNAPSHOT_SHA256
+        sync: false

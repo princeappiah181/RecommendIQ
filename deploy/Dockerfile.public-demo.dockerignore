@@ -1,0 +1,11 @@
+# Only the public package, its lock and its approved recommendation export.
+**
+!public_demo/
+!public_demo/__init__.py
+!public_demo/contract.py
+!public_demo/api.py
+!public_demo/app.py
+!public_demo/launch.py
+!public_demo/pyproject.toml
+!public_demo/uv.lock
+!public_demo/snapshot.json

@@ -1,0 +1,461 @@
+{
+  "version": 1,
+  "mode": "precomputed",
+  "source": "verified_local_frozen_api",
+  "model": {
+    "source_bundle_sha256": "d744f09cc9d355e1a66e477167c1676d8f7ec1948f9c5c7bd0a115ee342096bc",
+    "bundle_version": "1.0.0",
+    "training_rows": 25600164,
+    "catalog_movies": 50977,
+    "predictors": 64,
+    "candidate_budget": 200,
+    "retrieval_policy": "rrf_dot_popularity_cosine",
+    "ranking_policy": "retrieval_ranker_all_users_a25",
+    "retrieval_weight": 0.75,
+    "ranker_weight": 0.25,
+    "query_timestamp": 1538551306
+  },
+  "profiles": [
+    {
+      "profile": "warm",
+      "personalized": true,
+      "candidate_count": 200,
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Monty Python and the Holy Grail (1975)",
+          "genres": "Adventure|Comedy|Fantasy",
+          "retrieval_rank": 1,
+          "score": 0.9886934673366834
+        },
+        {
+          "rank": 2,
+          "title": "Intouchables (2011)",
+          "genres": "Comedy|Drama",
+          "retrieval_rank": 14,
+          "score": 0.9459798994974874
+        },
+        {
+          "rank": 3,
+          "title": "Big Short, The (2015)",
+          "genres": "Drama",
+          "retrieval_rank": 10,
+          "score": 0.9422110552763819
+        },
+        {
+          "rank": 4,
+          "title": "Amelie (Fabuleux destin d'Amélie Poulain, Le) (2001)",
+          "genres": "Comedy|Romance",
+          "retrieval_rank": 16,
+          "score": 0.9371859296482412
+        },
+        {
+          "rank": 5,
+          "title": "Sixth Sense, The (1999)",
+          "genres": "Drama|Horror|Mystery",
+          "retrieval_rank": 8,
+          "score": 0.9271356783919598
+        },
+        {
+          "rank": 6,
+          "title": "Groundhog Day (1993)",
+          "genres": "Comedy|Fantasy|Romance",
+          "retrieval_rank": 4,
+          "score": 0.9258793969849246
+        },
+        {
+          "rank": 7,
+          "title": "Green Mile, The (1999)",
+          "genres": "Crime|Drama",
+          "retrieval_rank": 11,
+          "score": 0.9258793969849246
+        },
+        {
+          "rank": 8,
+          "title": "Dead Poets Society (1989)",
+          "genres": "Drama",
+          "retrieval_rank": 9,
+          "score": 0.9108040201005025
+        },
+        {
+          "rank": 9,
+          "title": "Pirates of the Caribbean: The Curse of the Black Pearl (2003)",
+          "genres": "Action|Adventure|Comedy|Fantasy",
+          "retrieval_rank": 7,
+          "score": 0.8844221105527638
+        },
+        {
+          "rank": 10,
+          "title": "Beautiful Mind, A (2001)",
+          "genres": "Drama|Romance",
+          "retrieval_rank": 21,
+          "score": 0.8768844221105527
+        },
+        {
+          "rank": 11,
+          "title": "Truman Show, The (1998)",
+          "genres": "Comedy|Drama|Sci-Fi",
+          "retrieval_rank": 15,
+          "score": 0.8580402010050252
+        },
+        {
+          "rank": 12,
+          "title": "Monty Python's Life of Brian (1979)",
+          "genres": "Comedy",
+          "retrieval_rank": 32,
+          "score": 0.8567839195979899
+        },
+        {
+          "rank": 13,
+          "title": "Blade Runner (1982)",
+          "genres": "Action|Sci-Fi|Thriller",
+          "retrieval_rank": 36,
+          "score": 0.8479899497487438
+        },
+        {
+          "rank": 14,
+          "title": "Skyfall (2012)",
+          "genres": "Action|Adventure|Thriller|IMAX",
+          "retrieval_rank": 3,
+          "score": 0.8454773869346732
+        },
+        {
+          "rank": 15,
+          "title": "Limitless (2011)",
+          "genres": "Sci-Fi|Thriller",
+          "retrieval_rank": 12,
+          "score": 0.8379396984924623
+        },
+        {
+          "rank": 16,
+          "title": "Despicable Me (2010)",
+          "genres": "Animation|Children|Comedy|Crime",
+          "retrieval_rank": 6,
+          "score": 0.835427135678392
+        },
+        {
+          "rank": 17,
+          "title": "Perks of Being a Wallflower, The (2012)",
+          "genres": "Drama|Romance",
+          "retrieval_rank": 27,
+          "score": 0.8341708542713567
+        },
+        {
+          "rank": 18,
+          "title": "Bourne Ultimatum, The (2007)",
+          "genres": "Action|Crime|Thriller",
+          "retrieval_rank": 22,
+          "score": 0.8329145728643216
+        },
+        {
+          "rank": 19,
+          "title": "Pulp Fiction (1994)",
+          "genres": "Comedy|Crime|Drama|Thriller",
+          "retrieval_rank": 43,
+          "score": 0.8329145728643215
+        },
+        {
+          "rank": 20,
+          "title": "L.A. Confidential (1997)",
+          "genres": "Crime|Film-Noir|Mystery|Thriller",
+          "retrieval_rank": 35,
+          "score": 0.827889447236181
+        }
+      ]
+    },
+    {
+      "profile": "cold",
+      "personalized": false,
+      "candidate_count": 200,
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Shawshank Redemption, The (1994)",
+          "genres": "Crime|Drama",
+          "retrieval_rank": 2,
+          "score": 0.9962311557788944
+        },
+        {
+          "rank": 2,
+          "title": "Pulp Fiction (1994)",
+          "genres": "Comedy|Crime|Drama|Thriller",
+          "retrieval_rank": 3,
+          "score": 0.9874371859296481
+        },
+        {
+          "rank": 3,
+          "title": "Forrest Gump (1994)",
+          "genres": "Comedy|Drama|Romance|War",
+          "retrieval_rank": 1,
+          "score": 0.9698492462311558
+        },
+        {
+          "rank": 4,
+          "title": "Matrix, The (1999)",
+          "genres": "Action|Sci-Fi|Thriller",
+          "retrieval_rank": 5,
+          "score": 0.9673366834170855
+        },
+        {
+          "rank": 5,
+          "title": "Schindler's List (1993)",
+          "genres": "Drama|War",
+          "retrieval_rank": 8,
+          "score": 0.9660804020100503
+        },
+        {
+          "rank": 6,
+          "title": "Silence of the Lambs, The (1991)",
+          "genres": "Crime|Horror|Thriller",
+          "retrieval_rank": 4,
+          "score": 0.9610552763819096
+        },
+        {
+          "rank": 7,
+          "title": "Fight Club (1999)",
+          "genres": "Action|Crime|Drama|Thriller",
+          "retrieval_rank": 13,
+          "score": 0.9510050251256281
+        },
+        {
+          "rank": 8,
+          "title": "Usual Suspects, The (1995)",
+          "genres": "Crime|Mystery|Thriller",
+          "retrieval_rank": 14,
+          "score": 0.9484924623115578
+        },
+        {
+          "rank": 9,
+          "title": "Godfather, The (1972)",
+          "genres": "Crime|Drama",
+          "retrieval_rank": 19,
+          "score": 0.9309045226130654
+        },
+        {
+          "rank": 10,
+          "title": "Star Wars: Episode IV - A New Hope (1977)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "retrieval_rank": 6,
+          "score": 0.9271356783919598
+        },
+        {
+          "rank": 11,
+          "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "retrieval_rank": 12,
+          "score": 0.9208542713567839
+        },
+        {
+          "rank": 12,
+          "title": "Lord of the Rings: The Fellowship of the Ring, The (2001)",
+          "genres": "Adventure|Fantasy",
+          "retrieval_rank": 17,
+          "score": 0.907035175879397
+        },
+        {
+          "rank": 13,
+          "title": "American Beauty (1999)",
+          "genres": "Drama|Romance",
+          "retrieval_rank": 18,
+          "score": 0.9020100502512562
+        },
+        {
+          "rank": 14,
+          "title": "Braveheart (1995)",
+          "genres": "Action|Drama|War",
+          "retrieval_rank": 9,
+          "score": 0.9007537688442212
+        },
+        {
+          "rank": 15,
+          "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",
+          "genres": "Action|Adventure",
+          "retrieval_rank": 16,
+          "score": 0.8819095477386935
+        },
+        {
+          "rank": 16,
+          "title": "Lord of the Rings: The Return of the King, The (2003)",
+          "genres": "Action|Adventure|Drama|Fantasy",
+          "retrieval_rank": 26,
+          "score": 0.8819095477386935
+        },
+        {
+          "rank": 17,
+          "title": "Lord of the Rings: The Two Towers, The (2002)",
+          "genres": "Adventure|Fantasy",
+          "retrieval_rank": 25,
+          "score": 0.878140703517588
+        },
+        {
+          "rank": 18,
+          "title": "Terminator 2: Judgment Day (1991)",
+          "genres": "Action|Sci-Fi",
+          "retrieval_rank": 10,
+          "score": 0.8731155778894473
+        },
+        {
+          "rank": 19,
+          "title": "Fargo (1996)",
+          "genres": "Comedy|Crime|Drama|Thriller",
+          "retrieval_rank": 27,
+          "score": 0.8731155778894473
+        },
+        {
+          "rank": 20,
+          "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "retrieval_rank": 15,
+          "score": 0.8718592964824121
+        }
+      ]
+    },
+    {
+      "profile": "unseen",
+      "personalized": false,
+      "candidate_count": 200,
+      "recommendations": [
+        {
+          "rank": 1,
+          "title": "Shawshank Redemption, The (1994)",
+          "genres": "Crime|Drama",
+          "retrieval_rank": 2,
+          "score": 0.9962311557788944
+        },
+        {
+          "rank": 2,
+          "title": "Pulp Fiction (1994)",
+          "genres": "Comedy|Crime|Drama|Thriller",
+          "retrieval_rank": 3,
+          "score": 0.9874371859296481
+        },
+        {
+          "rank": 3,
+          "title": "Forrest Gump (1994)",
+          "genres": "Comedy|Drama|Romance|War",
+          "retrieval_rank": 1,
+          "score": 0.9698492462311558
+        },
+        {
+          "rank": 4,
+          "title": "Matrix, The (1999)",
+          "genres": "Action|Sci-Fi|Thriller",
+          "retrieval_rank": 5,
+          "score": 0.9673366834170855
+        },
+        {
+          "rank": 5,
+          "title": "Schindler's List (1993)",
+          "genres": "Drama|War",
+          "retrieval_rank": 8,
+          "score": 0.9660804020100503
+        },
+        {
+          "rank": 6,
+          "title": "Silence of the Lambs, The (1991)",
+          "genres": "Crime|Horror|Thriller",
+          "retrieval_rank": 4,
+          "score": 0.9610552763819096
+        },
+        {
+          "rank": 7,
+          "title": "Fight Club (1999)",
+          "genres": "Action|Crime|Drama|Thriller",
+          "retrieval_rank": 13,
+          "score": 0.9510050251256281
+        },
+        {
+          "rank": 8,
+          "title": "Usual Suspects, The (1995)",
+          "genres": "Crime|Mystery|Thriller",
+          "retrieval_rank": 14,
+          "score": 0.9484924623115578
+        },
+        {
+          "rank": 9,
+          "title": "Godfather, The (1972)",
+          "genres": "Crime|Drama",
+          "retrieval_rank": 19,
+          "score": 0.9309045226130654
+        },
+        {
+          "rank": 10,
+          "title": "Star Wars: Episode IV - A New Hope (1977)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "retrieval_rank": 6,
+          "score": 0.9271356783919598
+        },
+        {
+          "rank": 11,
+          "title": "Star Wars: Episode V - The Empire Strikes Back (1980)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "retrieval_rank": 12,
+          "score": 0.9208542713567839
+        },
+        {
+          "rank": 12,
+          "title": "Lord of the Rings: The Fellowship of the Ring, The (2001)",
+          "genres": "Adventure|Fantasy",
+          "retrieval_rank": 17,
+          "score": 0.907035175879397
+        },
+        {
+          "rank": 13,
+          "title": "American Beauty (1999)",
+          "genres": "Drama|Romance",
+          "retrieval_rank": 18,
+          "score": 0.9020100502512562
+        },
+        {
+          "rank": 14,
+          "title": "Braveheart (1995)",
+          "genres": "Action|Drama|War",
+          "retrieval_rank": 9,
+          "score": 0.9007537688442212
+        },
+        {
+          "rank": 15,
+          "title": "Raiders of the Lost Ark (Indiana Jones and the Raiders of the Lost Ark) (1981)",
+          "genres": "Action|Adventure",
+          "retrieval_rank": 16,
+          "score": 0.8819095477386935
+        },
+        {
+          "rank": 16,
+          "title": "Lord of the Rings: The Return of the King, The (2003)",
+          "genres": "Action|Adventure|Drama|Fantasy",
+          "retrieval_rank": 26,
+          "score": 0.8819095477386935
+        },
+        {
+          "rank": 17,
+          "title": "Lord of the Rings: The Two Towers, The (2002)",
+          "genres": "Adventure|Fantasy",
+          "retrieval_rank": 25,
+          "score": 0.878140703517588
+        },
+        {
+          "rank": 18,
+          "title": "Terminator 2: Judgment Day (1991)",
+          "genres": "Action|Sci-Fi",
+          "retrieval_rank": 10,
+          "score": 0.8731155778894473
+        },
+        {
+          "rank": 19,
+          "title": "Fargo (1996)",
+          "genres": "Comedy|Crime|Drama|Thriller",
+          "retrieval_rank": 27,
+          "score": 0.8731155778894473
+        },
+        {
+          "rank": 20,
+          "title": "Star Wars: Episode VI - Return of the Jedi (1983)",
+          "genres": "Action|Adventure|Sci-Fi",
+          "retrieval_rank": 15,
+          "score": 0.8718592964824121
+        }
+      ]
+    }
+  ]
+}
